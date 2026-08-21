@@ -35,3 +35,5 @@ npm run build
 ```
 
 > A SPA espera o `rh_api` em `VITE_API_URL` (padrão `http://localhost:3000`).# maistalent
+# maistalent
+# maistalent

@@ -33,8 +33,8 @@ export function HomePage() {
       <HeroCarousel />
 
       {/* Call Home image + CTA overlay */}
-      <div className="relative mx-auto max-w-[1130px]">
-        <img src={callHome} alt="Mais Talent" className="-mt-[15px] h-auto w-full" />
+      <div className="relative">
+        <img src={callHome} alt="Mais Talent" className="-mt-[60px] h-auto w-full" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto flex max-w-[1130px] items-center justify-between px-6 py-10 lg:px-12">
             <p className="text-lg font-medium text-gray-900">

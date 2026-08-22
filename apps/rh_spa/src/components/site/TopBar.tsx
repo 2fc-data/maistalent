@@ -4,7 +4,7 @@ import { site } from '@/data/site';
 export function TopBar() {
   return (
     <div className="relative z-[60] bg-secondary text-muted-foreground">
-      <div className="mx-auto flex max-w-[1130px] items-center justify-between px-6 py-2 text-xs sm:text-sm lg:px-12">
+      <div className="mx-auto flex max-w-[1130px] items-center justify-between px-6 py-3 text-xs sm:text-sm lg:px-12">
         <div className="flex items-center gap-4">
           <a
             href={`https://wa.me/${site.whatsapp}`}
@@ -12,11 +12,11 @@ export function TopBar() {
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 hover:opacity-80 transition-opacity"
           >
-            <Phone className="h-3.5 w-3.5 text-icon-gold" />
+            <Phone className="h-3 w-3 text-icon-gold" />
             <span>+55 {site.phone}</span>
           </a>
           <span className="hidden sm:flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-icon-gold" />
+            <Clock className="h-3 w-3 text-icon-gold" />
             <span>Seg - Sex 9:00 - 18:00</span>
           </span>
         </div>

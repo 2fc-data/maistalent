@@ -301,7 +301,7 @@ export function HeroCarousel() {
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[1130px] overflow-hidden"
+      className="relative w-full overflow-hidden"
       style={{ height: `${carouselHeight}px` }}
     >
         {/* Slide backgrounds */}

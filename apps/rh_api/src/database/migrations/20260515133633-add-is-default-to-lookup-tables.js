@@ -43,7 +43,7 @@ module.exports = {
 
     // --- STAGE: "Inicial" ---
     const [existingStage] = await queryInterface.sequelize.query(
-      `SELECT id FROM stages WHERE LOWER(name) LIKE '%inicial%' AND deleted_at IS NULL LIMIT 1`
+      `SELECT id FROM stages WHERE LOWER(name) LIKE '%inicial%' LIMIT 1`
     );
     if (existingStage.length > 0) {
       // Atualizar nome para Title Case e marcar como default
@@ -70,7 +70,7 @@ module.exports = {
 
     // --- STATUS: "Petição Em Elaboração" ---
     const [existingStatus] = await queryInterface.sequelize.query(
-      `SELECT id FROM status WHERE (LOWER(name) LIKE '%elabora%' OR LOWER(name) LIKE '%petição%elabor%' OR LOWER(name) LIKE '%peticao%elabor%') AND deleted_at IS NULL LIMIT 1`
+      `SELECT id FROM status WHERE (LOWER(name) LIKE '%elabora%' OR LOWER(name) LIKE '%petição%elabor%' OR LOWER(name) LIKE '%peticao%elabor%') LIMIT 1`
     );
     if (existingStatus.length > 0) {
       await queryInterface.sequelize.query(
@@ -90,7 +90,7 @@ module.exports = {
 
     // --- OUTCOME: "Em Aberto" ---
     const [existingOutcome] = await queryInterface.sequelize.query(
-      `SELECT id FROM outcomes WHERE LOWER(name) LIKE '%aberto%' AND deleted_at IS NULL LIMIT 1`
+      `SELECT id FROM outcomes WHERE LOWER(name) LIKE '%aberto%' LIMIT 1`
     );
     if (existingOutcome.length > 0) {
       await queryInterface.sequelize.query(

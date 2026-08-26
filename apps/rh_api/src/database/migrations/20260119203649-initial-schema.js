@@ -180,10 +180,18 @@ module.exports = {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
       name: { type: Sequelize.STRING(100), allowNull: false, unique: true },
       description: { type: Sequelize.TEXT },
+      status_id: {
+        type: Sequelize.INTEGER.UNSIGNED,
+        allowNull: true,
+        references: { model: 'status', key: 'id' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
       is_active: { type: Sequelize.BOOLEAN, defaultValue: true },
       ...statusFields,
     });
     await queryInterface.addIndex('outcomes', ['name']);
+    await queryInterface.addIndex('outcomes', ['status_id']);
 
     // 14. Causes
     await queryInterface.createTable('causes', {

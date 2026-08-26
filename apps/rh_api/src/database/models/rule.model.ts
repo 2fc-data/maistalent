@@ -1,6 +1,6 @@
 import { Column, DataType, Model, Table } from 'sequelize-typescript';
 
-@Table({ tableName: 'rules', paranoid: true })
+@Table({ tableName: 'rules', paranoid: true, underscored: true })
 export class Rule extends Model {
   @Column({
     type: DataType.STRING(50),

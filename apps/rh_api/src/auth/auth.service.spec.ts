@@ -4,6 +4,9 @@ import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
 import { getModelToken } from '@nestjs/sequelize';
 import { PasswordResetToken } from '../database/models/password_reset_token.model';
+import { EmailConfirmationToken } from '../database/models/email-confirmation-token.model';
+import { User } from '../database/models/user.model';
+import { EmailService } from '../email/email.service';
 import { AppLogger } from '../common/logger/logger.service';
 import { ConfigService } from '@nestjs/config';
 
@@ -29,7 +32,28 @@ describe('AuthService', () => {
           },
         },
         {
+          provide: EmailService,
+          useValue: {
+            sendConfirmationEmail: jest.fn(),
+            sendPasswordResetEmail: jest.fn(),
+          },
+        },
+        {
+          provide: getModelToken(User),
+          useValue: {
+            findOne: jest.fn(),
+            create: jest.fn(),
+          },
+        },
+        {
           provide: getModelToken(PasswordResetToken),
+          useValue: {
+            create: jest.fn(),
+            findOne: jest.fn(),
+          },
+        },
+        {
+          provide: getModelToken(EmailConfirmationToken),
           useValue: {
             create: jest.fn(),
             findOne: jest.fn(),

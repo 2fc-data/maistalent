@@ -10,7 +10,7 @@ import { UserProfile } from './user_profile.model';
 import { Rule } from './rule.model';
 import { ProfileRule } from './profile_rule.model';
 
-@Table({ tableName: 'profiles', paranoid: true })
+@Table({ tableName: 'profiles', paranoid: true, underscored: true })
 export class Profile extends Model {
   @Column({
     type: DataType.STRING(50),

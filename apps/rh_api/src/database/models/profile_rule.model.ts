@@ -8,7 +8,7 @@ import {
 import { Profile } from './profile.model';
 import { Rule } from './rule.model';
 
-@Table({ tableName: 'profile_rules', paranoid: false })
+@Table({ tableName: 'profile_rules', paranoid: false, underscored: true })
 export class ProfileRule extends Model {
   @ForeignKey(() => Profile)
   @Column({

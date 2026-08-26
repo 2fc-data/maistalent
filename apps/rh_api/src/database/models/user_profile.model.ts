@@ -8,7 +8,7 @@ import {
 import { User } from './user.model';
 import { Profile } from './profile.model';
 
-@Table({ tableName: 'user_profiles', paranoid: false })
+@Table({ tableName: 'user_profiles', paranoid: false, underscored: true })
 export class UserProfile extends Model {
   @ForeignKey(() => User)
   @Column({

@@ -259,6 +259,9 @@ export class UsersService extends BaseService<User> {
   }
 
   async findOneByUsername(username: string): Promise<User | null> {
+    if (!username || typeof username !== 'string') {
+      return null;
+    }
     const trimmed = username.trim();
     const lower = trimmed.toLowerCase();
 
@@ -388,6 +391,9 @@ export class UsersService extends BaseService<User> {
   }
 
   async findOneByEmail(email: string): Promise<User | null> {
+    if (!email || typeof email !== 'string') {
+      return null;
+    }
     const normalized = email.toLowerCase().trim();
     return this.userModel.findOne({
       where: { email: normalized },

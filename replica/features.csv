@@ -1,1 +1,61 @@
 feature,page,priority,status,notes
+TopBar com telefone e horario,todas,must,partial,alvo: +55 (17) 99719-7078 Seg-Sex 9:00-18:00; SPA ja tem TopBar (verificar conteudo)
+Menu principal com 8 itens,todas,must,partial,Header navItems apontam para rotas inexistentes (audit S1 #2)
+Dropdown "Para Clientes" com 2 subitens,todas,must,pending,Etapas do Projeto + Contratamos Talentos; nao existe no Header
+Menu mobile (hamburger),todas,must,partial,alvo usa realfactory-mobile-button-hamburger; SPA tem hamburger proprio
+Header sticky com menu preto ao scroll,home,must,partial,SPA tem sticky proprio; conferir cores com tokens
+Info blocks do header (18 anos/RH estrategico/Treinamento),todas,should,partial,SPA ja exibe; conferir textos
+Botao "Fale Conosco" no header,todas,must,done,aponta para /contato
+Slider da home (3 slides),home,must,partial,MAIS TALENT / Recrutamento 97% / Preparatorio; SPA tem slider - conferir slides
+Faixa CTA "Obrigado pela visita",home,should,pending,secao ausente na HomePage
+3 destaques de servico na home,home,must,partial,Recrutamento/Selecao, Treinamento, Diagnostico
+Bloco Recolocacao na home (texto + 3 sub-blocos + cidades),home,must,pending,secao ausente; inclui Metodologia/Orientacao/Equipe
+Cards "Nossos Servicos" na home,home,must,partial,Implantacao de Politicas RH, Assessment, Programas
+Lista "Somos focados em",home,should,pending,6 topicos
+Bloco "Resultados?" (97% assertividade),home,must,pending,3 metricas + CTA
+Carrossel "Nossos Parceiros",home,should,partial,SPA tem PartnersCarousel - conferir logos
+Pagina Sobre Nos completa,sobre,must,partial,secoes: Historia/Quem Somos/Missao/Valores/Liriani - conferir contra recon
+Bio de Liriani Guardiano,sobre,must,pending,secao pode faltar na SobrePage
+Introducao de Servicos com observacao Coaching,servicos,should,pending,txt diferencial coaching custo zero + 98%
+Grid com 8 servicos,servicos,must,partial,SPA tem ServicosPage - conferir os 8 itens do alvo
+Pagina de detalhe do servico,servicos/:slug,must,done,rota existe
+Rota /mentoria-de-carreira,mentoria,must,pending,pagina nova (Task 9)
+Conteudo Mentoria (Carreira Ouro / 8 encontros / lista para quem e),mentoria,must,pending,transcrever do alvo; nao inventar
+CTA WhatsApp na Mentoria,mentoria,should,pending,telefone (17) 997197078
+Rota /em-busca-de-recolocacao,recolocacao,must,pending,pagina nova (Task 9)
+Conteudo recolocacao (10 fases do passo a passo),recolocacao,must,pending,transcrever do alvo
+4 depoimentos na recolocacao,recolocacao,should,pending,Eva/Karine/Patricio/Tiago
+Formulario de recolocacao (POST /contact/relocation),recolocacao,must,pending,delta do clone - endpoint orfao no rh_api
+Rota /para-clientes/etapas-do-projeto,etapas,must,pending,pagina nova (Task 10)
+Conteudo etapas (4 etapas resumo + detalhamento),etapas,must,pending,transcrever do alvo
+Rota /para-clientes/contratamos-talentos,contratamos,must,pending,pagina nova (Task 10)
+Conteudo contratamos-talentos,contratamos,should,partial,alvo so tem titulo - pagina minima com CTA; nao inventar
+Pagina de contato com form de 4 campos,contato,must,partial,bug: sem campo Assunto (audit S1 #1); estados de erro/sucesso ausentes
+Bio lateral na pagina de contato,contato,should,pending,alvo tem bio de Liriani ao lado do form
+Form com estados enviando/sucesso/erro,contato,must,pending,audit S1 #1 - sem estado de erro hoje
+Rota /artigos (listagem),artigos,must,pending,pagina nova (Task 13)
+Cards de post com date-box,artigos,must,pending,dia grande + mes abbr + data extenso
+Filtro/categoria Artigos,artigos,should,pending,1 categoria no alvo
+Rota /artigos/:slug (post),artigos/:slug,must,pending,pagina nova (Task 13); alvo retorna 500 - clone corrige
+Conteudo do post via WP REST API,artigos/:slug,must,pending,hibrido: runtime + fallback estatico
+Sanitizador de HTML do post,artigos/:slug,must,pending,allowlist antes de dangerouslySetInnerHTML
+Fallback estatico do blog (sync:posts),artigos,must,pending,src/data/posts/*.json versionados
+Sidebar do blog (busca/widgets),artigos,could,out-of-scope,busca fora de escopo; widgets devem - opcional
+Pagina 404 do tema,404,must,pending,fundo #23618e com caption #c3e7ff
+SEO por pagina (title/description/canonical),todas,must,partial,SEO.tsx existe mas nao e usado nas paginas publicas (audit S1 #3)
+JSON-LD (Organization/Article/Breadcrumb),todas,should,pending,Task 18
+Token de cor do tema (#7cd8d0 accent),todas,must,pending,Task 4 - tokens em index.css
+Fonte Hind no site institucional,todas,must,pending,Task 4 - aplicar no wrapper do PublicLayout
+Escala tipografica do tema,todas,should,pending,15px body / h1 52 / h2 48 / ...
+Container 1180px,todas,should,pending,topbar/header 1140px
+Footer completo (contatos + menu + copyright),todas,must,partial,links do footer apontam para rotas inexistentes (audit); sem credito SmMind
+Footer item "Coaching",todas,could,pending,existe so no footer do alvo - rota /servicos/coaching ou remover
+Links sociais (Instagram maistalentconsultoria),todas,should,partial,verificar no Footer/TopBar
+Sitemap.xml,seo,must,pending,Task 18 - gerado no build
+robots.txt,seo,must,pending,Task 18
+Redirects WP -> SPA (301),deploy,must,pending,Task 19 - .htaccess Hostinger
+Testes unitarios (vitest),quality,must,partial,vite.config referencia src/test-setup.ts inexistente (audit S1 #4)
+Testes E2E (Playwright),quality,must,pending,Task 15 - nao instalado
+Parity report,quality,must,pending,Task 16
+Brand sweep limpo,quality,must,pending,Task 17 - sem marcas de terceiros
+Preflight de deploy,deploy,must,pending,Task 20

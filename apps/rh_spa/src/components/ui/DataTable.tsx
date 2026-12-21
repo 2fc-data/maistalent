@@ -105,12 +105,12 @@ export function DataTable<T extends { id: number | string }>({
     if (!sort) return data;
 
     return [...data].sort((a, b) => {
-      const aVal = (a as any)[sort.key];
-      const bVal = (b as any)[sort.key];
+      const aVal = (a as Record<string, unknown>)[sort.key];
+      const bVal = (b as Record<string, unknown>)[sort.key];
 
       // Handle nested objects (e.g. court.name)
-      const aDisplay = typeof aVal === 'object' && aVal !== null ? aVal.name || '' : aVal;
-      const bDisplay = typeof bVal === 'object' && bVal !== null ? bVal.name || '' : bVal;
+      const aDisplay = typeof aVal === 'object' && aVal !== null ? (aVal as { name?: unknown }).name || '' : aVal;
+      const bDisplay = typeof bVal === 'object' && bVal !== null ? (bVal as { name?: unknown }).name || '' : bVal;
 
       // nulls/undefined go last
       if (aDisplay == null && bDisplay == null) return 0;
@@ -245,7 +245,12 @@ export function DataTable<T extends { id: number | string }>({
                       ) : typeof column.accessorKey === 'function' ? (
                         column.accessorKey(item)
                       ) : (
-                        (item[column.accessorKey] as any)?.toString() || '-'
+                        (
+                          item[column.accessorKey] as
+                            | { toString?: () => string }
+                            | null
+                            | undefined
+                        )?.toString?.() || '-'
                       )}
                     </TableCell>
                   ))}

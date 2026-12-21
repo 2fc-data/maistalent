@@ -14,6 +14,7 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { authService } from '@/services/auth.service';
+import { type ApiError } from '@/services/api';
 
 interface NewPasswordFormData {
   password: string;
@@ -45,8 +46,9 @@ export const NewPassword: React.FC<NewPasswordProps> = ({
         handleBackToLogin();
       }, 3000);
     },
-    onError: (error: any) => {
-      setSubmissionStatus(`Erro: ${error?.response?.data?.message || error.message}`);
+    onError: (error: unknown) => {
+      const axiosError = error as ApiError;
+      setSubmissionStatus(`Erro: ${axiosError?.response?.data?.message || axiosError.message}`);
     }
   });
 

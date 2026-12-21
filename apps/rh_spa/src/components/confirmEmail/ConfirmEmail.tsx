@@ -6,17 +6,12 @@ import { Loader2, CheckCircle2, XCircle } from 'lucide-react';
 export const ConfirmEmail: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
-  const [message, setMessage] = useState('');
+  const token = searchParams.get('token');
+  const [status, setStatus] = useState<'loading' | 'success' | 'error'>(token ? 'loading' : 'error');
+  const [message, setMessage] = useState(token ? '' : 'Token de confirmação não fornecido.');
 
   useEffect(() => {
-    const token = searchParams.get('token');
-
-    if (!token) {
-      setStatus('error');
-      setMessage('Token de confirmação não fornecido.');
-      return;
-    }
+    if (!token) return;
 
     const confirmEmail = async () => {
       try {
@@ -36,14 +31,14 @@ export const ConfirmEmail: React.FC = () => {
           setStatus('error');
           setMessage(data.message || 'Erro ao confirmar e-mail.');
         }
-      } catch (error) {
+      } catch {
         setStatus('error');
         setMessage('Erro ao conectar com o servidor.');
       }
     };
 
     confirmEmail();
-  }, [searchParams, navigate]);
+  }, [searchParams, navigate, token]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">

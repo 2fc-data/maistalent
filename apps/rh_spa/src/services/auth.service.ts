@@ -8,8 +8,20 @@ export const loginSchema = z.object({
 
 export type LoginCredentials = z.infer<typeof loginSchema>;
 
+export interface UserProfile {
+  id: number;
+  name?: string;
+}
+
+export interface AuthUser {
+  id?: number;
+  name?: string;
+  email?: string;
+  profiles?: UserProfile[];
+}
+
 export interface LoginResponse {
-  user: any;
+  user: AuthUser;
 }
 
 export const registerSchema = z.object({
@@ -31,7 +43,11 @@ export const authService = {
   },
 
   register: async (data: RegisterData) => {
-    const { confirmPassword, ...payload } = data;
+    const payload = {
+      name: data.name,
+      email: data.email,
+      password: data.password,
+    };
     const response = await api.post('/auth/register', payload);
     return response.data;
   },

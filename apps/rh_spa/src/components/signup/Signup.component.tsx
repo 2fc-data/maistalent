@@ -21,7 +21,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { api } from '@/services/api';
+import { api, type ApiError } from '@/services/api';
 
 const signupSchema = z.object({
   name: z.string().min(2, { message: 'Nome deve ter pelo menos 2 caracteres' }),
@@ -57,13 +57,19 @@ export const Signup: React.FC = () => {
     setIsLoading(true);
     setSubmissionStatus({ type: null, message: null });
     try {
-      const { confirmPassword, ...signupData } = data;
+      const signupData = {
+        name: data.name,
+        username: data.username,
+        email: data.email,
+        document: data.document,
+        password: data.password,
+      };
       await api.post('/users', signupData);
       setSubmissionStatus({ type: 'success', message: 'Usuário cadastrado com sucesso!' });
       form.reset();
     } catch (error: unknown) {
       console.error(error);
-      const axiosError = error as any;
+      const axiosError = error as ApiError;
       setSubmissionStatus({
         type: 'error',
         message: axiosError?.response?.data?.message || axiosError.message || 'Erro ao cadastrar usuário. Tente novamente.'

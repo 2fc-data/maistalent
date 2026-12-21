@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { SEO } from '../SEO/SEO';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { authService, loginSchema, type LoginCredentials } from '@/services/auth.service';
+import { type ApiError } from '@/services/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -61,8 +62,8 @@ export const Login: React.FC<LoginProps> = ({
 
       handleClose(false);
 
-      const isAdmin = data.user?.profiles?.some((p: any) => p.id === 1);
-      const isManager = data.user?.profiles?.some((p: any) => p.id === 2);
+      const isAdmin = data.user?.profiles?.some((p) => p.id === 1);
+      const isManager = data.user?.profiles?.some((p) => p.id === 2);
 
       if (isAdmin) {
         navigate('/dashboard');
@@ -74,7 +75,7 @@ export const Login: React.FC<LoginProps> = ({
     },
     onError: (error: unknown) => {
       console.error(error);
-      const axiosError = error as any;
+      const axiosError = error as ApiError;
       setSubmissionStatus(`Erro: ${axiosError?.response?.data?.message || axiosError.message || 'Credenciais inválidas'}`);
     }
   });
@@ -85,8 +86,9 @@ export const Login: React.FC<LoginProps> = ({
       setSubmissionStatus('Se este e-mail estiver cadastrado, um link de recuperação foi enviado.');
       setIsForgotPassword(false);
     },
-    onError: (error: any) => {
-      setSubmissionStatus(`Erro: ${error?.response?.data?.message || error.message}`);
+    onError: (error: unknown) => {
+      const axiosError = error as ApiError;
+      setSubmissionStatus(`Erro: ${axiosError?.response?.data?.message || axiosError.message}`);
     }
   });
 

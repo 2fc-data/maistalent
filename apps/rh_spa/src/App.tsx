@@ -20,10 +20,17 @@ import { SobrePage } from "./pages/public/SobrePage";
 import { ServicosPage } from "./pages/public/ServicosPage";
 import { ServicoDetalhePage } from "./pages/public/ServicoDetalhePage";
 import { ContatoPage } from "./pages/public/ContatoPage";
+import { MentoriaPage } from "./pages/public/MentoriaPage";
+import { RecolocacaoPage } from "./pages/public/RecolocacaoPage";
+import { EtapasProjetoPage } from "./pages/public/EtapasProjetoPage";
+import { ContratamosTalentosPage } from "./pages/public/ContratamosTalentosPage";
+import { ArtigosPage } from "./pages/public/ArtigosPage";
+import { ArtigoDetalhePage } from "./pages/public/ArtigoDetalhePage";
+import { NotFoundPage } from "./pages/public/NotFoundPage";
 
 const queryClient = new QueryClient();
 
-const AppRoutes = () => {
+export const AppRoutes = () => {
   useIdleTimeout();
 
   return (
@@ -34,7 +41,14 @@ const AppRoutes = () => {
         <Route path="/sobre" element={<SobrePage />} />
         <Route path="/servicos" element={<ServicosPage />} />
         <Route path="/servicos/:slug" element={<ServicoDetalhePage />} />
+        <Route path="/mentoria-de-carreira" element={<MentoriaPage />} />
+        <Route path="/em-busca-de-recolocacao" element={<RecolocacaoPage />} />
+        <Route path="/para-clientes/etapas-do-projeto" element={<EtapasProjetoPage />} />
+        <Route path="/para-clientes/contratamos-talentos" element={<ContratamosTalentosPage />} />
+        <Route path="/artigos" element={<ArtigosPage />} />
+        <Route path="/artigos/:slug" element={<ArtigoDetalhePage />} />
         <Route path="/contato" element={<ContatoPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       {/* Auth routes (no layout) */}

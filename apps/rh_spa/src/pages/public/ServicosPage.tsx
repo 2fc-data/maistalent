@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { site } from '@/data/site';
+import { SEO } from '@/components/SEO/SEO';
 
 export function ServicosPage() {
   return (
     <div>
+      <SEO title="Serviços" canonical="/servicos" />
       {/* Hero */}
       <section className="relative bg-primary py-20">
         <div className="absolute inset-0">

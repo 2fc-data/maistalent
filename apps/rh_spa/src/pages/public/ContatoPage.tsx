@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Instagram, Mail, Phone } from 'lucide-react';
 import { site } from '@/data/site';
 import { api, type ApiError } from '@/services/api';
+import { SEO } from '@/components/SEO/SEO';
 
 function extractErrorMessage(err: unknown): string {
   const data = (err as ApiError)?.response?.data;
@@ -75,6 +76,7 @@ export function ContatoPage() {
 
   return (
     <div>
+      <SEO title="Atendimento" canonical="/contato" />
       {/* Hero — "Atendimento" com parallax (original: 280px top com header fixo) */}
       <section className="relative overflow-hidden py-20 lg:pt-40 lg:pb-[120px]">
         <img

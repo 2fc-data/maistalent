@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { site } from '@/data/site';
+import { SEO } from '@/components/SEO/SEO';
 
 export function ServicoDetalhePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -8,6 +9,7 @@ export function ServicoDetalhePage() {
   if (!service) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
+        <SEO title="Serviço não encontrado" robots="noindex" />
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900">Serviço não encontrado</h1>
           <Link to="/servicos" className="mt-4 inline-block text-primary hover:underline">
@@ -20,6 +22,11 @@ export function ServicoDetalhePage() {
 
   return (
     <div>
+      <SEO
+        title={service.title}
+        description={service.description}
+        canonical={`/servicos/${service.slug}`}
+      />
       {/* Hero */}
       <section className="relative bg-primary py-20">
         <div className="absolute inset-0">

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { site } from '@/data/site';
+import { SEO } from '@/components/SEO/SEO';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import imgRecrutamento from '@/assets/site/recrutamento-selecao.jpg';
 import imgTreinamento from '@/assets/site/treinamento-desenvolvimento.jpg';
@@ -30,6 +31,7 @@ const highlights = [
 export function HomePage() {
   return (
     <div>
+      <SEO title="Recrutamento, Seleção e Consultoria de RH" canonical="/" />
       <HeroCarousel />
 
       {/* Call Home image + CTA overlay */}

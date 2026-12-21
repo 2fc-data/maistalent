@@ -8,6 +8,9 @@ interface SEOProps {
   type?: string;
   name?: string;
   robots?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  publishedAt?: string;
 }
 
 export const SEO: React.FC<SEOProps> = ({
@@ -15,13 +18,18 @@ export const SEO: React.FC<SEOProps> = ({
   description,
   canonical,
   type = "website",
-  name = "RH Consultoria",
-  robots
+  name = "Mais Talent",
+  robots,
+  image,
+  jsonLd,
+  publishedAt,
 }) => {
   const fullTitle = title ? `${title} | ${name}` : name;
-  const defaultDescription = "Escritório de advocacia especializado em Direito Trabalhista e Previdenciário em Campinas, Guaxupé e Poços de Caldas.";
+  const defaultDescription =
+    "Mais Talent — recrutamento, seleção, treinamento e consultoria de RH em São José do Rio Preto. Gestão de pessoas com foco em resultado para empresas e profissionais.";
   const metaDescription = description || defaultDescription;
-  const siteUrl = "https://maistalent.com.br";
+  const siteUrl = "https://www.maistalent.com.br";
+  const ogImage = image ? `${siteUrl}${image}` : `${siteUrl}/og-image.jpg`;
 
   return (
     <Helmet>
@@ -36,13 +44,19 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:site_name" content={name} />
-      <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+      <meta property="og:image" content={ogImage} />
+      {publishedAt && <meta property="article:published_time" content={publishedAt} />}
 
       {/* Twitter tags */}
       <meta name="twitter:creator" content="@maistalent" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
+
+      {/* Structured data */}
+      {jsonLd && (
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      )}
     </Helmet>
   );
 };

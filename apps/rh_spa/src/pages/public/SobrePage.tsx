@@ -1,8 +1,10 @@
 import { site } from '@/data/site';
+import { SEO } from '@/components/SEO/SEO';
 
 export function SobrePage() {
   return (
     <div>
+      <SEO title="Sobre Nós" canonical="/sobre" />
       {/* Hero */}
       <section className="relative bg-primary py-20">
         <div className="absolute inset-0">

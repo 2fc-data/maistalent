@@ -48,6 +48,26 @@
   --color-icon-gold: var(--icon-gold);
 }
 
+/* Site institucional — ver replica/design/tokens.json */
+@theme {
+  --color-site-accent: #7cd8d0;
+  --color-site-nav: #000000;
+  --color-site-footer: #242424;
+  --color-site-copyright: #131313;
+  --color-site-body: #727272;
+  --color-site-heading: #383838;
+  --color-site-link: #545454;
+  --color-site-border: #e6e6e6;
+  --color-site-topbar: #ededed;
+  --color-site-button: #2f2f2f;
+  --color-site-breadcrumb: #efefef;
+  --color-site-404: #23618e;
+  --color-site-404-caption: #c3e7ff;
+  --color-site-wine: #190000;
+  --font-site: 'Hind', ui-sans-serif, system-ui, sans-serif;
+  --font-site-quote: 'Droid Serif', ui-serif, Georgia, serif;
+}
+
 :root {
   /* Light Mode */
 

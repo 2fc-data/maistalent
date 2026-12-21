@@ -5,7 +5,7 @@ import { Footer } from '@/components/site/Footer';
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col font-site">
       <TopBar />
       <Header />
       <main className="flex-1">

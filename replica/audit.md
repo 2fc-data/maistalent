@@ -42,10 +42,11 @@
 | 24 | Post individual do alvo retorna **500** — conteúdo via REST API; clone corrige | `recon.md` |
 | 25 | Sidebar do blog (busca + widgets) — busca fora de escopo; widgets opcionais | `recon-notes.md` |
 | 26 | Instagram do alvo é `maistalentconsultoria`; SPA usa `maistalentbrasil` — conferir rede oficial | `site.ts:44` |
+| 27 | **`site.phone` diverge do alvo**: SPA exibe `+55 (17) 3235-5566` (TopBar, via `wa.me`) · alvo mostra texto puro `+55 (17) 99719-7078` no topbar (sem link) e `+55 (11) 9 7318-8870` no rodapé; WhatsApp `5517999727295` também não confere | `site.ts:33-34` × `contato.html` topbar | polish Fase F (dados globais) |
 
 ## Conclusão
 
 - **S1: 10 itens** — todos previstos em Fase C do plano (Tasks 5–15) + Task 14 (test-setup).
 - **S2: 8 itens** — Tasks 5–10 + seções de página.
-- **S3: 8 itens** — Task 18 (SEO) e polish de Fase F/G.
+- **S3: 9 itens** — Task 18 (SEO) e polish de Fase F/G.
 - **Já OK:** hero carousel com 3 slides, rotas `/`, `/sobre-nos`, `/servicos`, `/servicos/:slug`, `/contato`, `/login`, `/dashboard`, `/recolocacao` (interno), TopBar com telefone/horário, footer com 2 telefones.

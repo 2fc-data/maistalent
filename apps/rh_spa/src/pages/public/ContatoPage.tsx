@@ -1,32 +1,73 @@
 import { useState } from 'react';
+import { Instagram, Mail, Phone } from 'lucide-react';
 import { site } from '@/data/site';
+import { api, type ApiError } from '@/services/api';
+
+function extractErrorMessage(err: unknown): string {
+  const data = (err as ApiError)?.response?.data;
+  const message = data?.message;
+  if (Array.isArray(message)) return message.join(' ');
+  if (typeof message === 'string' && message) return message;
+  return 'Não foi possível enviar sua mensagem. Tente novamente.';
+}
+
+/* Bios e endereços transcritos do site original (maistalent.com.br/contato/) */
+const bios = [
+  {
+    name: 'Liriani Guardiano',
+    paragraphs: [
+      'Profissional com sólida formação em Psicologia e Administração de Empresas, com MBA em Recursos Humanos e especialização em Psicanálise, procuro unir técnica, sensibilidade e propósito para ajudar pessoas a se tornarem a melhor versão de si mesmas. Com mais de 15 anos de experiência na área de Recursos Humanos, ao longo da minha trajetória, contribui com empresas de grande e médio porte, Nacionais e Multinacionais. Atualmente, atuo como Consultora de RH, Headhunter e também Mentora de Carreira, onde meu propósito vai além da entrega técnicas.',
+      'Venho com uma trajetória marcada pelo cuidado genuíno com o outro, atuando com autoconhecimento, o resgate da autoestima e o equilíbrio emocional, contribuindo para que cada indivíduo descubra e valorize seu potencial único. Minha abordagem é estratégica, humana e personalizada, conectando saberes acadêmicos com práticas que geram transformação real na vida das pessoas.',
+    ],
+  },
+  {
+    name: 'Carla Melo',
+    paragraphs: [
+      'Sou uma profissional com 30 anos de experiência na área administrativa, com sólida atuação em gestão de equipes, desenvolvimento de pessoas e organização de processos com foco humano e estratégico. Minha trajetória inclui liderar operações administrativas completas de compras, contratos, finanças a recursos humanos e facilities; sempre com olhar atento à valorização do capital humano e à cultura organizacional.',
+      'Atuei diretamente na gestão de equipes próprias e terceirizadas, promovendo um ambiente de trabalho baseado em respeito, clareza de papéis e desenvolvimento individual. Tenho experiência em análise de perfil comportamental, aplicação de inteligência emocional na liderança e formação de times de alta performance por meio de escuta ativa, empatia e visão sistêmica.',
+      'Conduzi projetos de reestruturação administrativa e fui responsável por processos seletivos, treinamento, integração, gestão de clima e performance, além da implantação de melhorias contínuas nos fluxos internos, sempre equilibrando resultado e bem-estar.',
+      'Sou graduada em Administração, com MBA em Finanças, e certificações em coaching profissional, gestão de pessoas, modelos de liderança e foco em resultados para gerar valor sustentável para empresas e para as pessoas.',
+    ],
+  },
+];
+
+const offices = [
+  ['Antônio José Martins Filho, 300', '2º Andar / Sala 21 – Jd. Maracanã', 'São José do Rio Preto – SP'],
+  ['Avenida Sagitário N 138 – Barueri', 'Edifício Alpha Square Mall – Torre London – Sala 218 – São Paulo'],
+];
+
+const contactList = [
+  { icon: Mail, label: 'contato@maistalent.com.br', href: 'mailto:contato@maistalent.com.br' },
+  { icon: Mail, label: 'vagas@maistalent.com.br', href: 'mailto:vagas@maistalent.com.br' },
+  { icon: Phone, label: '+55 (17) 99719-7078', href: 'tel:17997197078' },
+  { icon: Phone, label: '+55 (11) 9 7318-8870', href: 'tel:+5511973188870' },
+  { icon: Instagram, label: '@maistalentconsultoria', href: 'https://www.instagram.com/maistalentconsultoria' },
+];
+
+const inputClass =
+  'mt-1 block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 export function ContatoPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
-    company: '',
+    subject: '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        setSubmitted(true);
-        setFormData({ name: '', email: '', phone: '', company: '', message: '' });
-      }
-    } catch {
-      // silently fail for now
+      await api.post('/contact', formData);
+      setSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      setError(extractErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -34,30 +75,31 @@ export function ContatoPage() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative bg-primary py-20">
-        <div className="absolute inset-0">
-          <img src={site.backgrounds.consultoriaContato} alt="" className="h-full w-full object-cover opacity-20" />
-        </div>
+      {/* Hero — "Atendimento" com parallax (original: 280px top com header fixo) */}
+      <section className="relative overflow-hidden py-20 lg:pt-40 lg:pb-[120px]">
+        <img
+          src={site.backgrounds.consultoriaContato}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/30" />
         <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-white sm:text-5xl">Fale Conosco</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/80">
-            Estamos prontos para ajudar. Entre em contato e descubra como podemos transformar sua organização.
-          </p>
+          <h1 className="text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-[75px]">
+            Atendimento
+          </h1>
+          <p className="mt-4 text-lg text-[#c4c4c4] sm:text-[25px]">Entre em contato!</p>
         </div>
       </section>
 
-      {/* Form + Info */}
-      <section className="py-16">
+      {/* Conteúdo — fundo #f5f5f5, col-40 (form + bios) · col-20 (Onde Estamos) */}
+      <section className="bg-[#f5f5f5] pt-[60px] pb-[100px]">
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2">
-            {/* Form */}
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">Envie sua mensagem</h2>
-              <p className="mt-2 text-gray-500">Preencha o formulário e entraremos em contato.</p>
-
+          <div className="mb-10 h-0.5 w-[270px] border-b-2 border-site-border" />
+          <div className="grid gap-10 lg:grid-cols-3">
+            {/* Coluna 40 — formulário + bios */}
+            <div className="lg:col-span-2">
               {submitted ? (
-                <div className="mt-8 rounded-xl border border-green-200 bg-green-50 p-8 text-center">
+                <div className="rounded-xl border border-green-200 bg-green-50 p-8 text-center">
                   <svg className="mx-auto h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -71,60 +113,61 @@ export function ContatoPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                    >
+                      {error}
+                    </div>
+                  )}
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700">Nome *</label>
+                    <label htmlFor="name" className="sr-only">Nome *</label>
                     <input
                       id="name"
                       type="text"
                       required
+                      placeholder="Nome*"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      className={inputClass}
                     />
                   </div>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700">E-mail *</label>
-                      <input
-                        id="email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-gray-700">Telefone</label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                    </div>
-                  </div>
                   <div>
-                    <label htmlFor="company" className="block text-sm font-medium text-gray-700">Empresa</label>
+                    <label htmlFor="email" className="sr-only">E-mail *</label>
                     <input
-                      id="company"
-                      type="text"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      id="email"
+                      type="email"
+                      required
+                      placeholder="Email*"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700">Mensagem *</label>
+                    <label htmlFor="subject" className="sr-only">Assunto *</label>
+                    <input
+                      id="subject"
+                      type="text"
+                      required
+                      placeholder="Assunto*"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="sr-only">Mensagem *</label>
                     <textarea
                       id="message"
                       required
-                      rows={4}
+                      rows={10}
+                      placeholder="Mensagem*"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      className={inputClass}
                     />
                   </div>
                   <button
@@ -132,56 +175,53 @@ export function ContatoPage() {
                     disabled={loading}
                     className="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 disabled:opacity-50"
                   >
-                    {loading ? 'Enviando...' : 'Enviar Mensagem'}
+                    {loading ? 'Enviando...' : 'Enviar'}
                   </button>
                 </form>
               )}
+
+              {/* Bios laterais (original: ao lado do formulário) */}
+              {bios.map((bio) => (
+                <div key={bio.name} className="mt-12">
+                  <h3 className="text-[26px] font-semibold text-site-heading">{bio.name}</h3>
+                  <div className="mt-3 mb-5 h-0.5 w-[270px] border-b-2 border-site-border" />
+                  {bio.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-4 text-[15px] leading-[1.7] text-site-body">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ))}
             </div>
 
-            {/* Info */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900">Informações de Contato</h3>
-                <ul className="mt-4 space-y-4">
-                  <li className="flex items-start gap-3">
-                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                    </svg>
-                    <span className="text-gray-600">{site.address}</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                    </svg>
-                    <a href={`tel:${site.phone.replace(/\D/g, '')}`} className="text-gray-600 hover:text-primary">
-                      {site.phone}
+            {/* Coluna 20 — Onde Estamos */}
+            <div>
+              <h3 className="text-[23px] font-semibold text-site-heading">Onde Estamos</h3>
+              <div className="mt-3 mb-6 h-0.5 w-[135px] border-b-2 border-site-border" />
+              {offices.map((lines) => (
+                <p key={lines[0]} className="mt-5 text-base leading-[1.7] text-site-body">
+                  <strong className="font-semibold text-site-heading">{lines[0]}</strong>
+                  <br />
+                  {lines[1]}
+                  <br />
+                  {lines[2]}
+                </p>
+              ))}
+              <ul className="mt-8">
+                {contactList.map(({ icon: Icon, label, href }) => (
+                  <li key={label} className="border-b border-site-border py-3">
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-3 text-base text-site-body transition-colors hover:text-site-accent"
+                    >
+                      <Icon className="h-4 w-4 shrink-0 text-site-accent" aria-hidden="true" />
+                      <span>{label}</span>
                     </a>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                    </svg>
-                    <a href={`mailto:${site.email}`} className="text-gray-600 hover:text-primary">
-                      {site.email}
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-xl bg-gray-50 p-6">
-                <h3 className="text-lg font-semibold text-gray-900">Horário de Atendimento</h3>
-                <p className="mt-2 text-gray-600">Segunda a Sexta: 8h às 18h</p>
-                <p className="text-gray-600">Sábado: 8h às 12h</p>
-              </div>
-
-              <div className="overflow-hidden rounded-xl">
-                <img
-                  src={site.backgrounds.consultoriaContato}
-                  alt="Mais Talent escritório"
-                  className="h-48 w-full object-cover"
-                />
-              </div>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

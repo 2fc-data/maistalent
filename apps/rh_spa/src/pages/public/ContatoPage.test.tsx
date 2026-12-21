@@ -1,0 +1,90 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { ContatoPage } from './ContatoPage';
+
+const { postMock } = vi.hoisted(() => ({ postMock: vi.fn() }));
+
+vi.mock('@/services/api', () => ({
+  api: { post: postMock },
+}));
+
+async function fillAndSubmit() {
+  render(<ContatoPage />);
+  await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
+  await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
+  await userEvent.type(screen.getByPlaceholderText('Assunto*'), 'Contato site');
+  await userEvent.type(screen.getByPlaceholderText('Mensagem*'), 'Olá');
+  await userEvent.click(screen.getByRole('button', { name: /enviar/i }));
+}
+
+describe('ContatoPage', () => {
+  beforeEach(() => {
+    postMock.mockReset();
+  });
+
+  it('reproduz os campos do site original (placeholders Nome*, Email*, Assunto*, Mensagem*)', () => {
+    render(<ContatoPage />);
+
+    expect(screen.getByPlaceholderText('Nome*')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Email*')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Assunto*')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Mensagem*')).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/telefone/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/empresa/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^enviar$/i })).toBeInTheDocument();
+  });
+
+  it('envia subject no payload (contrato do ContactDto)', async () => {
+    postMock.mockResolvedValue({ data: {} });
+
+    await fillAndSubmit();
+
+    expect(postMock).toHaveBeenCalledTimes(1);
+    const [url, body] = postMock.mock.calls[0];
+    expect(url).toBe('/contact');
+    expect(body).toMatchObject({
+      name: 'Maria',
+      email: 'maria@example.com',
+      subject: 'Contato site',
+      message: 'Olá',
+    });
+  });
+
+  it('mostra estado de sucesso quando a API responde', async () => {
+    postMock.mockResolvedValue({ data: {} });
+
+    await fillAndSubmit();
+
+    expect(await screen.findByText(/mensagem enviada/i)).toBeInTheDocument();
+  });
+
+  it('mostra erro quando a API falha (role=alert)', async () => {
+    postMock.mockRejectedValue({
+      response: { data: { message: ['Assunto é obrigatório'] } },
+    });
+
+    await fillAndSubmit();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/obrigat/i);
+    // o formulário continua visível para nova tentativa
+    expect(screen.getByPlaceholderText('Assunto*')).toBeInTheDocument();
+  });
+
+  it('desabilita o botão durante o envio', async () => {
+    postMock.mockImplementation(
+      () => new Promise((resolve) => setTimeout(() => resolve({ data: {} }), 50)),
+    );
+
+    render(<ContatoPage />);
+    await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
+    await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
+    await userEvent.type(screen.getByPlaceholderText('Assunto*'), 'Contato site');
+    await userEvent.type(screen.getByPlaceholderText('Mensagem*'), 'Olá');
+
+    const button = screen.getByRole('button', { name: /enviar/i });
+    await userEvent.click(button);
+
+    expect(screen.getByRole('button', { name: /enviando/i })).toBeDisabled();
+  });
+});

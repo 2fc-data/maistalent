@@ -30,8 +30,8 @@ import img53 from '@/assets/site/img53.jpg';
 export const site = {
   name: 'Mais Talent',
   tagline: 'Consultoria Especializada em Gestão de Pessoas',
-  phone: '(17) 3235-5566',
-  whatsapp: '5517999727295',
+  phone: '(17) 99719-7078',
+  whatsapp: '5517997197078',
   email: 'contato@maistalent.com.br',
   address: 'Av. Dr. Nelson D\'Ávila, 1.451 – Sala 1203, Centro – São José do Rio Preto/SP',
   cep: '15015-210',
@@ -41,7 +41,7 @@ export const site = {
   social: {
     linkedin: 'https://www.linkedin.com/company/maistalent/',
     facebook: 'https://www.facebook.com/maistalentbrasil',
-    instagram: 'https://www.instagram.com/maistalentbrasil/',
+    instagram: 'https://www.instagram.com/maistalentconsultoria',
   },
   backgrounds: {
     sobreNos: bgSobreNos,
@@ -109,7 +109,7 @@ export const site = {
         'Planos de carreira',
         'Quadro de sucessão',
         'Desenvolvimento de talentos',
-        'Retenção de高手',
+        'Retenção de talentos',
       ],
     },
     {
@@ -182,6 +182,21 @@ export const site = {
         'Mentoria',
       ],
     },
+    {
+      id: 'teste-vocacional',
+      title: 'Teste Vocacional',
+      shortTitle: 'Teste Vocacional',
+      slug: 'teste-vocacional',
+      description:
+        'Um teste vocacional é uma ferramenta projetada para ajudar indivíduos a identificar carreiras ou campos de estudo que se alinhem com seus interesses, habilidades, valores e personalidades.',
+      image: img3,
+      features: [
+        'Autoconhecimento de habilidades, interesses e valores',
+        'Exploração de carreiras alinhadas ao perfil',
+        'Tomada de decisão mais informada',
+        'Planejamento educacional e de carreira',
+      ],
+    },
   ],
   testimonials: [
     {
@@ -208,7 +223,7 @@ export const site = {
   ],
   statistics: [
     { value: '98%', label: 'Clientes satisfeitos' },
-    { value: '15+', label: 'Anos de experiência' },
+    { value: '18', label: 'Anos de experiência' },
     { value: '500+', label: 'Projetos entregues' },
     { value: '10k+', label: 'Profissionais atendidos' },
   ],

@@ -237,7 +237,189 @@ export const site = {
       { year: '2024', text: 'Novos produtos e parcerias estratégicas no mercado nacional.' },
     ],
   },
+  /* Conteúdo transcrevido do site original
+     (maistalent.com.br/mentoria-de-carreira/ e /em-busca-de-recolocacao/) */
+  mentoria: {
+    sections: [
+      {
+        title: 'O que é Coaching ?',
+        blocks: [
+          { kind: 'p', text: 'Coaching é a maior e melhor metodologia de desenvolvimento e capacitação humana existente na atualidade.' },
+          { kind: 'p', text: 'É um mix de recursos que utiliza técnicas, ferramentas e conhecimentos de diversas ciências como a administração, gestão de pessoas, psicologia, neurociência, recursos humanos, planejamento estratégico, entre outras visando à conquista de grandes e efetivos resultados em qualquer contexto, seja pessoal, profissional, social, familiar, espiritual ou financeiro. Trata-se de um processo que produz mudanças positivas e duradouras em um curto espaço de tempo de forma efetiva e acelerada.\nCoaching significa tirar um indivíduo de seu estado atual e levá-lo ao estado desejado de forma rápida e satisfatória.' },
+          { kind: 'p', text: 'O processo de Coaching é uma oportunidade de visualização clara dos pontos individuais, de aumento da autoconfiança, de quebrar barreiras de limitação, para que as pessoas possam conhecer e atingir seu potencial máximo e alcançar suas metas de forma objetiva e, principalmente, assertiva.\nConduzido de maneira confidencial, o processo de Coaching é realizado através das chamadas sessões, onde um profissional chamado Coach tem a função de estimular, apoiar e despertar em seu cliente, também conhecido como “coachee”, o seu potencial infinito para que este conquiste tudo o que deseja.' },
+          { kind: 'quote', text: '“A essência do coaching é ajudar a pessoa a mudar orientando-a a caminhar em uma nova direção em busca de resultados rápido.”' },
+          { kind: 'p', text: 'O coaching é sobre tudo aprender com as experiências, liberar o potencial e maximizar a sua performance e, ainda, superar obstáculos com elegância e sabedoria. É também sobre produzir mais e trabalhar menos e ajudar a pessoa a realizar além do que ela pensa que pode.' },
+          { kind: 'p', text: 'Você sabe o que é coaching? Se não, pode estar perdendo boas oportunidades.' },
+          { kind: 'p', text: 'Coaching é uma palavra que vem se tornando cada vez mais presente quando o assunto é carreira ou gestão empresarial.' },
+          { kind: 'p', text: 'A definição de coaching é literalmente treinamento, mas quando falamos em coaching estamos falando em uma metodologia que tem como objetivo ajudar a uma pessoa ou grupo de pessoas a realizarem uma mudança da maneira que ela quer e em direção ao objetivo que ela quiser.' },
+          { kind: 'p', text: 'Se você ainda não sabe exatamente o que é coaching e quais suas metodologias, podemos traçar uma primeira definição como sendo um treinamento que leva a uma mudança de posicionamento em estratégias pessoais para se alcançar as mais variadas metas possíveis.' },
+        ],
+      },
+      {
+        title: 'Como funciona o coaching',
+        blocks: [
+          { kind: 'p', text: 'O treinamento em coaching ajuda pessoas e empresas a se desenvolverem de forma mais rápida e eficiente produzindo resultados mais satisfatórios e imediatos.' },
+          { kind: 'p', text: 'A atividade de coaching trabalhada através da aplicação de um conjunto de técnicas próprias apoiadas por habilidades específicas e competências, além de padrões e princípios éticos fundamentais.' },
+          { kind: 'p', text: 'Coaching é algo mais focado no desenvolvimento do indivíduo e suas expertises. Ele visa contribuir para o aperfeiçoamento do aprendizado e amadurecimento emocional, tendo reflexos em diversas dimensões, como a melhoria dos processos decisórios, planejamento estratégico, designação de tarefas, entre outras.' },
+          { kind: 'p', text: 'A função do Coaching é ajudar as pessoas a mudarem na maneira que elas querem, ajudando-as a caminhar na direção do que elas querem ir. O coaching apoia a pessoa em todos os níveis do processo de tornar-se quem ela quer ser e ser o melhor que ela pode.' },
+        ],
+      },
+      {
+        title: 'Os tipos de Coaching',
+        blocks: [
+          { kind: 'p', text: 'Podemos dividir o coaching em duas áreas, com objetivos bem diferenciados e metodologias próprias, a do Coaching Profissional e Coaching Pessoal.' },
+          { kind: 'p', text: 'O Coaching Pessoal é um processo focado em promover mudanças no âmbito da pessoa. É um processo indicado para pessoas que querem promover mudanças de hábito e comportamentos que possam estar limitando o desenvolvimento e aprimoramento do indivíduo em diversas áreas, tanto a pessoal quanto a empresarial.' },
+          { kind: 'p', text: 'Já o Coaching Profissional é um processo onde o foco é a mudança na empresa ou em um grupo de colaboradores. O processo se desenvolve com um profissional de coaching, que aplicando técnicas, metodologia e ferramentas de coaching.' },
+        ],
+      },
+      {
+        title: 'Qual é a função do Coach',
+        blocks: [
+          { kind: 'p', text: 'A função do coach atualmente é orientar as pessoas para que aprendam por si mesmo. Fornecer as armas para que se tornem desbravadoras do próprio desenvolvimento e isso é a essência do empreendedorismo.' },
+          { kind: 'p', text: 'Ensinar as pessoas a extrair lições certas de suas experiências, a encontrar outras pessoas que possam ajudá-las e a obter seu próprio feedback e informações.' },
+          { kind: 'p', text: 'O coaching é mais uma ferramenta que o profissional possui para apoia-lo em sua luta pelo sucesso pessoal e empresarial. Em um cenário cada vez mais competitivo o coaching pode fazer a diferença.' },
+        ],
+      },
+      {
+        title: 'Benefícios de Contratar um Coach',
+        blocks: [
+          { kind: 'p', text: 'O Coaching, é o método mais eficaz de desenvolvimento humano, os benefícios são inúmeros, tanto no âmbito pessoal como no profissional.' },
+          { kind: 'p', text: 'As sessões tem como finalidade criar um método de autorreflexão, autoconhecimento, e autodesenvolvimento da pessoa envolvida no processo.' },
+          { kind: 'p', text: 'As ferramentas utilizadas no Coaching foram desenvolvidas através de ciências como:\nAdministração, Filosofia, Sociologia, Psicologia, Antropologia, entre outras, que juntas proporcionam o aprimoramento de habilidades e capacidades que visam o despertar do potencial humano.' },
+          { kind: 'p', text: 'O Coaching profissional traz muitos benefícios importantes: novas perspectivas sobre desafios pessoais, melhoria da habilidade na tomada de decisões, aumento da eficácia interpessoal e aumenta da confiança e melhora significativa na produtividade e satisfação na vida pessoal, no trabalho e no alcance de objetivos importantes.' },
+          { kind: 'p', text: '1- Aumento da Produtividade\nO Coaching profissional maximiza o potencial e, portanto, desbloqueia fontes latentes de produtividade.\nEstatísticas:' },
+          { kind: 'ul', items: [
+            '70% de aumento da produtividade na Performance do Trabalho',
+            '61% de aumento da produtividade no Gerenciamento dos Negócios',
+            '57% de aumento da produtividade no Gerenciamento de Equipes',
+            '51% de aumento da produtividade na Eficácia de Equipes',
+          ] },
+          { kind: 'p', text: '2- Pessoas Positivas\nO desenvolvimento da auto-confiança dos profissionais para enfrentar desafios é fundamental para atender às demandas organizacionais. Estatísticas:' },
+          { kind: 'ul', items: [
+            '80% de aumento da Confiança Pessoal',
+            '73% de aumento da Qualidade dos Relacionamentos',
+            '72% de aumento das Competências de Comunicação',
+            '67% de aumento do Equilíbrio Trabalho / Vida Pessoal',
+          ] },
+        ],
+      },
+      {
+        title: 'Benefícios para o cliente',
+        blocks: [
+          { kind: 'ul', items: [
+            'Fortalecimento do autoconhecimento pessoal',
+            'Fortalecimento das competências profissionais',
+            'Fortalecimento das habilidades inter-pessoais',
+            'Resolução de conflitos',
+            'Superação de bloqueios',
+            'Desenvolvimento da flexibilidade',
+            'Estímulo à criatividade',
+            'Aumento da autoconfiança',
+            'Aumento da eficiência em se comunicar',
+            'Melhora da qualidade dos relacionamentos',
+            'Maximização da administração do tempo',
+            'Maximização dos investimentos e do patrimônio pessoal',
+            'Desenvolvimento da capacidade de decisão',
+            'Desenvolvimento da imagem e marketing pessoal',
+            'Obtenção de alto desempenho em tudo o que faz',
+            'Aumento da qualidade de vida',
+            'Aumento da produtividade',
+          ] },
+        ],
+      },
+      {
+        title: 'Benefícios para a Empresa',
+        blocks: [
+          { kind: 'ul', items: [
+            'Evidência do comprometimento da empresa em desenvolver seu pessoal',
+            'Investimento seguro em alto desempenho',
+            'Melhora substancial do trabalho da equipe',
+            'Manutenção dos profissionais chave gerando: 1. economia em retreinamento 2. manutenção de talentos 3. aumento na produtividade',
+            'Construção de relacionamentos confiáveis',
+            'Fortalecimento das competências de liderança',
+            'Elevação da auto-confiança da equipe',
+            'Desenvolvimento da iniciativa e comunicação',
+            'Elevação da capacidade de lidar com adversidades',
+            'Alinhamento com as estratégias da empresa',
+            'Aumento da produtividade',
+            'Aumento dos resultados desejados',
+          ] },
+        ],
+      },
+      {
+        title: 'Clientes satisfeitos',
+        blocks: [
+          { kind: 'p', text: 'Praticamente todas as empresas e indivíduos que contratam um Coach está satisfeito.' },
+          { kind: 'p', text: 'Estatísticas:' },
+          { kind: 'ul', items: [
+            '99% Satisfeitos ou Bastante Satisfeitos com todo o processo',
+            '96% Repetiria o processo',
+          ] },
+          { kind: 'p', text: 'Fonte: ICF (International Coach Federation) Global Coaching Client Study encomendado pela ICF mas conduzido de forma independente pela PricewaterhouseCoopers.' },
+          { kind: 'p', text: 'Maiores informações visite o site da ICF (International Coach Federation)' },
+        ],
+      },
+      {
+        title: 'Especialidades',
+        blocks: [
+          { kind: 'ul', items: [
+            'COACHING DE CARREIRA',
+            'COACHING PESSOAL',
+            'COACHING DE RELACIONAMENTO',
+            'COACHING COMPORTMENTAL',
+          ] },
+        ],
+      },
+    ],
+    cta: 'Entre em contato. Teremos o maior prazer em atende-lo!',
+  },
+  recolocacao: {
+    title: 'Processo de Recolocação Profissional: da qualificação do currículo ao resultado de carreira',
+    intro: [
+      'Neste processo vou te direcionar de maneira rápida e assertiva, como se recolocar frente ao mercado de trabalho.',
+      'Iremos elaborar um plano personalizado para você, de acordo com o seu momento, necessidades e objetivos com a sua carreira alinhada com seu propósito de vida, com isso também iria te beneficiar da transferência de conhecimento e experiência de carreira que adquiri ao logo desses anos em minha jornada, já vivi muitas de suas dores no momento e que irá te apresentar técnicas, ferramentas e estratégias para transformar seu objetivo de carreira em resultado.',
+      'Com a minha experiência de +14 anos em desenvolvimento de carreiras e pessoas no mundo corporativo de RH em empresas de diferentes portes, com referência em tudo o que desenvolvi de alto impacto no desenvolvimento da carreira com diversos profissionais, irei te apresentar um método que funcionou comigo e também irá funcionar com você!',
+    ],
+    stepsTitle: 'Passo a passo do processo:',
+    steps: [
+      'Fase 1 – Conhecendo o perfil do profissional – Quem é você?',
+      'Fase 2 – Aprofundamento na história de vida e carreira / Revisão de currículo e linkedin',
+      'Fase 3 – Definição de objetivo profissional / entender as satisfações e Insatisfações profissionais',
+      'Fase 4 – Simulação de Entrevista & Histórico das realizações',
+      'Fase 5 – Aplicação de Tetess comportamentais e Psicológicos.',
+      'Fase 6 – Identificar talentos e crenças limitantes / Interação com o mercado de trabalho.',
+      'Fase 7 – Expansão da consciência e conexão com o processo – sugestão de leituras.',
+      'Fase 8 – Prática com fundamentação na Neurociência e PNL.',
+      'Fase 9 – Reconhecendo suas potencialidades / Alinhamento de estratégia / Apoio com a tomada de decisão.',
+      'Fase 10 – Fechamento do processo / Insights / feedbacks.',
+    ],
+    successTitle: 'O seu sucesso é nosso sucesso!',
+    testimonialsTitle: 'Depoimentos de nossos clientes',
+    testimonials: [
+      {
+        quote: '”A primeira mudança que o processo me trouxe, foi a redescoberta de meu verdadeiro “EU”. Redescobri as minhas qualidades e aptidões que nem imaginava ter!\n\nAntes, eu sentia muita insegurança e conseguia visualizar somente as minhas fraquezas e não acreditava na minha própria capacidade de vencer.\n\nLogo de inicio, já fui me sentindo liberta da insegurança, incerteza, do medo…\n\nComecei a me sentir mais alegre, bonita! Eu não tinha prazer nem de me arrumar no dia a dia porque me sentia feia, não me via atraente.\n\nCom o processo, isso tudo foi banido de minha vida, me transformei em uma nova e verdadeira mulher, onde pude exalar minha verdadeira essência feminina, competente e confiante que me tornei!\n\nNo aspecto profissional, eu consegui enxergar minhas fraquezas de sempre me omitir, me calar e ser muitas vezes submissa. Hoje, sei me expressar, me fazer ser notada e principalmente lidar com o trabalho em equipe e tomar decisões.\n\nConsigo planejar e executar estratégias e principalmente a dizer “NÃO” quando deve ser dito de uma forma natural e sutil.\n\nTodo esse processo me trouxe uma luz interna e que refletiu externamente onde pessoas mais próximas, como familiares e amigos, puderam notar essa diferença de paz, felicidade completa que pude alcançar.\n\nO mais importante de todo o processo, foi que eu encontrei a paz, pude fazer as pazes comigo mesma onde me levou a paz interior…\n\nTrouxe-me a luz na sombra que eu vivia, a tranquilidade para minha mente, o sorriso estampado em meu rosto.\n\nE com todos esses ensinamento de antes de querer qualquer coisa, estar bem comigo em primeiro lugar, assim consegui meu emprego, “estou recolocada” realizada e feliz!\n\nObrigada a Mais Talent Consultoria pelo apoio e dedicação.',
+        author: 'Eva Cristina da Silva Lopes Pereira',
+        role: 'Analista de Suporte Técnico em Departamento Pessoal',
+      },
+      {
+        quote: '”A proposta para participar do processo de Recolocação surgiu em uma fase de total mudança a qual eu estava passando. Através de um processo seletivo eu tive a oportunidade de conhecer o trabalho de recolocação e o que mais me chamou a atenção e me incentivou a participar foi a oportunidade que eu teria de rever todo o meu histórico profissional e entender até onde eu ainda poderia chegar.\n\nA minha recolocação foi ágil e logo nas primeiras sessões eu tive a oportunidade de iniciar na empresa a qual eu atuo nos dias de hoje.\n\nO processo foi além do esperado pois, além da recolocação a cada sesão eu podia compreender diversos acontecimentos do meu dia-a-dia profissional e também pessoal. Todas essas situações eram analisadas e ao final de cada seção era possível entender os motivos e quais as melhorias poderiam ser tomadas em situações futuras.\n\nAtravés de cada atividade que me era designada eu poderia desenvolver uma etapa de minha carreira profissional e quais as falhas e acertos que eu estava tendo neste processo de desenvolvimento.\n\nEu só tenho a agradecer toda dedicação desde o início do processo e todo ensinamento que me fez compreender e entender que nossa carreira precisa de atenção e que com a ajuda de uma excelente profissional nós conseguimos sempre aprender com nossas falhas e transforma-las sempre em melhorias.',
+        author: 'Karine Salti Coutinho',
+        role: 'Analista de RH',
+      },
+      {
+        quote: '”Tenho muito o que falar desse processo, pois me ajudou muito. Melhorou minha parte profissional e pessoal. A cada sessão que passava me dedicava mais e com isso meus problemas ficaram menores que minha motivação. E estou até hoje com a mesma disposição e esforço de quando eu fazia as sessões, foi uma grande oportunidade e agradeço muito pela experiência.',
+        author: 'Patrício Galhardo Oliveira',
+        role: 'Analista de Marketing',
+      },
+      {
+        quote: '”Após a minha primeira experiência como desempregado depois de 17 anos de mercado, me senti perdido e, realmente sem saber como agir, procurei a Liriani e a consultoria especializada em recolocação. Liguei para ela assim que soube que eu iria ser dispensado da empresa. A minha primeira reação foi pressioná-la para me recolocar o mais breve possível. Eu queria que ela me mandasse o maior número de vagas no meu tempo. Enfim, aceitei o processo de recolocação e, aos poucos fui entendendo que a Mais Talent não é uma empresa de busca de vagas e, sim uma empresa que está preocupada em nos tornar pessoas e profissionais melhores e mais preparados para o mercado de trabalho e para a vida pessoal. As mudanças são incomensuráveis, minha forma de ver as minhas atitudes mudaram completamente, consegui organizar as minhas ideias e chegar na conclusão do que eu deveria mudar para alcançar o sucesso novamente, estar preparado para performar adequadamente nas entrevistas. E consegui, em menos de 2 meses já estou recolocado, recebi “n” contatos de empresas para entrevistas e depois de muita técnica não me deixei levar pelo desespero. Agradeço imensamente a Mais Talent representada aqui pela Liriani por todo o suporte nesse período.',
+        author: 'Tiago Alves Ferreira',
+        role: 'Gestor de Operações',
+      },
+    ],
+  },
 } as const;
 
 export type Service = (typeof site.services)[number];
 export type Testimonial = (typeof site.testimonials)[number];
+export type ContentBlock = (typeof site.mentoria.sections)[number]['blocks'][number];

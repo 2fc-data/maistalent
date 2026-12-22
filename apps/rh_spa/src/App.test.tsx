@@ -1,7 +1,21 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+vi.mock('./services/posts.service', () => ({
+  fetchPosts: vi.fn().mockResolvedValue([]),
+  fetchPostBySlug: vi.fn().mockResolvedValue({
+    slug: 'meu-post',
+    title: 'Meu Post',
+    date: '2018-08-02T00:00:00',
+    excerpt: 'Resumo',
+    coverUrl: '',
+    categories: ['Artigos'],
+    content: '<p>Conteúdo</p>',
+  }),
+}));
+
 import { AppRoutes } from './App';
 
 function renderRoute(path: string) {
@@ -20,7 +34,7 @@ describe('AppRoutes', () => {
     ['/em-busca-de-recolocacao', /recoloca|em busca/i],
     ['/para-clientes/etapas-do-projeto', /etapas/i],
     ['/para-clientes/contratamos-talentos', /contratamos/i],
-    ['/artigos', /artigos/i],
+    ['/artigos', /novidades/i],
   ];
 
   it.each(newRoutes)('rota %s renderiza a página correspondente', (path, heading) => {
@@ -37,8 +51,8 @@ describe('AppRoutes', () => {
     ).toHaveAttribute('href', '/');
   });
 
-  it('/artigos/:slug renderiza o detalhe do artigo', () => {
+  it('/artigos/:slug renderiza o detalhe do artigo', async () => {
     renderRoute('/artigos/meu-post');
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Meu Post' })).toBeInTheDocument();
   });
 });

@@ -1,66 +1,116 @@
-import { site } from '@/data/site';
+import { Link } from 'react-router-dom';
 import { SEO } from '@/components/SEO/SEO';
+import { PreFooterBand } from '@/components/site/PreFooterBand';
+import bgSobreNos from '@/assets/site/bg-sobre-nos.jpg';
+import liriani2 from '@/assets/site/liriani-2.jpeg';
+import liriani5 from '@/assets/site/liriani-5.jpeg';
 
 export function SobrePage() {
   return (
     <div>
       <SEO title="Sobre Nós" canonical="/sobre" />
-      {/* Hero */}
-      <section className="relative bg-primary py-20">
-        <div className="absolute inset-0">
-          <img src={site.backgrounds.sobreNos} alt="" className="h-full w-full object-cover opacity-20" />
-        </div>
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-white sm:text-5xl">{site.about.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/80">{site.about.subtitle}</p>
+
+      {/* Page title */}
+      <section
+        className="relative bg-cover bg-center py-24"
+        style={{ backgroundImage: `url(${bgSobreNos})` }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="text-4xl font-bold text-white sm:text-5xl">Sobre Nós</h1>
+          <div className="mt-3 text-lg text-white/85">Apresentação</div>
         </div>
       </section>
 
-      {/* Missão, Visão, Valores */}
-      <section className="py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 md:grid-cols-3">
-            <div>
-              <h2 className="text-xl font-bold text-primary">Missão</h2>
-              <p className="mt-3 text-gray-600">{site.about.mission}</p>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-primary">Visão</h2>
-              <p className="mt-3 text-gray-600">{site.about.vision}</p>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-primary">Valores</h2>
-              <ul className="mt-3 space-y-2">
-                {site.about.values.map((v) => (
-                  <li key={v} className="flex items-center gap-2 text-gray-600">
-                    <svg className="h-4 w-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <div className="mx-auto max-w-[1130px] px-4 py-16 sm:px-6 lg:px-8">
+        {/* Nossa História */}
+        <section>
+          <h3 className="text-2xl font-semibold text-gray-900">Nossa História</h3>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-gray-700">
+            <p>
+              A consultoria está sediada na cidade de São José do Rio Preto/SP com atendimento aos
+              clientes em todos os portes empresariais, assim como em todo segmento de mercado.
+              Buscamos sempre construir parcerias através de atuação como RH estratégico,
+              aconselhando e apoiando Parceiro-Cliente nas soluções em Gestão Humana, tendo seu
+              capital intelectual como fonte impulsionadora do negócio.
+            </p>
+            <p>
+              <strong className="font-semibold">Mudança de Marca.</strong> Resolvemos mudar a nossa
+              marca e trazer um slogan que representa tudo aquilo que buscamos aos nossos clientes,
+              “Mais” profissionalismo, “Mais” confiabilidade, “Mais” talentos para o seu negócio,
+              enfim mais talent junto com o seu crescimento. Profissional e pessoal.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Timeline */}
-      <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl font-bold text-gray-900">Nossa Trajetória</h2>
-          <div className="mt-12 space-y-8">
-            {site.about.history.map((item) => (
-              <div key={item.year} className="flex gap-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
-                  {item.year}
-                </div>
-                <p className="pt-3 text-gray-600">{item.text}</p>
-              </div>
-            ))}
+        {/* Quem Somos */}
+        <section className="mt-12">
+          <h3 className="text-2xl font-semibold text-gray-900">Quem Somos</h3>
+          <p className="mt-4 text-base leading-relaxed text-gray-700">
+            Uma empresa com 18 anos de atuação no mercado de Recursos Humanos, especializado em
+            Desenvolvimento Humano Empresarial, com profissionais com base sólida de competências
+            técnicas-cientificas, assegurando aos parceiros clientes a confiança de serem orientados
+            por consultores experientes em seu exercício profissional.
+          </p>
+          <Link
+            to="/servicos"
+            className="mt-6 inline-block bg-[#2d3748] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1a202c]"
+          >
+            Nossos Serviços
+          </Link>
+        </section>
+
+        {/* Nossa Missão */}
+        <section className="mt-12">
+          <h3 className="text-2xl font-semibold text-gray-900">Nossa Missão</h3>
+          <p className="mt-4 text-base leading-relaxed text-gray-700">
+            Ser referência na área de Gestão Humana Organizacional, posicionando-se como RH
+            estratégico oferecendo soluções diferenciadas de forma a contribuir e consolidar os
+            resultados do negócio de nossos parceiro-cliente.
+          </p>
+        </section>
+
+        {/* Nossos Valores */}
+        <section className="mt-12">
+          <h3 className="text-2xl font-semibold text-gray-900">Nossos Valores</h3>
+          <p className="mt-4 text-base leading-relaxed text-gray-700">
+            Estabelecer uma relação profissional de forma a acolher as necessidades do
+            parceiro-cliente, resguardando sua identidade e sigilo, mantendo uma conduta transparente
+            com veracidade nas informações e preservando a ética profissional.
+          </p>
+        </section>
+
+        {/* Liriani Guardiano */}
+        <section className="mt-12">
+          <h3 className="text-2xl font-semibold text-gray-900">Liriani Guardiano</h3>
+          <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
+            <div className="space-y-4 text-base leading-relaxed text-gray-700">
+              <p>
+                Sou fundadora da empresa MAIS TALENT CONSULTORIA, atuo na área de Recursos Humanos há
+                18 anos. Formada em Psicologia e Administração de Empresas, com Pós-Graduação em
+                Recursos Humanos, Especialização em Psicanálise.
+              </p>
+              <p>
+                Atualmente sou mentora de carreira tendo como missão de vida, ajudar pessoas a se
+                encontrarem na carreira e se recolocarem, de maneira rápida e assertiva e que esteja
+                de encontro com seus talentos.
+              </p>
+              <p>
+                Realizo também atividades na função consultiva dentro da área RH, tendo como filosofia
+                de gestão, a humanização dos processos e a busca por resultado como consequências,
+                acreditando no desenvolvimento humano como fonte principal para alavancar os negócios.
+                Ministro Workshops e Palestras personalizadas de acordo com necessidade do negócio.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <img src={liriani2} alt="Liriani Guardiano" className="h-auto w-full" />
+              <img src={liriani5} alt="Liriani Guardiano" className="h-auto w-full" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <PreFooterBand />
     </div>
   );
 }

@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "conteudo-em-breve",
+    "title": "Artigos em breve",
+    "date": "2026-01-01T00:00:00",
+    "excerpt": "Conteúdo de exemplo do fallback estático. Execute npm run sync:posts para gerar os artigos reais.",
+    "content": "<p>Este é o conteúdo de exemplo do fallback estático. Execute <code>npm run sync:posts</code> para gerar o conteúdo real do blog.</p>",
+    "coverUrl": "",
+    "categories": ["Artigos"]
+  }
+]

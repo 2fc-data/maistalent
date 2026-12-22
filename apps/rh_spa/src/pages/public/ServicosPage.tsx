@@ -1,68 +1,110 @@
 import { Link } from 'react-router-dom';
-import { site } from '@/data/site';
 import { SEO } from '@/components/SEO/SEO';
+import bgServicos from '@/assets/site/bg-servicos-1.jpg';
+import imgGestao from '@/assets/site/gestao-carreira-sucessao.jpg';
+import imgHeadhunter from '@/assets/site/img1.jpg';
+import imgDiagnostico from '@/assets/site/diagnostico-organizacional-800x420.jpg';
+import imgRecolocacao from '@/assets/site/recolocacao-mercado-trabalho.jpg';
+import imgMentoria from '@/assets/site/coaching-executivo.jpg';
+import imgCurso from '@/assets/site/img53.jpg';
+import imgTreinamento from '@/assets/site/treinamento-desenvolvimento-800x420.jpg';
+import imgVocacional from '@/assets/site/img3.jpg';
+
+/** Grid "Todos os nossos serviços" do alvo (8 itens, ordem do alvo). */
+const servicos = [
+  { title: 'Gestão de Carreira e Sucessão', image: imgGestao, to: '/servicos/gestao-de-carreira-e-sucessao' },
+  { title: 'Headhunter', image: imgHeadhunter, to: '/servicos/recrutamento-e-selecao' },
+  { title: 'Diagnóstico Organizacional / Pesquisa de Clima', image: imgDiagnostico, to: '/servicos/diagnostico-organizacional-pesquisa-de-clima' },
+  { title: 'Recolocação no mercado de trabalho', image: imgRecolocacao, to: '/servicos/recolocacao-no-mercado-de-trabalho' },
+  { title: 'Mentoria de Carreira', image: imgMentoria, to: '/mentoria-de-carreira' },
+  { title: 'Curso Preparatório', image: imgCurso, to: '/contato' },
+  { title: 'Treinamento e Desenvolvimento', image: imgTreinamento, to: '/servicos/treinamento-e-desenvolvimento' },
+  { title: 'Teste Vocacional', image: imgVocacional, to: '/servicos/teste-vocacional' },
+];
 
 export function ServicosPage() {
   return (
     <div>
       <SEO title="Serviços" canonical="/servicos" />
-      {/* Hero */}
-      <section className="relative bg-primary py-20">
-        <div className="absolute inset-0">
-          <img src={site.backgrounds.servicos} alt="" className="h-full w-full object-cover opacity-20" />
+
+      {/* Page title */}
+      <section
+        className="relative bg-cover bg-center py-24"
+        style={{ backgroundImage: `url(${bgServicos})` }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="text-4xl font-bold text-white sm:text-5xl">Serviços</h1>
+          <div className="mt-3 text-lg text-white/85">O que fazemos</div>
         </div>
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-white sm:text-5xl">Nossos Serviços</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/80">
-            Soluções completas e personalizadas em gestão de pessoas para cada fase da sua organização.
+      </section>
+
+      {/* Intro band */}
+      <div className="bg-[#f3f3f3] py-12">
+        <div className="mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+          <h3 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
+            Mais Talent Desenvolvendo e Treinando Pessoas
+          </h3>
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-gray-600">
+            18 anos de atuação no mercado de Recursos Humanos , especializada em Desenvolvimento
+            Humano Empresarial, profissionais com base sólida de competências técnicas-cientificas,
+            assegurando aos parceiros clientes a confiança de serem orientados por consultores
+            experientes em seu exercício profissional.
+          </p>
+        </div>
+      </div>
+
+      {/* Observação + índice de sucesso */}
+      <section className="py-14">
+        <div className="mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+          <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-700">
+            Observação: Como DIFERENCIAL em nosso processo, realizamos o “Coaching de Acompanhamento e
+            Adaptabilidade” do profissional à CIA (custo zero), dentro do período de experiência.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-gray-700">
+            A eficiência de nossos métodos têm garantido índices de sucesso com média de 98% nos
+            processos realizado.
           </p>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-16">
+      {/* Grid de serviços */}
+      <section className="pb-16">
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="space-y-12">
-            {site.services.map((service, index) => (
-              <div
-                key={service.id}
-                className={`flex flex-col gap-8 ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}
-              >
-                <div className="md:w-1/2">
-                  <div className="overflow-hidden rounded-xl">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+          <h3 className="text-center text-2xl font-semibold text-gray-900">
+            Todos os nossos serviços
+          </h3>
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {servicos.map((servico) => (
+              <Link key={servico.title} to={servico.to} className="group text-center">
+                <div className="mx-auto aspect-[800/420] overflow-hidden">
+                  <img
+                    src={servico.image}
+                    alt={servico.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
-                <div className="flex flex-col justify-center md:w-1/2">
-                  <h2 className="text-2xl font-bold text-gray-900">{service.title}</h2>
-                  <p className="mt-4 text-gray-600">{service.description}</p>
-                  <ul className="mt-6 space-y-2">
-                    {service.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-gray-600">
-                        <svg className="h-4 w-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/servicos/${service.slug}`}
-                    className="mt-6 inline-flex items-center text-sm font-semibold text-primary hover:underline"
-                  >
-                    Saiba mais
-                    <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                  </Link>
-                </div>
-              </div>
+                <h3 className="mt-4 text-base font-medium text-gray-900 group-hover:text-primary">
+                  {servico.title}
+                </h3>
+              </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA final */}
+      <section className="bg-[#f3f3f3] py-14">
+        <div className="mx-auto flex max-w-[1130px] flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+          <h3 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
+            Entre em contato. Teremos o maior prazer em atende-lo!
+          </h3>
+          <Link
+            to="/contato"
+            className="inline-block shrink-0 bg-[#2d3748] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1a202c]"
+          >
+            Atendimento
+          </Link>
         </div>
       </section>
     </div>

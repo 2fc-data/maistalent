@@ -32,28 +32,11 @@ const slides: Slide[] = [
     image: treinamento,
     layers: [
       {
-        text: 'Bem-vindo a',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '200px',
-          fontSize: '34px',
-          lineHeight: '17px',
-          fontWeight: 400,
-          color: '#ffffff',
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '120px',
-          fontSize: '22px',
-        },
-      },
-      {
         text: 'MAIS TALENT',
         style: {
           position: 'absolute',
           left: '65px',
-          top: '228px',
+          top: '205px',
           fontSize: '89px',
           lineHeight: '89px',
           fontWeight: 700,
@@ -61,7 +44,7 @@ const slides: Slide[] = [
         },
         responsiveStyle: {
           left: '20px',
-          top: '148px',
+          top: '130px',
           fontSize: '42px',
           lineHeight: '42px',
         },
@@ -71,7 +54,7 @@ const slides: Slide[] = [
         style: {
           position: 'absolute',
           left: '65px',
-          top: '333px',
+          top: '310px',
           fontSize: '17px',
           lineHeight: '19px',
           fontWeight: 700,
@@ -79,16 +62,16 @@ const slides: Slide[] = [
         },
         responsiveStyle: {
           left: '20px',
-          top: '200px',
+          top: '185px',
           fontSize: '14px',
         },
       },
       {
-        text: 'A Mais Talent surgiu para atender a uma necessidade do mercado de trabalho. Nosso suporte é de extrema importância para quem está em busca de uma recolocação profissional, ou que pretende se desenvolver, crescer, evoluir como ser humano e na sua carreira.',
+        text: 'Somos referência na área de Gestão Humana Organizacional, oferecemos soluções diferenciadas de forma a contribuir e consolidar os resultados do negócio de nossos parceiro-cliente.',
         style: {
           position: 'absolute',
           left: '65px',
-          top: '375px',
+          top: '352px',
           fontSize: '13px',
           lineHeight: '21px',
           fontWeight: 300,
@@ -97,7 +80,7 @@ const slides: Slide[] = [
         },
         responsiveStyle: {
           left: '20px',
-          top: '230px',
+          top: '215px',
           fontSize: '12px',
           maxWidth: '85%',
         },
@@ -109,19 +92,19 @@ const slides: Slide[] = [
     image: recrutamento,
     layers: [
       {
-        text: '97% DE ASSERTIVIDADE',
+        text: 'Bem-vindo a',
         style: {
           position: 'absolute',
           left: '50%',
-          top: '205px',
+          top: '170px',
           transform: 'translateX(-50%)',
           fontSize: '20px',
-          fontWeight: 900,
-          color: TEAL,
+          fontWeight: 400,
+          color: '#ffffff',
           whiteSpace: 'nowrap',
         },
         responsiveStyle: {
-          top: '120px',
+          top: '95px',
           fontSize: '16px',
         },
       },
@@ -130,7 +113,7 @@ const slides: Slide[] = [
         style: {
           position: 'absolute',
           left: '50%',
-          top: '240px',
+          top: '203px',
           transform: 'translateX(-50%)',
           fontSize: '41px',
           fontWeight: 700,
@@ -138,7 +121,7 @@ const slides: Slide[] = [
           whiteSpace: 'nowrap',
         },
         responsiveStyle: {
-          top: '148px',
+          top: '122px',
           fontSize: '28px',
           whiteSpace: 'normal',
           textAlign: 'center',
@@ -149,7 +132,7 @@ const slides: Slide[] = [
         style: {
           position: 'absolute',
           left: '50%',
-          top: '289px',
+          top: '252px',
           transform: 'translateX(-50%)',
           fontSize: '27px',
           fontWeight: 700,
@@ -157,8 +140,25 @@ const slides: Slide[] = [
           whiteSpace: 'nowrap',
         },
         responsiveStyle: {
-          top: '190px',
+          top: '164px',
           fontSize: '18px',
+        },
+      },
+      {
+        text: '97% DE ASSERTIVIDADE',
+        style: {
+          position: 'absolute',
+          left: '50%',
+          top: '296px',
+          transform: 'translateX(-50%)',
+          fontSize: '20px',
+          fontWeight: 900,
+          color: TEAL,
+          whiteSpace: 'nowrap',
+        },
+        responsiveStyle: {
+          top: '206px',
+          fontSize: '16px',
         },
       },
     ],

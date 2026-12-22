@@ -418,6 +418,47 @@ export const site = {
       },
     ],
   },
+  /* Conteúdo transcrevido do site original
+     (maistalent.com.br/etapas-do-projeto/ e /contratamos-talentos/) */
+  etapasProjeto: {
+    caption: 'Veja todas as fases',
+    highlights: [
+      { title: 'Mapeamento de perfil', text: 'Identificação do perfil profissiográfico do cargo.' },
+      { title: 'Divulgação e Triagem dos currículos dentro do perfil', text: 'Identificação do potenciais dos candidatos ao cargo requerido.' },
+      { title: 'Seleção / Entrevistas', text: 'Entrevistas com os candidatos mais adequado para o cargo.' },
+      { title: 'Indicação dos Candidatos ao Cliente', text: 'Entrevistas com o cliente.' },
+    ],
+    steps: [
+      {
+        title: 'Primeira Etapa: Mapeamento de perfil',
+        paragraphs: [
+          'Descrever o perfil baseando em informações dada pelo gestor da vagas para identificar quais as competências e habilidades necessárias para posição requerida.',
+          'Somente com o “MAPEAMENTO DE PERFIL” será possível realizar uma seleção alinhada com os valores e expectativa da empresa, garantindo sucesso na contratação.',
+        ],
+      },
+      {
+        title: 'Segunda Etapa: Divulgação e Triagem dos currículos dentro do perfil',
+        paragraphs: [
+          'Realizar divulgação da vaga por meios de comunicação, realizar a triagem prévia e abordagem dos candidatos que melhor atende a necessidade de vaga.',
+        ],
+      },
+      {
+        title: 'Terceira Etapa: Seleção / Entrevistas',
+        paragraphs: [
+          'Identificar talentos com potencial para fazer a diferença na organização, com perfil adequado que melhor se enquadra à cultura e os requisitos técnicos e comportamentais do cargo.',
+        ],
+      },
+      {
+        title: 'Quarta Etapa: Indicação dos Candidatos ao Cliente',
+        paragraphs: [
+          'Apresentar candidatos que esteja comprometido com a filosofia da empresa, garantido um profissionais que traga resultado lucrativos.',
+          'Tendo como preocupação a adaptabilidade do profissional no período inicial de sua carreira dentro da companhia.',
+        ],
+      },
+    ],
+    cta: 'Lembre-se. Estamos sempre à disposição. Fale conosco quando desejar!',
+    ctaButton: 'Contato',
+  },
 } as const;
 
 export type Service = (typeof site.services)[number];

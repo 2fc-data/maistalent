@@ -74,6 +74,8 @@ export function HomePage() {
   return (
     <div>
       <SEO title="Recrutamento, Seleção e Consultoria de RH" canonical="/" />
+      {/* Home do alvo usa apenas h3s; h1 oculto preserva semântica e acessibilidade */}
+      <h1 className="sr-only">Mais Talent — Recrutamento, Seleção e Consultoria de RH</h1>
       <HeroCarousel />
 
       {/* Call Home image + CTA overlay */}

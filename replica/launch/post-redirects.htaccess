@@ -1,0 +1,9 @@
+# Post slug redirects (WP → SPA)
+# Auto-generated from apps/rh_spa/src/data/posts/posts.json
+# Include this in .htaccess or concatenate with redirects.htaccess
+
+RedirectMatch 301 ^/aplicando-o-circulo-de-zorro/?$ /artigos/aplicando-o-circulo-de-zorro
+RedirectMatch 301 ^/linha-de-losada-ja-ouviu-falar/?$ /artigos/linha-de-losada-ja-ouviu-falar
+RedirectMatch 301 ^/dolce-far-niente/?$ /artigos/dolce-far-niente
+RedirectMatch 301 ^/o-poder-da-gratidao/?$ /artigos/o-poder-da-gratidao
+RedirectMatch 301 ^/forca-impulsionadora-do-sucesso-autoestima/?$ /artigos/forca-impulsionadora-do-sucesso-autoestima

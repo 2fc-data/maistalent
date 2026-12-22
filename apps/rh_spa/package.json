@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:posts": "node scripts/sync-posts.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

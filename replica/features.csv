@@ -43,7 +43,7 @@ Fallback estatico do blog (sync:posts),artigos,must,yes,yes,src/data/posts/*.jso
 Sidebar do blog (busca/widgets),artigos,could,yes,skip,busca fora de escopo (decisao: WP comments/search out of scope)
 Pagina 404 do tema,404,must,yes,yes,fundo #23618e com caption #c3e7ff
 SEO por pagina (title/description/canonical),todas,must,yes,yes,SEO.tsx em todas as paginas publicas (Task 7)
-JSON-LD (Organization/Article/Breadcrumb),todas,should,yes,no,Task 18
+JSON-LD (Organization/Article/Breadcrumb),todas,should,yes,yes,Organization na Home; Article + BreadcrumbList no post (Task 18)
 Token de cor do tema (#7cd8d0 accent),todas,must,yes,yes,tokens em index.css (Task 4)
 Fonte Hind no site institucional,todas,must,yes,yes,font-site no wrapper do PublicLayout
 Escala tipografica do tema,todas,should,yes,yes,15px body / h1 52 / h2 48
@@ -51,9 +51,9 @@ Container 1180px,todas,should,yes,yes,topbar/header 1140px
 Footer completo (contatos + menu + copyright),todas,must,yes,yes,"4 colunas + copyright ano atual, sem SmMind (audit S2 #13)"
 Footer item "Coaching",todas,could,yes,yes,/servicos/coaching-executivo-e-life
 Links sociais (Instagram maistalentconsultoria),todas,should,yes,yes,topbar + footer (audit S2 #20/#26)
-Sitemap.xml,seo,must,yes,no,Task 18 - gerado no build
-robots.txt,seo,must,yes,no,Task 18
-Redirects WP -> SPA (301),deploy,must,yes,no,Task 19 - .htaccess Hostinger
+Sitemap.xml,seo,must,yes,yes,scripts/generate-sitemap.mjs (16 rotas fixas + 5 posts = 21 URLs)
+robots.txt,seo,must,yes,yes,public/robots.txt
+Redirects WP -> SPA (301),deploy,must,yes,yes,replica/launch/redirects.htaccess + post-redirects.htaccess (5 posts)
 Testes unitarios (vitest),quality,must,no,yes,57 testes em 14 arquivos
 Testes E2E (Playwright),quality,must,no,yes,15 specs hermeticos em 4 arquivos
 Parity report,quality,must,no,yes,gerado por este task

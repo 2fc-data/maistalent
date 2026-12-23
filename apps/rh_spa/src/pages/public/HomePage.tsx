@@ -71,9 +71,24 @@ const parceiros = [
 ];
 
 export function HomePage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Mais Talent',
+    url: 'https://www.maistalent.com.br',
+    logo: 'https://www.maistalent.com.br/logo-maistalent.png',
+    description:
+      'Consultoria de RH em São José do Rio Preto — recrutamento, seleção, treinamento e coaching.',
+    sameAs: ['https://www.instagram.com/maistalentconsultoria'],
+  };
+
   return (
     <div>
-      <SEO title="Recrutamento, Seleção e Consultoria de RH" canonical="/" />
+      <SEO
+        title="Recrutamento, Seleção e Consultoria de RH"
+        canonical="/"
+        jsonLd={jsonLd}
+      />
       {/* Home do alvo usa apenas h3s; h1 oculto preserva semântica e acessibilidade */}
       <h1 className="sr-only">Mais Talent — Recrutamento, Seleção e Consultoria de RH</h1>
       <HeroCarousel />

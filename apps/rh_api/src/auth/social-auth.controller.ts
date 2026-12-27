@@ -34,7 +34,7 @@ export class SocialAuthController {
   }
 
   private setAuthCookie(res: Response, token: string) {
-    res.cookie('token', token, {
+    res.cookie('access_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',

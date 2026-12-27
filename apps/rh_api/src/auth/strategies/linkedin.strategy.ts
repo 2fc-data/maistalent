@@ -15,6 +15,34 @@ export class LinkedinStrategy extends PassportStrategy(Strategy, 'linkedin') {
     } as any);
   }
 
+  userProfile(
+    accessToken: string,
+    done: (err?: Error | null, profile?: any) => void,
+  ): void {
+    fetch('https://api.linkedin.com/v2/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`LinkedIn userinfo failed with status ${res.status}`);
+        }
+        return res.json();
+      })
+      .then((info: any) => {
+        const displayName =
+          info.name ||
+          [info.given_name, info.family_name].filter(Boolean).join(' ') ||
+          info.email;
+        done(null, {
+          provider: 'linkedin',
+          id: info.sub,
+          displayName,
+          emails: info.email ? [{ value: info.email }] : [],
+        });
+      })
+      .catch((err) => done(err));
+  }
+
   async validate(
     accessToken: string,
     refreshToken: string,

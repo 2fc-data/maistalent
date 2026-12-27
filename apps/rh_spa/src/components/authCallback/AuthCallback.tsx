@@ -19,11 +19,16 @@ export const AuthCallback: React.FC = () => {
           });
 
           if (response.ok) {
-            const data = await response.json();
-            sessionStorage.setItem('user', JSON.stringify(data.user));
-            navigate('/');
+            const payload = await response.json();
+            const user = payload.data?.user ?? payload.user;
+            if (user) {
+              sessionStorage.setItem('user', JSON.stringify(user));
+              navigate('/dashboard', { replace: true });
+            } else {
+              navigate('/login', { replace: true });
+            }
           } else {
-            navigate('/login');
+            navigate('/login', { replace: true });
           }
         } catch {
           navigate('/login');

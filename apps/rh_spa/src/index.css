@@ -80,9 +80,10 @@
 }
 
 /* Placeholder de formulário — o default do browser (#808080) dá só 3.9:1
-   sobre branco; #767676 dá 4.54:1 (AA). Diferença visual imperceptível. */
+   sobre branco; #757575 dá 4.61:1 sobre #ffffff e 4.56:1 sobre #fdfefe
+   (AA nos dois fundos). Diferença visual imperceptível. */
 ::placeholder {
-  color: #767676;
+  color: #757575;
   opacity: 1;
 }
 

@@ -110,10 +110,10 @@ export const NewPassword: React.FC<NewPasswordProps> = ({
           </form>
           {submissionStatus && <p className="mt-4 text-center">{submissionStatus}</p>}
           <div className="flex items-center justify-between mt-6">
-            <Button variant="link" onClick={() => handleClose(false)} className="text-sm font-medium text-primary hover:underline px-0">
+            <Button variant="link" onClick={() => handleClose(false)} className="text-sm font-medium text-secondary-foreground hover:underline px-0">
               Voltar pra Home
             </Button>
-            <Button variant="link" onClick={handleBackToLogin} className="text-sm font-medium text-primary hover:underline px-0">
+            <Button variant="link" onClick={handleBackToLogin} className="text-sm font-medium text-secondary-foreground hover:underline px-0">
               Voltar pra Login
             </Button>
           </div>

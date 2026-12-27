@@ -26,7 +26,7 @@ export { cn };
 
 /** Canonical label: ultra-caps, muted, extrabold — matches Checklist dialog labels */
 export const labelCls =
-  'text-[10px] font-extrabold uppercase tracking-widest text-foreground/90 dark:text-foreground brightness-125';
+  'text-[11px] font-extrabold uppercase tracking-widest text-foreground/90 dark:text-foreground brightness-125';
 
 /** Canonical input: fixed height, soft border, inset shadow, gold focus ring */
 export const inputCls =
@@ -86,10 +86,10 @@ export const FormSection: React.FC<FormSectionProps> = ({
     </div>
     {children}
     {hint && !error && (
-      <p className="text-[10px] text-muted-foreground/70 leading-relaxed">{hint}</p>
+      <p className="text-[11px] text-muted-foreground/70 leading-relaxed">{hint}</p>
     )}
     {error && (
-      <p className="text-[10px] font-semibold text-destructive flex items-center gap-1">
+      <p className="text-[11px] font-semibold text-destructive flex items-center gap-1">
         <AlertCircle className="w-3 h-3 shrink-0" />
         {error}
       </p>

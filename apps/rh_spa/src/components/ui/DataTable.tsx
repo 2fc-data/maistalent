@@ -172,7 +172,7 @@ export function DataTable<T extends { id: number | string }>({
       <div className="px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         {title && (
           <div className="flex flex-col">
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60">Registros</span>
+            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Registros</span>
             <h2 className="text-2xl font-bold text-foreground tracking-tight">{title}</h2>
           </div>
         )}
@@ -209,7 +209,7 @@ export function DataTable<T extends { id: number | string }>({
                 return (
                   <TableHead
                     key={index}
-                    className={`${column.className || ''} text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 ${isSortable ? 'cursor-pointer select-none group hover:text-foreground transition-colors' : ''}`}
+                    className={`${column.className || ''} text-[11px] font-black uppercase tracking-widest text-muted-foreground/60 ${isSortable ? 'cursor-pointer select-none group hover:text-foreground transition-colors' : ''}`}
                     onClick={() => isSortable && handleSort(column)}
                   >
                     {column.header}
@@ -217,7 +217,7 @@ export function DataTable<T extends { id: number | string }>({
                   </TableHead>
                 );
               })}
-              {(onEdit || onDelete || onHistory) && <TableHead className="text-right text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Ações</TableHead>}
+              {(onEdit || onDelete || onHistory) && <TableHead className="text-right text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">Ações</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -306,7 +306,7 @@ export function DataTable<T extends { id: number | string }>({
       {/* Pagination Footer */}
       {paginated && !isLoading && totalItems > 0 && pageSize !== 'all' && totalPages > 1 && (
         <div className="px-6 py-3 border-t border-white/10 flex items-center justify-between gap-4">
-          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">
             Página {currentPage} de {totalPages}
           </span>
           <div className="flex items-center gap-1">

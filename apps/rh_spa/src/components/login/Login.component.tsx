@@ -181,10 +181,10 @@ export const Login: React.FC<LoginProps> = ({
         {/* Decorative background pattern */}
         <div className="relative z-10 flex flex-col items-center animate-in fade-in zoom-in-95 duration-1000">
           <img src={logo_MaisTalent} alt="Logo" className="w-80 rounded-3xl p-6 bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl hover-glow" />
-          <h2 className="mt-12 text-4xl font-black text-primary tracking-tight drop-shadow-md">
+          <h2 className="mt-12 text-4xl font-black text-secondary-foreground tracking-tight drop-shadow-md">
             Bem-vindo ao Sistema
           </h2>
-          <p className="mt-3 text-lg text-foreground/80 font-medium drop-shadow">
+          <p className="mt-3 text-lg text-foreground font-medium drop-shadow">
             Gerenciamento inteligente de talentos
           </p>
         </div>

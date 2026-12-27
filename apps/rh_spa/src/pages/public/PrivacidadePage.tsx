@@ -25,7 +25,7 @@ export function PrivacidadePage() {
 
       <section className="bg-site-surface py-16">
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-8 text-[15px] leading-[1.7] text-site-body">
+          <div className="max-w-3xl space-y-8 text-[15px] leading-[1.7] text-pretty text-site-body">
             <p>
               A Mais Talent Consultoria ({site.name}), CNPJ {site.cnpj}, respeita sua privacidade e
               trata dados pessoais de acordo com a Lei Geral de Proteção de Dados (Lei nº

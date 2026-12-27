@@ -220,7 +220,7 @@ export function ContatoPage() {
                   <h2 className="text-[26px] font-semibold text-site-heading">{bio.name}</h2>
                   <div className="mt-3 mb-5 h-0.5 w-[270px] border-b-2 border-site-border" />
                   {bio.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-4 text-[15px] leading-[1.7] text-site-body">
+                    <p key={paragraph} className="mt-4 text-[15px] leading-[1.7] text-pretty text-site-body">
                       {paragraph}
                     </p>
                   ))}

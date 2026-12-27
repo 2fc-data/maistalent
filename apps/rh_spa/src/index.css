@@ -58,7 +58,9 @@
   --color-site-nav: #000000;
   --color-site-footer: #242424;
   --color-site-copyright: #131313;
-  --color-site-body: #727272;
+  /* #6e6e6e: 4.68:1 em site-surface (#f5f5f5) e 4.60:1 em site-soft
+     (#f3f3f3) — o anterior (#727272) ficava em 4.4:1, abaixo do AA. */
+  --color-site-body: #6e6e6e;
   --color-site-heading: #383838;
   --color-site-link: #545454;
   --color-site-border: #e6e6e6;
@@ -75,6 +77,13 @@
   --color-site-caption: #c4c4c4;
   --font-site: 'Hind', ui-sans-serif, system-ui, sans-serif;
   --font-site-quote: 'Droid Serif', ui-serif, Georgia, serif;
+}
+
+/* Placeholder de formulário — o default do browser (#808080) dá só 3.9:1
+   sobre branco; #767676 dá 4.54:1 (AA). Diferença visual imperceptível. */
+::placeholder {
+  color: #767676;
+  opacity: 1;
 }
 
 :root {

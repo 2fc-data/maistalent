@@ -16,13 +16,13 @@ export function SobrePage() {
         style={{ backgroundImage: `url(${bgSobreNos})` }}
       >
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-white sm:text-5xl">Sobre Nós</h1>
           <div className="mt-3 text-lg text-white/85">Apresentação</div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1130px] px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-6 lg:px-8">
         {/* Nossa História */}
         <section>
           <h2 className="text-2xl font-semibold text-gray-900">Nossa História</h2>

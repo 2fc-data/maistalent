@@ -32,7 +32,7 @@ export function ServicoDetalhePage() {
         <div className="absolute inset-0">
           <img src={service.image} alt="" className="h-full w-full object-cover opacity-20" />
         </div>
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <nav className="mb-4 text-sm text-primary-foreground">
             <Link to="/" className="hover:text-primary-foreground">Início</Link>
             <span className="mx-2">/</span>
@@ -46,7 +46,7 @@ export function ServicoDetalhePage() {
 
       {/* Content */}
       <section className="py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 md:grid-cols-2">
             <div>
               <h2 className="text-2xl font-bold text-gray-900">Sobre este serviço</h2>
@@ -78,7 +78,7 @@ export function ServicoDetalhePage() {
 
       {/* Other Services */}
       <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-gray-900">Outros Serviços</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {site.services

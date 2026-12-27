@@ -13,7 +13,7 @@ export function EtapasProjetoPage() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />
-        <div className="relative mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-white sm:text-5xl">Etapas do Projeto</h1>
           <p className="mt-3 text-lg text-white/85">{site.etapasProjeto.caption}</p>
         </div>
@@ -21,7 +21,7 @@ export function EtapasProjetoPage() {
 
       {/* Destaques (h4 do alvo) */}
       <section className="py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {site.etapasProjeto.highlights.map((highlight) => (
               <div key={highlight.title}>
@@ -36,7 +36,7 @@ export function EtapasProjetoPage() {
 
       {/* Etapas detalhadas (h3 do alvo) */}
       <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           {site.etapasProjeto.steps.map((step) => (
             <div key={step.title} className="mb-10">
               <h3 className="text-xl font-bold text-primary">{step.title}</h3>
@@ -52,7 +52,7 @@ export function EtapasProjetoPage() {
 
       {/* CTA */}
       <section className="py-12">
-        <div className="mx-auto flex max-w-[1130px] flex-col items-center gap-6 px-4 text-center sm:px-6 lg:flex-row lg:justify-between lg:px-8 lg:text-left">
+        <div className="mx-auto flex max-w-[1380px] flex-col items-center gap-6 px-4 text-center sm:px-6 lg:flex-row lg:justify-between lg:px-8 lg:text-left">
           <h3 className="text-xl font-bold text-gray-900">{site.etapasProjeto.cta}</h3>
           <a
             href="/contato"

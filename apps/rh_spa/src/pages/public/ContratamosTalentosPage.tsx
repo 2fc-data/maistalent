@@ -7,7 +7,7 @@ export function ContratamosTalentosPage() {
     <div>
       <SEO title="Contratamos Talentos" canonical="/para-clientes/contratamos-talentos" />
       <section className="relative overflow-hidden bg-primary py-20 lg:pt-40 lg:pb-[120px]">
-        <div className="relative mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-primary-foreground sm:text-5xl">Contratamos Talentos</h1>
           <a
             href="/contato"

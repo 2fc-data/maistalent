@@ -19,12 +19,12 @@ export function Footer() {
 
   return (
     <footer className="bg-site-footer text-gray-300">
-      <div className="mx-auto max-w-[1130px] px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Logo + descrição */}
           <div>
             <img src={logoFooter} alt={site.name} className="mb-3 h-12 w-auto" />
-            <p className="text-sm leading-relaxed text-gray-300">
+            <p className="text-justify font-site text-base leading-relaxed text-gray-300">
               Empresa sediada em São José do Rio Preto, com 18 anos de atuação no mercado de
               Recursos Humanos, especializada em Desenvolvimento Humano Empresarial.
             </p>
@@ -32,15 +32,15 @@ export function Footer() {
 
           {/* Área do Cliente (preenche a coluna que era vazia) */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-white">
               Área do Cliente
             </h3>
-            <p className="mb-4 text-sm leading-relaxed text-gray-300">
+            <p className="mb-4 text-base leading-relaxed text-gray-300">
               Acesse o painel para acompanhar projetos, vagas e propostas.
             </p>
             <Link
               to="/login"
-              className="inline-block rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-block rounded bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Entrar
             </Link>
@@ -48,7 +48,7 @@ export function Footer() {
 
           {/* Navegação */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-white">
               Navegação
             </h3>
             <ul className="space-y-2.5">
@@ -56,7 +56,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm text-gray-300 transition-colors hover:text-white"
+                    className="text-base text-gray-300 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -67,10 +67,10 @@ export function Footer() {
 
           {/* Atendimento */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-white">
               Atendimento
             </h3>
-            <ul className="space-y-3 text-sm text-gray-300">
+            <ul className="space-y-3 text-base text-gray-300">
               <li className="flex items-start gap-2">
                 <svg aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-icon-gold" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -99,8 +99,8 @@ export function Footer() {
 
       {/* Copyright */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1130px] px-4 py-6 sm:px-6 lg:px-8">
-          <p className="text-xs text-gray-300">
+        <div className="mx-auto max-w-[1380px] px-4 py-6 sm:px-6 lg:px-8">
+          <p className="text-sm text-gray-300">
             © {currentYear} Mais Talent. Todos os direitos reservados.
           </p>
         </div>

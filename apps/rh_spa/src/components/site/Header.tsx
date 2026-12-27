@@ -6,18 +6,12 @@ import { site } from '@/data/site';
 type NavItem = { label: string; path: string };
 type NavGroup = { label: string; children: NavItem[] };
 
-/* F20 — 8 itens top-level → 5, agrupando as três ofertas sob "Soluções"
-   (Home sai da nav: o logotipo já é o link para "/"). */
 const navItems: (NavItem | NavGroup)[] = [
+  { label: 'Home', path: '/' },
   { label: 'Sobre Nós', path: '/sobre' },
-  {
-    label: 'Soluções',
-    children: [
-      { label: 'Serviços', path: '/servicos' },
-      { label: 'Mentoria de Carreira', path: '/mentoria-de-carreira' },
-      { label: 'Em busca de recolocação', path: '/em-busca-de-recolocacao' },
-    ],
-  },
+  { label: 'Serviços', path: '/servicos' },
+  { label: 'Mentoria de Carreira', path: '/mentoria-de-carreira' },
+  { label: 'Em busca de recolocação', path: '/em-busca-de-recolocacao' },
   {
     label: 'Para Clientes',
     children: [
@@ -47,9 +41,28 @@ const infoBlocks = [
 export function Header() {
   // F22 — apenas um grupo aberto por vez, identificado pelo rótulo
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [showNav, setShowNav] = useState(false);
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Exibe a barra de navegação somente quando o header sai da tela (hero toca o topo)
+  useEffect(() => {
+    const updateNavVisibility = () => {
+      const header = headerRef.current;
+      if (!header) return;
+      const rect = header.getBoundingClientRect();
+      setShowNav(rect.height > 0 && rect.bottom <= 0);
+    };
+    updateNavVisibility();
+    window.addEventListener('scroll', updateNavVisibility, { passive: true });
+    window.addEventListener('resize', updateNavVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateNavVisibility);
+      window.removeEventListener('resize', updateNavVisibility);
+    };
+  }, []);
 
   // F22 — fecha ao trocar de rota
   useEffect(() => {
@@ -81,19 +94,32 @@ export function Header() {
   return (
     <>
       {/* Top header — scrolls with page */}
-      <header className="relative z-50 border-b border-border bg-white">
-        <div className="mx-auto flex max-w-[1130px] items-center justify-between px-6 py-4 lg:px-12">
+      <header ref={headerRef} className="relative z-50 border-b border-site-border bg-white font-site">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-6 px-6 py-4 lg:px-8">
           <Link to="/" className="shrink-0">
-            <img src={site.logo} alt={site.name} className="h-12 w-auto lg:h-16" />
+            <img src={site.logo} alt={site.name} className="h-14 w-auto lg:h-[82px]" />
           </Link>
 
-          <div className="hidden items-center gap-8 xl:flex">
-            {infoBlocks.map((block) => (
-              <div key={block.title} className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-foreground" />
-                <div className="leading-tight">
-                  <div className="text-sm font-semibold text-foreground">{block.title}</div>
-                  <div className="text-xs text-muted-foreground">{block.caption}</div>
+          <div className="ml-auto hidden items-center xl:flex">
+            {infoBlocks.map((block, index) => (
+              <div
+                key={block.title}
+                className={`flex items-start gap-2.5 ${index < infoBlocks.length - 1
+                  ? 'border-r border-site-border pr-7'
+                  : ''
+                  } ${index > 0 ? 'pl-7' : ''}`}
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#111111]"
+                  strokeWidth={1.75}
+                />
+                <div className="leading-snug">
+                  <div className="whitespace-nowrap text-[15px] font-bold text-[#111111]">
+                    {block.title}
+                  </div>
+                  <div className="whitespace-nowrap text-[13px] font-normal uppercase tracking-wide text-[#8c8c8c]">
+                    {block.caption}
+                  </div>
                 </div>
               </div>
             ))}
@@ -101,20 +127,23 @@ export function Header() {
 
           <Link
             to="/contato"
-            className="inline-flex shrink-0 items-center bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98]"
+            className="inline-flex shrink-0 items-center rounded-[4px] bg-site-accent px-8 py-4 text-[15px] font-bold text-[#111111] transition-all hover:brightness-95 active:scale-[0.98]"
           >
             Fale Conosco
           </Link>
         </div>
       </header>
 
-      {/* F21 — sticky no fluxo desde o topo (não some até atingir o hero) */}
+      {/* Barra de navegação — aparece fixa no topo somente quando o hero toca o topo */}
       <nav
         ref={navRef}
-        className="sticky top-0 z-[70] bg-black/80"
+        className={`fixed inset-x-0 top-0 z-[70] bg-black/75 font-site transition-all duration-200 ${showNav
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none -translate-y-full opacity-0'
+          }`}
         aria-label="Navegação principal"
       >
-        <div className="mx-auto flex max-w-[1130px] items-center gap-1 overflow-x-auto px-6 py-5 lg:px-12">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 py-2 md:flex-nowrap md:gap-6 md:px-6 md:py-0 lg:gap-10 lg:px-8 xl:gap-12">
           {navItems.map((item) => {
             if (isGroup(item)) {
               const groupActive = item.children.some((child) =>
@@ -130,17 +159,15 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-controls={menuId}
                     onClick={() => setOpenGroup(isOpen ? null : item.label)}
-                    className={`relative px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                      groupActive
-                        ? 'text-site-accent'
-                        : 'text-white hover:text-site-accent'
-                    }`}
+                    className={`group relative whitespace-nowrap py-[18px] text-[14px] font-bold uppercase leading-[22px] tracking-wider transition-colors ${groupActive
+                      ? 'text-white'
+                      : 'text-white hover:text-site-accent'
+                      }`}
                   >
                     {item.label}
                     <span
-                      className={`absolute bottom-0 left-3 right-3 h-0.5 bg-site-accent transition-transform duration-200 ${
-                        groupActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
+                      className={`absolute bottom-0 left-0 right-0 h-[3px] bg-site-accent transition-transform duration-200 ${groupActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
                     />
                   </button>
                   {isOpen && (
@@ -153,11 +180,10 @@ export function Header() {
                           key={child.path}
                           to={child.path}
                           onClick={() => setOpenGroup(null)}
-                          className={`block px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
-                            isPathActive(location.pathname, child.path)
-                              ? 'text-site-accent'
-                              : 'text-white hover:text-site-accent'
-                          }`}
+                          className={`block px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${isPathActive(location.pathname, child.path)
+                            ? 'text-site-accent'
+                            : 'text-white hover:text-site-accent'
+                            }`}
                         >
                           {child.label}
                         </Link>
@@ -173,17 +199,15 @@ export function Header() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`group relative shrink-0 px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                  isActive
-                    ? 'text-site-accent'
-                    : 'text-white hover:text-site-accent'
-                }`}
+                className={`group relative shrink-0 whitespace-nowrap py-[18px] text-[14px] font-bold uppercase leading-[22px] tracking-wider transition-colors ${isActive
+                  ? 'text-white'
+                  : 'text-white hover:text-site-accent'
+                  }`}
               >
                 {item.label}
                 <span
-                  className={`absolute bottom-0 left-3 right-3 h-0.5 bg-site-accent transition-transform duration-200 ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
+                  className={`absolute bottom-0 left-0 right-0 h-[3px] bg-site-accent transition-transform duration-200 ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    }`}
                 />
               </Link>
             );

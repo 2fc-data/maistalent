@@ -99,7 +99,7 @@ export function ContatoPage() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/30" />
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-[75px]">
             Atendimento
           </h1>
@@ -109,7 +109,7 @@ export function ContatoPage() {
 
       {/* Conteúdo — fundo #f5f5f5, col-40 (form + bios) · col-20 (Onde Estamos) */}
       <section className="bg-site-surface pt-[60px] pb-[100px]">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 h-0.5 w-[270px] border-b-2 border-site-border" />
           <div className="grid gap-10 lg:grid-cols-3">
             {/* Coluna 40 — formulário + bios */}

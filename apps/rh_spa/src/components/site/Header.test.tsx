@@ -19,12 +19,8 @@ function getHrefs() {
 describe('Header', () => {
   it('aponta para as rotas reais do menu do alvo', async () => {
     renderHeader();
-    // F22 — um dropdown por vez: coletar hrefs com cada grupo aberto
-    await userEvent.click(screen.getByRole('button', { name: /soluções/i }));
-    const solucoesHrefs = getHrefs();
     await userEvent.click(screen.getByRole('button', { name: /para clientes/i }));
-    const clientesHrefs = getHrefs();
-    const hrefs = [...solucoesHrefs, ...clientesHrefs];
+    const hrefs = getHrefs();
     for (const path of [
       '/',
       '/sobre',
@@ -42,10 +38,8 @@ describe('Header', () => {
 
   it('não aponta para rotas inexistentes (bug original)', async () => {
     renderHeader();
-    await userEvent.click(screen.getByRole('button', { name: /soluções/i }));
-    const solucoesHrefs = getHrefs();
     await userEvent.click(screen.getByRole('button', { name: /para clientes/i }));
-    const hrefs = [...solucoesHrefs, ...getHrefs()];
+    const hrefs = getHrefs();
     expect(hrefs).not.toContain('/servicos/mentoria-de-carreira');
     expect(hrefs).not.toContain('/servicos/recolocacao-profissional');
     expect(hrefs).not.toContain('/servicos/para-empresas');
@@ -73,62 +67,64 @@ describe('Header', () => {
 
   it('F22 — Esc fecha o dropdown e devolve o foco ao gatilho', async () => {
     renderHeader();
-    const button = screen.getByRole('button', { name: /soluções/i });
+    const button = screen.getByRole('button', { name: /para clientes/i });
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
 
     await userEvent.keyboard('{Escape}');
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(button).toHaveFocus();
-    expect(screen.queryByRole('link', { name: /mentoria de carreira/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /etapas do projeto/i })).toBeNull();
   });
 
   it('F22 — clique fora do menu fecha o dropdown', async () => {
     renderHeader();
-    const button = screen.getByRole('button', { name: /soluções/i });
+    const button = screen.getByRole('button', { name: /para clientes/i });
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
 
-    await userEvent.click(screen.getByRole('link', { name: /contato/i }));
-    // navegação fecha o menu (efeito de rota); em todo caso não permanece aberto
-    expect(screen.queryByRole('link', { name: /mentoria de carreira/i })).toBeNull();
+    await userEvent.click(screen.getByRole('link', { name: /^contato$/i }));
+    expect(screen.queryByRole('link', { name: /etapas do projeto/i })).toBeNull();
   });
 
-  it('F21 — a nav principal fica visível desde o topo (sticky no fluxo)', () => {
+  it('fica oculta no topo inicial e preparada para aparecer fixa ao rolar até o hero', () => {
     renderHeader();
     const nav = screen.getByRole('navigation', { name: /navegação principal/i });
-    expect(nav.className).toContain('sticky');
-    expect(nav.className).not.toContain('-translate-y-full');
+    expect(nav.className).toContain('fixed');
+    expect(nav.className).toContain('top-0');
+    expect(nav.className).toContain('-translate-y-full');
   });
 
-  it('marca como ativo o item correspondente à rota atual (startsWith)', async () => {
+  it('marca como ativo o item correspondente à rota atual com a linha inferior visível', () => {
     renderHeader('/mentoria-de-carreira');
-    // remove variações "hover:" para comparar só a classe aplicada de fato
-    const base = (className: string) => className.replace(/hover:text-site-accent/g, '');
-
-    await userEvent.click(screen.getByRole('button', { name: /soluções/i }));
     const active = screen.getByRole('link', { name: /mentoria de carreira/i });
-    expect(base(active.className)).toContain('text-site-accent');
+    const underline = active.querySelector('span');
+    expect(underline?.className).toContain('scale-x-100');
 
     const servicos = screen.getByRole('link', { name: /^serviços$/i });
-    expect(base(servicos.className)).not.toContain('text-site-accent');
+    const servicosUnderline = servicos.querySelector('span');
+    expect(servicosUnderline?.className).toContain('scale-x-0');
   });
 
-  it('mantém no máximo 5 itens de nível superior (F20)', () => {
+  it('exibe os 8 itens de nível superior do domínio', () => {
     renderHeader();
-    // Itens de nível superior: Sobre Nós, Soluções, Para Clientes, Artigos, Contato (≤5)
-    const groupButtons = screen
-      .getAllByRole('button')
-      .map((b) => b.textContent);
-    expect(groupButtons).toEqual(['Soluções', 'Para Clientes']);
-    // links de nível superior da nav (exclui CTA / Fale Conosco)
-    const topLevelLinks = screen
-      .getAllByRole('link')
-      .filter((a) => {
-        const href = a.getAttribute('href');
-        return href && !['/', '/contato'].includes(href) && !a.textContent.includes('Fale');
-      })
-      .map((a) => a.textContent);
-    expect(topLevelLinks).toEqual(['Sobre Nós', 'Artigos']);
+    const nav = screen.getByRole('navigation', { name: /navegação principal/i });
+    const groupButtons = Array.from(nav.querySelectorAll('button')).map(
+      (b) => b.textContent,
+    );
+    expect(groupButtons).toEqual(['Para Clientes']);
+
+    const navLinks = Array.from(nav.querySelectorAll('a')).map(
+      (a) => a.textContent,
+    );
+    expect(navLinks).toEqual([
+      'Home',
+      'Sobre Nós',
+      'Serviços',
+      'Mentoria de Carreira',
+      'Em busca de recolocação',
+      'Artigos',
+      'Contato',
+    ]);
   });
 });

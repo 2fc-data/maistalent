@@ -59,7 +59,7 @@ export function FaqPage() {
 
       {/* Hero — mesmo padrão da Política de Privacidade */}
       <section className="relative bg-primary py-20">
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-primary-foreground sm:text-5xl">
             Perguntas Frequentes
           </h1>
@@ -70,7 +70,7 @@ export function FaqPage() {
       </section>
 
       <section className="bg-site-surface py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-site-border py-4">

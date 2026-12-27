@@ -38,7 +38,7 @@ export function ArtigoDetalhePage() {
   if (loading) {
     return (
       <div role="status" aria-label="Carregando artigo" className="py-24">
-        <div className="mx-auto h-64 max-w-[1130px] animate-pulse rounded bg-gray-100 px-4" />
+        <div className="mx-auto h-64 max-w-[1380px] animate-pulse rounded bg-gray-100 px-4" />
       </div>
     );
   }
@@ -48,7 +48,7 @@ export function ArtigoDetalhePage() {
       <div>
         <SEO title="Artigo não encontrado" robots="noindex" />
         <section className="py-24">
-          <div className="mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-4 text-center sm:px-6 lg:px-8">
             <h1 className="text-3xl font-bold text-gray-900">Artigo não encontrado</h1>
             <p className="mt-4 text-gray-600">
               O artigo que você procura não está disponível ou foi movido.
@@ -104,7 +104,7 @@ export function ArtigoDetalhePage() {
       />
 
       <section className="bg-gray-50 py-10">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs current={post.title} />
         </div>
       </section>

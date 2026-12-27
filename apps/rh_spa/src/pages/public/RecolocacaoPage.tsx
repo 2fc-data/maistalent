@@ -8,14 +8,14 @@ export function RecolocacaoPage() {
       <SEO title="Em busca de recolocação" canonical="/em-busca-de-recolocacao" />
       {/* Hero */}
       <section className="relative bg-primary py-20">
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-primary-foreground sm:text-5xl">Em busca de recolocação</h1>
         </div>
       </section>
 
       {/* Conteúdo transcrevido do site original */}
       <section className="py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl font-bold text-site-teal-ink">{site.recolocacao.title}</h2>
           {site.recolocacao.intro.map((text, i) => (
             <p key={i} className="mt-4 whitespace-pre-line text-gray-600">
@@ -36,7 +36,7 @@ export function RecolocacaoPage() {
 
       {/* Depoimentos */}
       <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-xl font-bold text-site-teal-ink">
             {site.recolocacao.testimonialsTitle}
           </h2>
@@ -56,7 +56,7 @@ export function RecolocacaoPage() {
 
       {/* Formulário (delta deliberado — não existe no alvo) */}
       <section className="py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <RelocationForm />
         </div>
       </section>

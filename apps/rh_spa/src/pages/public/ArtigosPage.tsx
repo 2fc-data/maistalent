@@ -42,14 +42,14 @@ export function ArtigosPage() {
 
       {/* Page title do alvo: "Novidades" + legenda "Artigos" */}
       <section className="bg-gray-50 py-14">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-gray-900">Novidades</h1>
           <p className="mt-2 text-lg text-gray-500">Artigos</p>
         </div>
       </section>
 
       <section className="py-12">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           {status === 'loading' && (
             <div role="status" aria-label="Carregando artigos" className="space-y-6">
               {[0, 1].map((i) => (

@@ -42,24 +42,25 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'MAIS TALENT',
-        size: 'clamp(42px, 6.8vw, 89px)',
+        size: 'clamp(42px, 6.2vw, 84px)',
         weight: 700,
         color: TEAL,
-        lineHeight: 1,
+        lineHeight: 1.05,
       },
       {
         text: 'Treinando e Desenvolvendo Pessoas',
-        size: 'clamp(14px, 1.4vw, 17px)',
-        weight: 700,
+        size: 'clamp(18px, 1.8vw, 24px)',
+        weight: 600,
         color: WHITE,
+        lineHeight: 1.3,
       },
       {
         text: 'Somos referência na área de Gestão Humana Organizacional, oferecemos soluções diferenciadas de forma a contribuir e consolidar os resultados do negócio de nossos parceiro-cliente.',
-        size: 'clamp(12px, 1.1vw, 13px)',
-        weight: 300,
+        size: 'clamp(14px, 1.15vw, 16px)',
+        weight: 400,
         color: WHITE_80,
-        width: '530px',
-        lineHeight: '21px',
+        width: '540px',
+        lineHeight: 1.65,
       },
     ],
   },
@@ -70,27 +71,31 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'Bem-vindo a',
-        size: 'clamp(16px, 1.6vw, 20px)',
+        size: 'clamp(16px, 1.5vw, 20px)',
         weight: 400,
         color: WHITE,
+        lineHeight: 1.3,
       },
       {
         text: 'Recrutamento de Pessoal',
-        size: 'clamp(28px, 3.2vw, 41px)',
+        size: 'clamp(28px, 3.2vw, 44px)',
         weight: 700,
         color: WHITE,
+        lineHeight: 1.15,
       },
       {
         text: 'SELEÇÃO E HUNTING',
-        size: 'clamp(18px, 2.2vw, 27px)',
+        size: 'clamp(18px, 2vw, 26px)',
         weight: 700,
         color: WHITE,
+        lineHeight: 1.25,
       },
       {
         text: '97% DE ASSERTIVIDADE',
-        size: 'clamp(16px, 1.6vw, 20px)',
-        weight: 900,
+        size: 'clamp(16px, 1.5vw, 20px)',
+        weight: 700,
         color: TEAL,
+        lineHeight: 1.3,
       },
     ],
     button: {
@@ -105,21 +110,24 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'Curso',
-        size: 'clamp(11px, 1vw, 12px)',
+        size: 'clamp(14px, 1.1vw, 16px)',
         weight: 700,
         color: TEAL,
+        lineHeight: 1.2,
       },
       {
         text: 'Preparatório',
-        size: 'clamp(32px, 4vw, 50px)',
+        size: 'clamp(36px, 4.2vw, 54px)',
         weight: 700,
         color: WHITE,
+        lineHeight: 1.1,
       },
       {
         text: 'Como conseguir meu emprego',
-        size: 'clamp(10px, 0.9vw, 11px)',
-        weight: 700,
-        color: WHITE,
+        size: 'clamp(15px, 1.3vw, 18px)',
+        weight: 500,
+        color: WHITE_80,
+        lineHeight: 1.4,
       },
     ],
     button: {
@@ -134,24 +142,26 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'Sua carreira',
-        size: 'clamp(11px, 1vw, 12px)',
+        size: 'clamp(14px, 1.1vw, 16px)',
         weight: 700,
         color: TEAL,
+        lineHeight: 1.2,
       },
       {
         text: 'Recolocação & Mentoria de Carreira',
         size: 'clamp(28px, 3.4vw, 48px)',
         weight: 700,
         color: WHITE,
-        width: '560px',
+        width: '580px',
+        lineHeight: 1.15,
       },
       {
         text: 'Assessoria personalizada e sigilosa para conectar seu perfil às melhores oportunidades do mercado de trabalho.',
-        size: 'clamp(12px, 1.1vw, 13px)',
-        weight: 300,
+        size: 'clamp(14px, 1.15vw, 16px)',
+        weight: 400,
         color: WHITE_80,
-        width: '530px',
-        lineHeight: '21px',
+        width: '540px',
+        lineHeight: 1.65,
       },
     ],
     button: {
@@ -196,7 +206,7 @@ export function HeroCarousel() {
 
   return (
     <div
-      className="relative h-[380px] w-full overflow-hidden sm:h-[460px] md:h-[540px]"
+      className="relative h-[400px] w-full overflow-hidden bg-neutral-900 sm:h-[480px] md:h-[540px]"
       role="region"
       aria-roledescription="carrossel"
       aria-label="Destaques Mais Talent"
@@ -205,39 +215,42 @@ export function HeroCarousel() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-        {/* Slide backgrounds */}
-        {slides.map((s, i) => (
-          <div
-            key={s.id}
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
-            style={{
-              backgroundImage: `url(${s.image})`,
-              opacity: i === currentSlide ? 1 : 0,
-              zIndex: i === currentSlide ? 1 : 0,
-            }}
-          />
-        ))}
-
-        {/* Dark overlay on carousel (scrim para contraste do texto) */}
+      {/* Slide backgrounds */}
+      {slides.map((s, i) => (
         <div
-          className="absolute inset-0 z-10"
+          key={s.id}
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
           style={{
-            background:
-              'linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.30) 55%, rgba(0,0,0,0.25))',
+            backgroundImage: `url(${s.image})`,
+            opacity: i === currentSlide ? 1 : 0,
+            zIndex: i === currentSlide ? 1 : 0,
           }}
         />
+      ))}
 
-        {/* Text layers — layout de fluxo centralizado (F12) */}
+      {/* Dark overlay on carousel (scrim para contraste do texto) */}
+      <div
+        className="absolute inset-0 z-10"
+        style={{
+          background:
+            slide.align === 'center'
+              ? 'rgba(0,0,0,0.58)'
+              : 'linear-gradient(to right, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.32) 100%)',
+        }}
+      />
+
+      {/* Text layers — alinhados ao container do site com respiro para as setas */}
+      <div className="absolute inset-0 z-20 flex items-center font-site">
         <div
-          className={`absolute inset-0 z-20 flex items-center px-5 font-['Antic_Didone',_sans-serif] sm:px-8 md:px-[65px] ${
+          className={`mx-auto flex w-full max-w-[1380px] px-16 sm:px-20 lg:px-24 ${
             slide.align === 'center' ? 'justify-center text-center' : 'justify-start'
           }`}
-          style={{ fontSmooth: 'always' }}
         >
-          <div className="flex w-full max-w-[560px] flex-col gap-4 md:gap-5">
+          <div className="flex w-full max-w-[580px] flex-col gap-3.5 md:gap-4">
             {slide.layers.map((layer, idx) => (
               <span
                 key={idx}
+                className="text-balance"
                 style={{
                   fontSize: layer.size,
                   fontWeight: layer.weight ?? 400,
@@ -253,52 +266,56 @@ export function HeroCarousel() {
             {slide.button && (
               <Link
                 to={slide.button.link}
-                className="mt-1 inline-flex w-fit items-center rounded-[30px] bg-black/75 px-[35px] py-3 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-black md:text-[14px]"
+                className={`mt-2 inline-flex w-fit items-center rounded-[3px] border-2 border-site-accent bg-site-accent px-8 py-3.5 font-site text-[13px] font-bold text-[#111111] no-underline transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent ${
+                  slide.align === 'center' ? 'mx-auto' : ''
+                }`}
               >
                 {slide.button.text}
               </Link>
             )}
           </div>
         </div>
-
-        {/* F10 — indicadores (dots) */}
-        <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2">
-          {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => goToSlide(i)}
-              aria-label={`Ir para o slide ${i + 1}`}
-              aria-current={i === currentSlide ? 'true' : undefined}
-              className={`h-2.5 w-2.5 rounded-full transition-all ${
-                i === currentSlide ? 'bg-white' : 'bg-white/40 hover:bg-white/70'
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* F10 — anúncio do slide ativo para leitores de tela */}
-        <span className="sr-only" aria-live="polite" aria-atomic="true">
-          Slide {currentSlide + 1} de {slides.length}
-        </span>
-
-        {/* Prev / Next arrows */}
-        <button
-          onClick={() => goToSlide((currentSlide - 1 + slides.length) % slides.length)}
-          className="absolute left-4 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition-all hover:bg-black/50"
-          aria-label="Slide anterior"
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-
-        <button
-          onClick={() => goToSlide((currentSlide + 1) % slides.length)}
-          className="absolute right-4 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition-all hover:bg-black/50"
-          aria-label="Próximo slide"
-        >
-          <ChevronRight className="h-6 w-6" />
-        </button>
-
       </div>
+
+      {/* F10 — indicadores (dots) */}
+      <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 gap-2.5">
+        {slides.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => goToSlide(i)}
+            aria-label={`Ir para o slide ${i + 1}`}
+            aria-current={i === currentSlide ? 'true' : undefined}
+            className={`h-2.5 w-2.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent ${
+              i === currentSlide ? 'scale-110 bg-site-accent' : 'bg-white/45 hover:bg-white/75'
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* F10 — anúncio do slide ativo para leitores de tela */}
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        Slide {currentSlide + 1} de {slides.length}
+      </span>
+
+      {/* Prev / Next arrows */}
+      <button
+        type="button"
+        onClick={() => goToSlide((currentSlide - 1 + slides.length) % slides.length)}
+        className="absolute left-4 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-all hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent"
+        aria-label="Slide anterior"
+      >
+        <ChevronLeft className="h-6 w-6" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => goToSlide((currentSlide + 1) % slides.length)}
+        className="absolute right-4 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-all hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent"
+        aria-label="Próximo slide"
+      >
+        <ChevronRight className="h-6 w-6" />
+      </button>
+    </div>
   );
 }

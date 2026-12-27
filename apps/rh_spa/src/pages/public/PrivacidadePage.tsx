@@ -16,7 +16,7 @@ export function PrivacidadePage() {
 
       {/* Hero */}
       <section className="relative bg-primary py-20">
-        <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-primary-foreground sm:text-5xl">
             Política de Privacidade
           </h1>
@@ -24,7 +24,7 @@ export function PrivacidadePage() {
       </section>
 
       <section className="bg-site-surface py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-8 text-[15px] leading-[1.7] text-pretty text-site-body">
             <p>
               A Mais Talent Consultoria ({site.name}), CNPJ {site.cnpj}, respeita sua privacidade e

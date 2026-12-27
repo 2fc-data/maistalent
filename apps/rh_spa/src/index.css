@@ -87,6 +87,11 @@
   opacity: 1;
 }
 
+::selection {
+  background-color: var(--color-site-accent);
+  color: #111111;
+}
+
 :root {
   /* Light Mode */
 
@@ -220,6 +225,35 @@
     transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 300ms;
+  }
+
+  /* Padrões de tipografia e botões do site institucional (Impeccable) */
+  .site-band-title {
+    @apply font-site text-2xl font-light leading-snug text-[#111111] sm:text-[28px] text-balance;
+  }
+
+  .site-section-title {
+    @apply font-site text-[28px] font-semibold leading-tight text-site-heading text-balance;
+  }
+
+  .site-card-title {
+    @apply font-site text-[20px] font-medium leading-snug text-site-heading text-balance;
+  }
+
+  .site-body {
+    @apply font-site text-[15px] leading-[1.75] text-site-body text-pretty;
+  }
+
+  .site-btn-dark {
+    @apply inline-flex shrink-0 items-center justify-center rounded-[3px] bg-[#1e1e1e] px-10 py-4 font-site text-[13px] font-bold text-white transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111];
+  }
+
+  .site-btn-dark-accent {
+    @apply inline-flex shrink-0 items-center justify-center rounded-[3px] border border-site-accent bg-site-heading px-8 py-4 font-site text-[13px] font-bold tracking-wide text-site-accent transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent;
+  }
+
+  .site-btn-accent {
+    @apply inline-flex shrink-0 items-center justify-center rounded-[3px] border-2 border-site-accent bg-site-accent px-8 py-4 font-site text-[13px] font-bold text-[#111111] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111];
   }
 
   .hover-lift {

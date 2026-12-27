@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronRight, CheckCircle2 } from 'lucide-react';
 import { SEO } from '@/components/SEO/SEO';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import imgRecrutamento from '@/assets/site/recrutamento-selecao.jpg';
@@ -10,6 +11,7 @@ import imgAssessment from '@/assets/site/assessment.jpg';
 import imgPremio from '@/assets/site/premio-destaque.jpg';
 import imgRecolocacao from '@/assets/site/recolocacao-mercado-de-trabalho.jpg';
 import imgEstatisticas from '@/assets/site/estatisticas-consultoria.jpg';
+import careerBg from '@/assets/site/career-bg.jpg';
 import callHome from '@/assets/site/call-home.jpg';
 
 import logo1 from '@/assets/site/1.png';
@@ -34,7 +36,7 @@ import logo19 from '@/assets/site/19.png';
 
 const highlights = [
   {
-    title: 'Recrutamento e Seleção (Hunting)',
+    title: 'Recrutamento e Seleção / Hunting',
     description: 'Usamos as melhores ferramentas de recrutamento e seleção de pessoas.',
     image: imgRecrutamento,
   },
@@ -57,7 +59,7 @@ const programCards = [
     image: imgImplantacao,
   },
   {
-    title: 'Avaliação de Competências (Assessment) e Perfil Psicoprofissional',
+    title: 'Assessment e Perfil Psicoprofissional',
     description: 'Análise do perfil comportamental e das competências para apoiar decisões de gestão de pessoas.',
     image: imgAssessment,
   },
@@ -103,64 +105,59 @@ export function HomePage() {
         canonical="/"
         jsonLd={jsonLd}
       />
-      <h2 className="mt-6 text-center text-2xl font-bold text-site-heading sm:text-3xl">
-        Mais Talent — Recrutamento, Seleção e Consultoria de RH
-      </h2>
       <HeroCarousel />
 
-      {/* Call Home image + CTA overlay */}
-      <div className="relative">
-        <img src={callHome} alt="" className="-mt-[60px] h-auto w-full" />
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="mx-auto flex max-w-[1130px] items-center justify-between px-6 py-10 lg:px-12">
-            <p className="text-lg font-medium text-gray-900">
-              Obrigado pela visita. Em caso de dúvidas, estamos à disposição.
-            </p>
-            <Link
-              to="/contato"
-              className="inline-flex shrink-0 items-center bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
-            >
-              Fale Conosco
-            </Link>
-          </div>
+      {/* Call Home CTA band */}
+      <div
+        className="relative bg-cover bg-center py-12"
+        style={{ backgroundImage: `url(${callHome})` }}
+      >
+        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center lg:px-8">
+          <p className="site-band-title">
+            Obrigado pela visita. Em caso de dúvidas, estamos à disposição.
+          </p>
+          <Link to="/contato" className="site-btn-dark">
+            Fale Conosco
+          </Link>
         </div>
       </div>
 
       {/* Highlights */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-site-surface py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {highlights.map((item) => (
               <Link
                 key={item.title}
                 to="/servicos"
-                className="group overflow-hidden bg-white transition-all"
+                className="group overflow-hidden transition-all"
               >
-                <div className="mx-4 mt-4 aspect-[16/7] overflow-hidden">
+                <div className="mx-4 mt-4 aspect-[16/9] overflow-hidden rounded-[3px]">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <div className="px-5 pb-5 pt-6">
-                  <h3 className="text-balance text-sm font-bold text-gray-900 group-hover:text-primary sm:text-base">{item.title}</h3>
-                  <p className="mt-1 text-xs text-gray-500 sm:text-sm">{item.description}</p>
+                <div className="px-5 pb-5 pt-6 text-center font-site">
+                  <h3 className="site-card-title group-hover:text-site-teal-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 site-body">
+                    {item.description}
+                  </p>
                 </div>
               </Link>
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link
-              to="/servicos"
-              className="inline-block bg-site-heading px-5 py-3.5 text-[11px] font-bold tracking-wide text-site-accent transition-colors hover:bg-black/20"
-            >
+            <Link to="/servicos" className="site-btn-dark-accent">
               Todos os Nossos Serviços
             </Link>
           </div>
 
           {/* Curso Preparatório video */}
-          <h2 className="mt-12 text-center text-xl font-bold text-gray-900 sm:text-2xl">
+          <h2 className="mt-14 text-center font-site text-2xl font-normal text-site-heading sm:text-[32px]">
             Curso Preparatório: O que ninguém te conta do processo seletivo
           </h2>
           <div className="mx-4 mt-6">
@@ -202,16 +199,18 @@ export function HomePage() {
       </section>
 
       {/* Recolocação block */}
-      <section className="bg-white pb-16">
-        <div className="mx-auto grid max-w-[1130px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="bg-white pb-16 pt-6">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <h2 className="mt-10 text-2xl font-semibold text-gray-900">Recolocação no Mercado de Trabalho</h2>
+            <h2 className="mt-10 site-section-title">
+              Recolocação no Mercado de Trabalho
+            </h2>
             <img
               src={imgRecolocacao}
               alt="Recolocação no Mercado de Trabalho"
-              className="mt-6 h-auto w-full"
+              className="mt-8 h-auto w-full"
             />
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-gray-700">
+            <div className="mt-8 space-y-5 site-body">
               <p>
                 Uma recolocação bem sucedida exige estratégia, foco e relacionamento com o mercado de
                 trabalho. Nossa assessoria possibilita que o profissional reflita sobre sua carreira e
@@ -223,142 +222,167 @@ export function HomePage() {
                 diversos segmentos, consultorias parceiras e headhunters.
               </p>
             </div>
-            <Link
-              to="/servicos"
-              className="mt-6 inline-block border-2 border-site-accent bg-site-accent px-8 py-3.5 text-sm font-bold text-black transition-colors hover:bg-white"
-            >
+            <Link to="/servicos" className="mt-8 site-btn-accent">
               Nossos Serviços
             </Link>
           </div>
 
-          <div className="bg-site-soft p-8">
-            <h3 className="text-2xl font-semibold text-gray-900">
-              Não se preocupe. Vamos ajudar você!
+          <div className="pt-10 lg:pl-6">
+            <h3 className="site-section-title">
+              Não se preocupe. Vamos ajudar você !
             </h3>
-            <div className="mt-8 space-y-6">
-              <div>
-                <h3 className="text-[19px] font-medium text-gray-900">Metodologia</h3>
-                <p className="mt-2 text-pretty text-base leading-relaxed text-gray-700">
-                  Utilizamos uma metodologia estruturada para identificar as principais competências e
-                  pontos de melhoria, valor de mercado, objetivos de carreira no curto, médio e longo
-                  prazos resultando em um planejamento de carreira eficaz.
-                </p>
+            <div className="mt-10 space-y-8">
+              <div className="flex items-start gap-5">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-site-accent text-site-accent">
+                  <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                </span>
+                <div>
+                  <h3 className="font-site text-[19px] font-normal text-site-heading">Metodologia</h3>
+                  <p className="mt-2 text-pretty font-site text-[15px] leading-[1.75] text-site-body">
+                    Utilizamos uma metodologia estruturada para identificar as principais competências e
+                    pontos de melhoria, valor de mercado, objetivos de carreira no curto, médio e longo
+                    prazos resultando em um planejamento de carreira eficaz.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-[19px] font-medium text-gray-900">Orientação Especializada</h3>
-                <p className="mt-2 text-pretty text-base leading-relaxed text-gray-700">
-                  O profissional é orientado para uma autoanálise, a fim de determinar suas escolhas de
-                  carreira de maneira assertiva e ampla.
-                </p>
+              <div className="flex items-start gap-5">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-site-accent text-site-accent">
+                  <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                </span>
+                <div>
+                  <h3 className="font-site text-[19px] font-normal text-site-heading">
+                    Orientação Especializada
+                  </h3>
+                  <p className="mt-2 text-pretty font-site text-[15px] leading-[1.75] text-site-body">
+                    O profissional é orientado para uma autoanálise, a fim de determinar suas escolhas de
+                    carreira de maneira assertiva e ampla.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-[19px] font-medium text-gray-900">Nossa equipe à sua disposição</h3>
-                <p className="mt-2 text-pretty text-base leading-relaxed text-gray-700">
-                  Contamos com uma equipe de consultores especialistas em gestão / aconselhamento de
-                  carreira e coaching, utilizando uma tecnologia avançada para promover o encontro entre
-                  oportunidades disponíveis no mercado e nossos assessorados.
-                </p>
+              <div className="flex items-start gap-5">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-site-accent text-site-accent">
+                  <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                </span>
+                <div>
+                  <h3 className="font-site text-[19px] font-normal text-site-heading">
+                    Nossa equipe à sua disposição
+                  </h3>
+                  <p className="mt-2 text-pretty font-site text-[15px] leading-[1.75] text-site-body">
+                    Contamos com uma equipe de consultores especialistas em gestão / aconselhamento de
+                    carreira e coaching, utilizando uma tecnologia avançada para promover o encontro entre
+                    oportunidades disponíveis no mercado e nossos assessorados.
+                  </p>
+                </div>
               </div>
             </div>
-            <h2 className="mt-10 text-xl font-light leading-snug text-gray-900">
-              Atuamos nas cidades de São José do Rio Preto, Ribeirão Preto, Campinas e Região.
-            </h2>
-            <Link
-              to="/contato"
-              className="mt-6 inline-block bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
-            >
-              Contato
-            </Link>
           </div>
         </div>
       </section>
 
+      {/* Cidades de atuação CTA band */}
+      <div
+        className="relative bg-cover bg-center py-12"
+        style={{ backgroundImage: `url(${callHome})` }}
+      >
+        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+          <h2 className="site-band-title">
+            Atuamos nas cidades de São José do Rio Preto, Ribeirão Preto, Campinas e Região.
+          </h2>
+          <Link to="/contato" className="site-btn-dark">
+            Contato
+          </Link>
+        </div>
+      </div>
+
       {/* Program cards */}
-      <section className="bg-site-soft py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+      <section className="bg-site-surface py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {programCards.map((card) => (
               <Link key={card.title} to="/servicos" className="group text-center">
-                <div className="mx-auto aspect-[800/420] max-w-[320px] overflow-hidden">
+                <div className="mx-4 mt-4 aspect-[16/9] overflow-hidden rounded-[3px]">
                   <img
                     src={card.image}
                     alt={card.title}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="mt-5 text-base font-medium text-gray-900 group-hover:text-primary">
-                  {card.title}
-                </h3>
-                <p className="mt-1 text-sm text-gray-600">{card.description}</p>
+                <div className="px-5 pb-5 pt-6 font-site">
+                  <h3 className="site-card-title group-hover:text-site-teal-ink">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2.5 site-body">
+                    {card.description}
+                  </p>
+                </div>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Somos focados em */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h2 className="mt-10 text-2xl font-semibold text-gray-900">Somos focados em:</h2>
-          <div className="mt-6 space-y-3 text-lg text-gray-700">
-            {focados.map((item) => (
-              <p key={item}>– {item}</p>
-            ))}
+          <div className="mt-10 text-center">
+            <Link to="/servicos" className="site-btn-dark-accent">
+              Todos os Nossos Serviços
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Resultados? */}
-      <section className="bg-white pb-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="mt-10 text-2xl font-semibold text-gray-900">Resultados?</h2>
-              <img
-                src={imgEstatisticas}
-                alt="Resultados"
-                className="mt-6 h-auto w-full max-w-[609px]"
-              />
+      {/* Somos focados em + Resultados? (split 50/50) */}
+      <section className="grid grid-cols-1 lg:grid-cols-2">
+        <div
+          className="relative bg-neutral-900 bg-cover bg-center px-8 py-16 lg:px-16 lg:py-20"
+          style={{ backgroundImage: `url(${careerBg})` }}
+        >
+          <div className="mx-auto max-w-[580px] lg:ml-auto lg:mr-0">
+            <h2 className="font-site text-[30px] font-normal text-site-accent sm:text-[34px]">
+              Somos focados em:
+            </h2>
+            <div className="mt-8 space-y-5 font-site text-[16px] leading-[1.7] text-white">
+              {focados.map((item) => (
+                <p key={item}>– {item}</p>
+              ))}
             </div>
-            <ul className="grid grid-cols-1 gap-4 pt-10 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              <li className="rounded-lg border border-site-hairline bg-site-soft px-5 py-6 text-center">
-                <span className="block text-sm font-semibold text-site-heading">
-                  Sucesso nas contratações
-                </span>
+          </div>
+        </div>
+
+        <div className="bg-site-surface px-8 py-16 lg:px-16 lg:py-20">
+          <div className="mx-auto max-w-[580px] lg:ml-0 lg:mr-auto">
+            <h2 className="font-site text-[30px] font-normal text-site-heading sm:text-[34px]">
+              Resultados?
+            </h2>
+            <img
+              src={imgEstatisticas}
+              alt="Resultados"
+              className="mt-8 h-auto w-full"
+            />
+            <ul className="mt-8 divide-y divide-site-border border-b border-site-border font-site text-[15px] text-site-body">
+              <li className="flex items-center gap-3 py-3.5">
+                <CheckCircle2 className="h-[18px] w-[18px] shrink-0 text-[#111111]" strokeWidth={1.75} />
+                <span>Sucesso nas contratações</span>
               </li>
-              <li className="rounded-lg border border-site-hairline bg-site-soft px-5 py-6 text-center">
-                <span className="block text-sm font-semibold text-site-heading">
-                  Sua gestão otimizada
-                </span>
+              <li className="flex items-center gap-3 py-3.5">
+                <CheckCircle2 className="h-[18px] w-[18px] shrink-0 text-[#111111]" strokeWidth={1.75} />
+                <span>Sua gestão otimizada</span>
               </li>
-              <li className="rounded-lg border border-site-hairline bg-site-soft px-5 py-6 text-center">
-                <span className="block text-3xl font-bold text-site-teal-ink">97%</span>
-                <span className="mt-1 block text-sm text-gray-600">de assertividade</span>
+              <li className="flex items-center gap-3 py-3.5">
+                <CheckCircle2 className="h-[18px] w-[18px] shrink-0 text-[#111111]" strokeWidth={1.75} />
+                <span>97% de assertividade</span>
               </li>
             </ul>
-            <p className="pt-4 text-xs text-gray-500">
-              Indicadores declarados pela Mais Talent.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA band — mesma arte do bloco superior, lavada em branco para
-          diferenciar os dois usos e garantir contraste do texto (F24) */}
+      {/* CTA band */}
       <div
         className="relative bg-cover bg-center py-14"
         style={{ backgroundImage: `url(${callHome})` }}
       >
-        <div className="absolute inset-0 bg-white/75" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-[1130px] flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <h2 className="max-w-2xl text-xl font-light leading-snug text-gray-900 sm:text-2xl">
+        <div className="relative mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+          <h2 className="max-w-4xl site-band-title">
             Solicite um atendimento personalizado. Oferecemos consultoria sob medida para pequenas e
             médias empresas.
           </h2>
-          <Link
-            to="/contato"
-            className="inline-block shrink-0 bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
-          >
+          <Link to="/contato" className="site-btn-dark">
             Contato
           </Link>
         </div>
@@ -366,16 +390,18 @@ export function HomePage() {
 
       {/* Nossos Parceiros */}
       <section className="bg-white py-16">
-        <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h2 className="mt-10 text-2xl font-semibold text-gray-900">Nossos Parceiros</h2>
-          <div className="mt-8 grid grid-cols-3 gap-6 sm:grid-cols-5 lg:grid-cols-7">
-            {parceiros.slice(0, 12).map((logo, index) => (
-              <div key={index} className="flex items-center justify-center">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <h2 className="mt-6 text-center font-site text-[28px] font-bold text-site-heading">
+            Nossos Parceiros
+          </h2>
+          <div className="mt-10 flex items-center gap-8 overflow-x-auto pb-6">
+            {parceiros.map((logo, index) => (
+              <div key={index} className="flex shrink-0 items-center justify-center">
                 <img
                   src={logo}
                   alt=""
                   loading="lazy"
-                  className="h-auto max-w-full opacity-90"
+                  className="h-24 w-auto max-w-none object-contain opacity-90"
                 />
               </div>
             ))}
@@ -387,7 +413,7 @@ export function HomePage() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
         <Link
           to="/contato"
-          className="block w-full rounded-lg bg-site-heading px-6 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-black/20"
+          className="block w-full rounded-lg bg-[#1e1e1e] px-6 py-3.5 text-center font-site text-sm font-bold text-white transition-colors hover:bg-black"
         >
           Fale Conosco
         </Link>

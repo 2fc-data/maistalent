@@ -40,11 +40,11 @@ export function ServicosPage() {
       </section>
 
       {/* Intro band */}
-      <div className="bg-[#f3f3f3] py-12">
+      <div className="bg-site-soft py-12">
         <div className="mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
-          <h3 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
+          <h2 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
             Mais Talent Desenvolvendo e Treinando Pessoas
-          </h3>
+          </h2>
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-gray-600">
             18 anos de atuação no mercado de Recursos Humanos , especializada em Desenvolvimento
             Humano Empresarial, profissionais com base sólida de competências técnicas-cientificas,
@@ -71,9 +71,9 @@ export function ServicosPage() {
       {/* Grid de serviços */}
       <section className="pb-16">
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h3 className="text-center text-2xl font-semibold text-gray-900">
+          <h2 className="text-center text-2xl font-semibold text-gray-900">
             Todos os nossos serviços
-          </h3>
+          </h2>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {servicos.map((servico) => (
               <Link key={servico.title} to={servico.to} className="group text-center">
@@ -94,14 +94,14 @@ export function ServicosPage() {
       </section>
 
       {/* CTA final */}
-      <section className="bg-[#f3f3f3] py-14">
+      <section className="bg-site-soft py-14">
         <div className="mx-auto flex max-w-[1130px] flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <h3 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
+          <h2 className="text-xl font-light leading-snug text-gray-900 sm:text-2xl">
             Entre em contato. Teremos o maior prazer em atende-lo!
-          </h3>
+          </h2>
           <Link
             to="/contato"
-            className="inline-block shrink-0 bg-[#2d3748] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1a202c]"
+            className="inline-block shrink-0 bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
           >
             Atendimento
           </Link>

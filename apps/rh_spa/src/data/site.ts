@@ -31,6 +31,7 @@ export const site = {
   name: 'Mais Talent',
   tagline: 'Consultoria Especializada em Gestão de Pessoas',
   phone: '(17) 99719-7078',
+  phoneSp: '(11) 9 7318-8870',
   whatsapp: '5517997197078',
   email: 'contato@maistalent.com.br',
   address: 'Av. Dr. Nelson D\'Ávila, 1.451 – Sala 1203, Centro – São José do Rio Preto/SP',

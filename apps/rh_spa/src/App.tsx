@@ -9,17 +9,22 @@ import { MotionConfig } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import { Login } from "./components/login";
+import { Signup } from "./components/signup/Signup.component";
 import { NewPassword } from "./components/newPassword";
 import { ConfirmEmail } from "./components/confirmEmail/ConfirmEmail";
 import { AuthCallback } from "./components/authCallback/AuthCallback";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { useIdleTimeout } from "./hooks/useIdleTimeout";
 import { PublicLayout } from "./layouts/PublicLayout";
+import { DashboardLayout } from "./layouts/DashboardLayout";
+import { DashboardPage } from "./pages/dashboard/DashboardPage";
+import { UnderConstructionPage } from "./pages/dashboard/UnderConstructionPage";
 import { HomePage } from "./pages/public/HomePage";
 import { SobrePage } from "./pages/public/SobrePage";
 import { ServicosPage } from "./pages/public/ServicosPage";
 import { ServicoDetalhePage } from "./pages/public/ServicoDetalhePage";
 import { ContatoPage } from "./pages/public/ContatoPage";
+import { PrivacidadePage } from "./pages/public/PrivacidadePage";
 import { MentoriaPage } from "./pages/public/MentoriaPage";
 import { RecolocacaoPage } from "./pages/public/RecolocacaoPage";
 import { EtapasProjetoPage } from "./pages/public/EtapasProjetoPage";
@@ -48,24 +53,29 @@ export const AppRoutes = () => {
         <Route path="/artigos" element={<ArtigosPage />} />
         <Route path="/artigos/:slug" element={<ArtigoDetalhePage />} />
         <Route path="/contato" element={<ContatoPage />} />
+        <Route path="/politica-de-privacidade" element={<PrivacidadePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       {/* Auth routes (no layout) */}
       <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
       <Route path="/new-password" element={<NewPassword />} />
       <Route path="/confirm-email" element={<ConfirmEmail />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
 
-      {/* Protected routes */}
+      {/* Protected routes (own shell, catch-all avoids post-login 404) */}
       <Route
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <div>Dashboard (em construção)</div>
+            <DashboardLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<DashboardPage />} />
+        <Route path="*" element={<UnderConstructionPage />} />
+      </Route>
     </Routes>
   );
 };

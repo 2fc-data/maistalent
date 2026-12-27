@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Instagram, Mail, Phone } from 'lucide-react';
 import { site } from '@/data/site';
 import { api, type ApiError } from '@/services/api';
 import { SEO } from '@/components/SEO/SEO';
+import { SiteField } from '@/components/site/SiteField';
 
 function extractErrorMessage(err: unknown): string {
   const data = (err as ApiError)?.response?.data;
@@ -45,9 +47,6 @@ const contactList = [
   { icon: Instagram, label: '@maistalentconsultoria', href: 'https://www.instagram.com/maistalentconsultoria' },
 ];
 
-const inputClass =
-  'mt-1 block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
-
 export function ContatoPage() {
   const [formData, setFormData] = useState({
     name: '',
@@ -74,6 +73,19 @@ export function ContatoPage() {
     }
   };
 
+  // F27: foca o 1º campo inválido quando a validação nativa falha.
+  // Usa validity.valid (e não querySelector(':invalid')) para não re-disparar
+  // eventos invalid em cadeia dentro do jsdom.
+  const handleInvalid = (e: React.FormEvent<HTMLFormElement>) => {
+    for (const el of Array.from(e.currentTarget.elements)) {
+      const field = el as HTMLInputElement;
+      if ('validity' in field && !field.validity.valid) {
+        field.focus();
+        break;
+      }
+    }
+  };
+
   return (
     <div>
       <SEO title="Atendimento" canonical="/contato" />
@@ -89,12 +101,12 @@ export function ContatoPage() {
           <h1 className="text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-[75px]">
             Atendimento
           </h1>
-          <p className="mt-4 text-lg text-[#c4c4c4] sm:text-[25px]">Entre em contato!</p>
+          <p className="mt-4 text-lg text-site-caption sm:text-[25px]">Entre em contato!</p>
         </div>
       </section>
 
       {/* Conteúdo — fundo #f5f5f5, col-40 (form + bios) · col-20 (Onde Estamos) */}
-      <section className="bg-[#f5f5f5] pt-[60px] pb-[100px]">
+      <section className="bg-site-surface pt-[60px] pb-[100px]">
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 h-0.5 w-[270px] border-b-2 border-site-border" />
           <div className="grid gap-10 lg:grid-cols-3">
@@ -102,10 +114,10 @@ export function ContatoPage() {
             <div className="lg:col-span-2">
               {submitted ? (
                 <div className="rounded-xl border border-green-200 bg-green-50 p-8 text-center">
-                  <svg className="mx-auto h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <svg aria-hidden="true" className="mx-auto h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <h3 className="mt-4 text-lg font-semibold text-green-800">Mensagem enviada!</h3>
+                  <h2 className="mt-4 text-lg font-semibold text-green-800">Mensagem enviada!</h2>
                   <p className="mt-2 text-sm text-green-600">Obrigado pelo contato. Responderemos em breve.</p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -115,67 +127,84 @@ export function ContatoPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} onInvalidCapture={handleInvalid} className="space-y-5">
+                  <SiteField
+                    id="name"
+                    label="Nome"
+                    required
+                    value={formData.name}
+                    onValueChange={(v) => setFormData({ ...formData, name: v })}
+                    placeholder="Nome*"
+                    autoComplete="name"
+                  />
+                  <SiteField
+                    id="email"
+                    label="E-mail"
+                    required
+                    type="email"
+                    value={formData.email}
+                    onValueChange={(v) => setFormData({ ...formData, email: v })}
+                    placeholder="Email*"
+                    autoComplete="email"
+                  />
+                  <SiteField
+                    id="subject"
+                    label="Assunto"
+                    required
+                    value={formData.subject}
+                    onValueChange={(v) => setFormData({ ...formData, subject: v })}
+                    placeholder="Assunto*"
+                  />
+                  <SiteField
+                    id="message"
+                    label="Mensagem"
+                    required
+                    value={formData.message}
+                    onValueChange={(v) => setFormData({ ...formData, message: v })}
+                    placeholder="Mensagem*"
+                    textarea
+                    rows={10}
+                    hint="Descreva sua dúvida ou solicitação em poucas linhas."
+                  />
+
+                  {/* F19 — consentimento LGPD obrigatório */}
+                  <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                    <label
+                      htmlFor="contact-privacy"
+                      className="flex items-start gap-3 text-sm text-gray-700"
+                    >
+                      <input
+                        id="contact-privacy"
+                        type="checkbox"
+                        required
+                        className="mt-0.5 h-4 w-4 shrink-0 border-gray-300 text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      />
+                      <span>
+                        Li e concordo com a{' '}
+                        <Link
+                          to="/politica-de-privacidade"
+                          className="font-medium text-site-link underline hover:text-site-accent"
+                        >
+                          Política de Privacidade
+                        </Link>{' '}
+                        e autorizo o tratamento dos meus dados pessoais conforme a LGPD. *
+                      </span>
+                    </label>
+                  </div>
+
                   {error && (
                     <div
                       role="alert"
-                      className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                      tabIndex={-1}
+                      className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       {error}
                     </div>
                   )}
-                  <div>
-                    <label htmlFor="name" className="sr-only">Nome *</label>
-                    <input
-                      id="name"
-                      type="text"
-                      required
-                      placeholder="Nome*"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="sr-only">E-mail *</label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      placeholder="Email*"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="subject" className="sr-only">Assunto *</label>
-                    <input
-                      id="subject"
-                      type="text"
-                      required
-                      placeholder="Assunto*"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="sr-only">Mensagem *</label>
-                    <textarea
-                      id="message"
-                      required
-                      rows={10}
-                      placeholder="Mensagem*"
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className={inputClass}
-                    />
-                  </div>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 disabled:opacity-50"
+                    className="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 disabled:opacity-50"
                   >
                     {loading ? 'Enviando...' : 'Enviar'}
                   </button>
@@ -185,7 +214,7 @@ export function ContatoPage() {
               {/* Bios laterais (original: ao lado do formulário) */}
               {bios.map((bio) => (
                 <div key={bio.name} className="mt-12">
-                  <h3 className="text-[26px] font-semibold text-site-heading">{bio.name}</h3>
+                  <h2 className="text-[26px] font-semibold text-site-heading">{bio.name}</h2>
                   <div className="mt-3 mb-5 h-0.5 w-[270px] border-b-2 border-site-border" />
                   {bio.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mt-4 text-[15px] leading-[1.7] text-site-body">
@@ -198,7 +227,7 @@ export function ContatoPage() {
 
             {/* Coluna 20 — Onde Estamos */}
             <div>
-              <h3 className="text-[23px] font-semibold text-site-heading">Onde Estamos</h3>
+              <h2 className="text-[23px] font-semibold text-site-heading">Onde Estamos</h2>
               <div className="mt-3 mb-6 h-0.5 w-[135px] border-b-2 border-site-border" />
               {offices.map((lines) => (
                 <p key={lines[0]} className="mt-5 text-base leading-[1.7] text-site-body">

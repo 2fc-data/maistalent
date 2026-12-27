@@ -26,7 +26,6 @@ export const ConfirmEmail: React.FC = () => {
         if (response.ok) {
           setStatus('success');
           setMessage(data.message || 'E-mail confirmado com sucesso!');
-          setTimeout(() => navigate('/login'), 3000);
         } else {
           setStatus('error');
           setMessage(data.message || 'Erro ao confirmar e-mail.');
@@ -57,7 +56,12 @@ export const ConfirmEmail: React.FC = () => {
             <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto" />
             <h1 className="text-2xl font-bold">E-mail Confirmado!</h1>
             <p className="text-muted-foreground">{message}</p>
-            <p className="text-sm text-muted-foreground">Redirecionando para o login...</p>
+            <button
+              onClick={() => navigate('/login')}
+              className="mt-4 px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Ir para o Login
+            </button>
           </>
         )}
 

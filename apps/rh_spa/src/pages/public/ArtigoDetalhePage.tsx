@@ -55,7 +55,7 @@ export function ArtigoDetalhePage() {
             </p>
             <Link
               to="/artigos"
-              className="mt-8 inline-block rounded bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary/90"
+              className="mt-8 inline-block rounded bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               Voltar aos Artigos
             </Link>

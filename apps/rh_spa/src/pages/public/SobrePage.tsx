@@ -25,7 +25,7 @@ export function SobrePage() {
       <div className="mx-auto max-w-[1130px] px-4 py-16 sm:px-6 lg:px-8">
         {/* Nossa História */}
         <section>
-          <h3 className="text-2xl font-semibold text-gray-900">Nossa História</h3>
+          <h2 className="text-2xl font-semibold text-gray-900">Nossa História</h2>
           <div className="mt-4 space-y-4 text-base leading-relaxed text-gray-700">
             <p>
               A consultoria está sediada na cidade de São José do Rio Preto/SP com atendimento aos
@@ -45,7 +45,7 @@ export function SobrePage() {
 
         {/* Quem Somos */}
         <section className="mt-12">
-          <h3 className="text-2xl font-semibold text-gray-900">Quem Somos</h3>
+          <h2 className="text-2xl font-semibold text-gray-900">Quem Somos</h2>
           <p className="mt-4 text-base leading-relaxed text-gray-700">
             Uma empresa com 18 anos de atuação no mercado de Recursos Humanos, especializado em
             Desenvolvimento Humano Empresarial, com profissionais com base sólida de competências
@@ -54,7 +54,7 @@ export function SobrePage() {
           </p>
           <Link
             to="/servicos"
-            className="mt-6 inline-block bg-[#2d3748] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1a202c]"
+            className="mt-6 inline-block bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
           >
             Nossos Serviços
           </Link>
@@ -62,7 +62,7 @@ export function SobrePage() {
 
         {/* Nossa Missão */}
         <section className="mt-12">
-          <h3 className="text-2xl font-semibold text-gray-900">Nossa Missão</h3>
+          <h2 className="text-2xl font-semibold text-gray-900">Nossa Missão</h2>
           <p className="mt-4 text-base leading-relaxed text-gray-700">
             Ser referência na área de Gestão Humana Organizacional, posicionando-se como RH
             estratégico oferecendo soluções diferenciadas de forma a contribuir e consolidar os
@@ -72,7 +72,7 @@ export function SobrePage() {
 
         {/* Nossos Valores */}
         <section className="mt-12">
-          <h3 className="text-2xl font-semibold text-gray-900">Nossos Valores</h3>
+          <h2 className="text-2xl font-semibold text-gray-900">Nossos Valores</h2>
           <p className="mt-4 text-base leading-relaxed text-gray-700">
             Estabelecer uma relação profissional de forma a acolher as necessidades do
             parceiro-cliente, resguardando sua identidade e sigilo, mantendo uma conduta transparente
@@ -82,7 +82,7 @@ export function SobrePage() {
 
         {/* Liriani Guardiano */}
         <section className="mt-12">
-          <h3 className="text-2xl font-semibold text-gray-900">Liriani Guardiano</h3>
+          <h2 className="text-2xl font-semibold text-gray-900">Liriani Guardiano</h2>
           <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
             <div className="space-y-4 text-base leading-relaxed text-gray-700">
               <p>

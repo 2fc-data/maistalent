@@ -22,12 +22,12 @@ describe('RecolocacaoPage', () => {
   it('reproduz o conteúdo real do alvo', () => {
     renderPage();
     expect(
-      screen.getByRole('heading', { level: 3, name: /processo de recolocação profissional/i }),
+      screen.getByRole('heading', { level: 2, name: /processo de recolocação profissional/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/passo a passo do processo/i)).toBeInTheDocument();
     expect(screen.getByText(/Fase 10 – Fechamento do processo/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: /o seu sucesso é nosso sucesso/i }),
+      screen.getByRole('heading', { level: 2, name: /o seu sucesso é nosso sucesso/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/depoimentos de nossos clientes/i)).toBeInTheDocument();
   });

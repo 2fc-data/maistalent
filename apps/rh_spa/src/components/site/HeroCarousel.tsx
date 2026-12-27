@@ -6,23 +6,32 @@ import recrutamento from '@/assets/site/recrutamento-selecao.jpg';
 import bgCoaching from '@/assets/site/bg-coaching.jpg';
 import careerBg from '@/assets/site/career-bg.jpg';
 
-const TEAL = '#81d8d0';
+const TEAL = 'var(--color-site-accent)';
+const WHITE = '#ffffff';
+const WHITE_80 = 'rgba(255,255,255,0.8)';
 
+/**
+ * F12 — camadas em layout de fluxo (sem `top`/`left` absolutos) e tamanhos
+ * em clamp(): o bloco de texto se centraliza verticalmente e escala entre
+ * 380px e 540px de altura sem estourar ou sobrepor.
+ */
 interface TextLayer {
   text: string;
-  style: React.CSSProperties;
-  responsiveStyle?: React.CSSProperties;
+  size: string;
+  weight?: number;
+  color?: string;
+  width?: string;
+  lineHeight?: number | string;
 }
 
 interface Slide {
   id: number;
   image: string;
+  align?: 'center';
   layers: TextLayer[];
   button?: {
     text: string;
     link: string;
-    style: React.CSSProperties;
-    responsiveStyle?: React.CSSProperties;
   };
 }
 
@@ -33,157 +42,61 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'MAIS TALENT',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '205px',
-          fontSize: '89px',
-          lineHeight: '89px',
-          fontWeight: 700,
-          color: TEAL,
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '130px',
-          fontSize: '42px',
-          lineHeight: '42px',
-        },
+        size: 'clamp(42px, 6.8vw, 89px)',
+        weight: 700,
+        color: TEAL,
+        lineHeight: 1,
       },
       {
         text: 'Treinando e Desenvolvendo Pessoas',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '310px',
-          fontSize: '17px',
-          lineHeight: '19px',
-          fontWeight: 700,
-          color: '#ffffff',
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '185px',
-          fontSize: '14px',
-        },
+        size: 'clamp(14px, 1.4vw, 17px)',
+        weight: 700,
+        color: WHITE,
       },
       {
         text: 'Somos referência na área de Gestão Humana Organizacional, oferecemos soluções diferenciadas de forma a contribuir e consolidar os resultados do negócio de nossos parceiro-cliente.',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '352px',
-          fontSize: '13px',
-          lineHeight: '21px',
-          fontWeight: 300,
-          color: 'rgba(255,255,255,0.8)',
-          maxWidth: '530px',
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '215px',
-          fontSize: '12px',
-          maxWidth: '85%',
-        },
+        size: 'clamp(12px, 1.1vw, 13px)',
+        weight: 300,
+        color: WHITE_80,
+        width: '530px',
+        lineHeight: '21px',
       },
     ],
   },
   {
     id: 2,
     image: recrutamento,
+    align: 'center',
     layers: [
       {
         text: 'Bem-vindo a',
-        style: {
-          position: 'absolute',
-          left: '50%',
-          top: '170px',
-          transform: 'translateX(-50%)',
-          fontSize: '20px',
-          fontWeight: 400,
-          color: '#ffffff',
-          whiteSpace: 'nowrap',
-        },
-        responsiveStyle: {
-          top: '95px',
-          fontSize: '16px',
-        },
+        size: 'clamp(16px, 1.6vw, 20px)',
+        weight: 400,
+        color: WHITE,
       },
       {
         text: 'Recrutamento de Pessoal',
-        style: {
-          position: 'absolute',
-          left: '50%',
-          top: '203px',
-          transform: 'translateX(-50%)',
-          fontSize: '41px',
-          fontWeight: 700,
-          color: '#ffffff',
-          whiteSpace: 'nowrap',
-        },
-        responsiveStyle: {
-          top: '122px',
-          fontSize: '28px',
-          whiteSpace: 'normal',
-          textAlign: 'center',
-        },
+        size: 'clamp(28px, 3.2vw, 41px)',
+        weight: 700,
+        color: WHITE,
       },
       {
         text: 'SELEÇÃO E HUNTING',
-        style: {
-          position: 'absolute',
-          left: '50%',
-          top: '252px',
-          transform: 'translateX(-50%)',
-          fontSize: '27px',
-          fontWeight: 700,
-          color: '#ffffff',
-          whiteSpace: 'nowrap',
-        },
-        responsiveStyle: {
-          top: '164px',
-          fontSize: '18px',
-        },
+        size: 'clamp(18px, 2.2vw, 27px)',
+        weight: 700,
+        color: WHITE,
       },
       {
         text: '97% DE ASSERTIVIDADE',
-        style: {
-          position: 'absolute',
-          left: '50%',
-          top: '296px',
-          transform: 'translateX(-50%)',
-          fontSize: '20px',
-          fontWeight: 900,
-          color: TEAL,
-          whiteSpace: 'nowrap',
-        },
-        responsiveStyle: {
-          top: '206px',
-          fontSize: '16px',
-        },
+        size: 'clamp(16px, 1.6vw, 20px)',
+        weight: 900,
+        color: TEAL,
       },
     ],
     button: {
-      text: 'Saiba Mais',
+      // F39 — rótulo nomeia o destino, não "Saiba Mais" genérico
+      text: 'Ver Recrutamento e Seleção',
       link: '/servicos/recrutamento-e-selecao',
-      style: {
-        position: 'absolute',
-        left: '50%',
-        top: '345px',
-        transform: 'translateX(-50%)',
-        backgroundColor: 'rgba(0,0,0,0.75)',
-        borderRadius: '30px',
-        fontSize: '14px',
-        color: '#ffffff',
-        padding: '12px 35px',
-        fontWeight: 600,
-        textDecoration: 'none',
-        display: 'inline-block',
-      },
-      responsiveStyle: {
-        top: '240px',
-        fontSize: '13px',
-        padding: '10px 28px',
-      },
     },
   },
   {
@@ -192,117 +105,105 @@ const slides: Slide[] = [
     layers: [
       {
         text: 'Curso',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '217px',
-          fontSize: '12px',
-          fontWeight: 700,
-          color: TEAL,
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '130px',
-          fontSize: '11px',
-        },
+        size: 'clamp(11px, 1vw, 12px)',
+        weight: 700,
+        color: TEAL,
       },
       {
         text: 'Preparatório',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '239px',
-          fontSize: '50px',
-          fontWeight: 700,
-          color: '#ffffff',
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '148px',
-          fontSize: '32px',
-        },
+        size: 'clamp(32px, 4vw, 50px)',
+        weight: 700,
+        color: WHITE,
       },
       {
         text: 'Como conseguir meu emprego',
-        style: {
-          position: 'absolute',
-          left: '65px',
-          top: '299px',
-          fontSize: '10px',
-          fontWeight: 700,
-          color: '#ffffff',
-        },
-        responsiveStyle: {
-          left: '20px',
-          top: '190px',
-          fontSize: '11px',
-        },
+        size: 'clamp(10px, 0.9vw, 11px)',
+        weight: 700,
+        color: WHITE,
       },
     ],
     button: {
-      text: 'Saiba Mais',
+      // F39 — destino /contato
+      text: 'Fale Conosco',
       link: '/contato',
-      style: {
-        position: 'absolute',
-        left: '65px',
-        top: '334px',
-        backgroundColor: 'rgba(0,0,0,0.75)',
-        borderRadius: '30px',
-        fontSize: '14px',
-        color: '#ffffff',
-        padding: '12px 35px',
-        fontWeight: 600,
-        textDecoration: 'none',
-        display: 'inline-block',
-      },
-      responsiveStyle: {
-        left: '20px',
-        top: '225px',
-        fontSize: '13px',
-        padding: '10px 28px',
-      },
     },
   },
   {
     id: 4,
     image: careerBg,
-    layers: [],
+    layers: [
+      {
+        text: 'Sua carreira',
+        size: 'clamp(11px, 1vw, 12px)',
+        weight: 700,
+        color: TEAL,
+      },
+      {
+        text: 'Recolocação & Mentoria de Carreira',
+        size: 'clamp(28px, 3.4vw, 48px)',
+        weight: 700,
+        color: WHITE,
+        width: '560px',
+      },
+      {
+        text: 'Assessoria personalizada e sigilosa para conectar seu perfil às melhores oportunidades do mercado de trabalho.',
+        size: 'clamp(12px, 1.1vw, 13px)',
+        weight: 300,
+        color: WHITE_80,
+        width: '530px',
+        lineHeight: '21px',
+      },
+    ],
+    button: {
+      // F11 — slide antes vazio ganha copy + CTA; F39 — rótulo por destino
+      text: 'Conheça a Recolocação',
+      link: '/em-busca-de-recolocacao',
+    },
   },
 ];
 
-const CAROUSEL_HEIGHT = 540;
+const AUTOPLAY_MS = 7000;
 
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, []);
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
+  // F10 — autoplay pausável (hover/foco) e desligada com prefers-reduced-motion
   useEffect(() => {
-    const timer = setInterval(nextSlide, 7000);
+    if (paused || reducedMotion) return;
+    const timer = setInterval(nextSlide, AUTOPLAY_MS);
     return () => clearInterval(timer);
-  }, [nextSlide]);
+  }, [nextSlide, paused, reducedMotion]);
 
   const goToSlide = (index: number) => {
     setCurrentSlide(index);
   };
 
   const slide = slides[currentSlide];
-  const carouselHeight = isMobile ? 380 : CAROUSEL_HEIGHT;
 
   return (
     <div
-      className="relative w-full overflow-hidden"
-      style={{ height: `${carouselHeight}px` }}
+      className="relative h-[380px] w-full overflow-hidden sm:h-[460px] md:h-[540px]"
+      role="region"
+      aria-roledescription="carrossel"
+      aria-label="Destaques Mais Talent"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
     >
         {/* Slide backgrounds */}
         {slides.map((s, i) => (
@@ -317,52 +218,69 @@ export function HeroCarousel() {
           />
         ))}
 
-        {/* Dark overlay on carousel */}
-        <div className="absolute inset-0 z-10 bg-black/25" />
-
-        {/* Text layers */}
+        {/* Dark overlay on carousel (scrim para contraste do texto) */}
         <div
-          className="absolute inset-0 z-20 font-['Antic_Didone',_sans-serif]"
+          className="absolute inset-0 z-10"
+          style={{
+            background:
+              'linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.30) 55%, rgba(0,0,0,0.25))',
+          }}
+        />
+
+        {/* Text layers — layout de fluxo centralizado (F12) */}
+        <div
+          className={`absolute inset-0 z-20 flex items-center px-5 font-['Antic_Didone',_sans-serif] sm:px-8 md:px-[65px] ${
+            slide.align === 'center' ? 'justify-center text-center' : 'justify-start'
+          }`}
           style={{ fontSmooth: 'always' }}
         >
-          {slide.layers.map((layer, idx) => (
-            <span
-              key={idx}
-              className="hidden md:inline"
-              style={layer.style}
-            >
-              {layer.text}
-            </span>
-          ))}
-          {slide.layers.map((layer, idx) => (
-            <span
-              key={`m-${idx}`}
-              className="inline md:hidden"
-              style={layer.responsiveStyle || layer.style}
-            >
-              {layer.text}
-            </span>
-          ))}
+          <div className="flex w-full max-w-[560px] flex-col gap-4 md:gap-5">
+            {slide.layers.map((layer, idx) => (
+              <span
+                key={idx}
+                style={{
+                  fontSize: layer.size,
+                  fontWeight: layer.weight ?? 400,
+                  color: layer.color,
+                  maxWidth: layer.width,
+                  lineHeight: layer.lineHeight,
+                }}
+              >
+                {layer.text}
+              </span>
+            ))}
 
-          {slide.button && (
-            <>
+            {slide.button && (
               <Link
                 to={slide.button.link}
-                className="hidden md:inline-flex"
-                style={slide.button.style}
+                className="mt-1 inline-flex w-fit items-center rounded-[30px] bg-black/75 px-[35px] py-3 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-black md:text-[14px]"
               >
                 {slide.button.text}
               </Link>
-              <Link
-                to={slide.button.link}
-                className="inline-flex md:hidden"
-                style={slide.button.responsiveStyle || slide.button.style}
-              >
-                {slide.button.text}
-              </Link>
-            </>
-          )}
+            )}
+          </div>
         </div>
+
+        {/* F10 — indicadores (dots) */}
+        <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2">
+          {slides.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => goToSlide(i)}
+              aria-label={`Ir para o slide ${i + 1}`}
+              aria-current={i === currentSlide ? 'true' : undefined}
+              className={`h-2.5 w-2.5 rounded-full transition-all ${
+                i === currentSlide ? 'bg-white' : 'bg-white/40 hover:bg-white/70'
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* F10 — anúncio do slide ativo para leitores de tela */}
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          Slide {currentSlide + 1} de {slides.length}
+        </span>
 
         {/* Prev / Next arrows */}
         <button

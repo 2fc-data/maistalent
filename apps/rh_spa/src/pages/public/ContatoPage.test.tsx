@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { ContatoPage } from './ContatoPage';
 
 const { postMock } = vi.hoisted(() => ({ postMock: vi.fn() }));
@@ -10,11 +11,16 @@ vi.mock('@/services/api', () => ({
 }));
 
 async function fillAndSubmit() {
-  render(<ContatoPage />);
+  render(
+      <MemoryRouter>
+        <ContatoPage />
+      </MemoryRouter>,
+    );
   await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
   await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
   await userEvent.type(screen.getByPlaceholderText('Assunto*'), 'Contato site');
   await userEvent.type(screen.getByPlaceholderText('Mensagem*'), 'Olá');
+  await userEvent.click(screen.getByRole('checkbox'));
   await userEvent.click(screen.getByRole('button', { name: /enviar/i }));
 }
 
@@ -24,7 +30,11 @@ describe('ContatoPage', () => {
   });
 
   it('reproduz os campos do site original (placeholders Nome*, Email*, Assunto*, Mensagem*)', () => {
-    render(<ContatoPage />);
+    render(
+      <MemoryRouter>
+        <ContatoPage />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByPlaceholderText('Nome*')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Email*')).toBeInTheDocument();
@@ -33,6 +43,13 @@ describe('ContatoPage', () => {
     expect(screen.queryByPlaceholderText(/telefone/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/empresa/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^enviar$/i })).toBeInTheDocument();
+    // F19 — consentimento LGPD obrigatório com link para a política
+    const consent = screen.getByRole('checkbox') as HTMLInputElement;
+    expect(consent).toBeRequired();
+    expect(screen.getByRole('link', { name: /política de privacidade/i })).toHaveAttribute(
+      'href',
+      '/politica-de-privacidade',
+    );
   });
 
   it('envia subject no payload (contrato do ContactDto)', async () => {
@@ -76,11 +93,16 @@ describe('ContatoPage', () => {
       () => new Promise((resolve) => setTimeout(() => resolve({ data: {} }), 50)),
     );
 
-    render(<ContatoPage />);
+    render(
+      <MemoryRouter>
+        <ContatoPage />
+      </MemoryRouter>,
+    );
     await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
     await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
     await userEvent.type(screen.getByPlaceholderText('Assunto*'), 'Contato site');
     await userEvent.type(screen.getByPlaceholderText('Mensagem*'), 'Olá');
+    await userEvent.click(screen.getByRole('checkbox'));
 
     const button = screen.getByRole('button', { name: /enviar/i });
     await userEvent.click(button);

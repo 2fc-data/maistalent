@@ -21,11 +21,11 @@ describe('MentoriaPage', () => {
 
   it('reproduz as seções reais do alvo', () => {
     renderPage();
-    expect(screen.getByRole('heading', { level: 3, name: /o que é coaching/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /como funciona o coaching/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /os tipos de coaching/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /benefícios de contratar um coach/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /especialidades/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /o que é coaching/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /como funciona o coaching/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /os tipos de coaching/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /benefícios de contratar um coach/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /especialidades/i })).toBeInTheDocument();
     expect(screen.getByText(/coaching de carreira/i)).toBeInTheDocument();
   });
 

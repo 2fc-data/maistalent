@@ -29,7 +29,7 @@ export function MentoriaPage() {
       {/* Hero */}
       <section className="relative bg-primary py-20">
         <div className="relative mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-white sm:text-5xl">Mentoria de Carreira</h1>
+          <h1 className="text-4xl font-bold text-primary-foreground sm:text-5xl">Mentoria de Carreira</h1>
         </div>
       </section>
 
@@ -38,7 +38,7 @@ export function MentoriaPage() {
         <div className="mx-auto max-w-[1130px] px-4 sm:px-6 lg:px-8">
           {site.mentoria.sections.map((section) => (
             <div key={section.title} className="mb-10">
-              <h3 className="text-xl font-bold text-primary">{section.title}</h3>
+              <h2 className="text-xl font-bold text-site-teal-ink">{section.title}</h2>
               {section.blocks.map((block, i) => (
                 <Block key={i} block={block} />
               ))}
@@ -50,10 +50,10 @@ export function MentoriaPage() {
       {/* CTA */}
       <section className="bg-gray-50 py-12">
         <div className="mx-auto max-w-[1130px] px-4 text-center sm:px-6 lg:px-8">
-          <h3 className="text-xl font-bold text-gray-900">{site.mentoria.cta}</h3>
+          <h2 className="text-xl font-bold text-gray-900">{site.mentoria.cta}</h2>
           <a
             href="/contato"
-            className="mt-6 inline-block rounded bg-primary px-8 py-3 font-semibold text-white transition hover:bg-primary/90"
+            className="mt-6 inline-block rounded bg-primary px-8 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
           >
             Entre em contato
           </a>

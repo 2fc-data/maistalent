@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { site } from '@/data/site';
@@ -6,14 +6,18 @@ import { site } from '@/data/site';
 type NavItem = { label: string; path: string };
 type NavGroup = { label: string; children: NavItem[] };
 
-/* Menu do site original: Home · Sobre Nós · Serviços · Mentoria · Recolocação ·
-   Para Clientes ▾ (Etapas do Projeto | Contratamos Talentos) · Artigos · Contato */
+/* F20 — 8 itens top-level → 5, agrupando as três ofertas sob "Soluções"
+   (Home sai da nav: o logotipo já é o link para "/"). */
 const navItems: (NavItem | NavGroup)[] = [
-  { label: 'Home', path: '/' },
   { label: 'Sobre Nós', path: '/sobre' },
-  { label: 'Serviços', path: '/servicos' },
-  { label: 'Mentoria de Carreira', path: '/mentoria-de-carreira' },
-  { label: 'Em busca de recolocação', path: '/em-busca-de-recolocacao' },
+  {
+    label: 'Soluções',
+    children: [
+      { label: 'Serviços', path: '/servicos' },
+      { label: 'Mentoria de Carreira', path: '/mentoria-de-carreira' },
+      { label: 'Em busca de recolocação', path: '/em-busca-de-recolocacao' },
+    ],
+  },
   {
     label: 'Para Clientes',
     children: [
@@ -40,26 +44,39 @@ const infoBlocks = [
   { title: 'Treinamento', caption: 'e desenvolvimento' },
 ] as const;
 
-const HERO_HEIGHT = 112;
-
 export function Header() {
-  const [showStickyNav, setShowStickyNav] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(false);
+  // F22 — apenas um grupo aberto por vez, identificado pelo rótulo
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const navRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
+  // F22 — fecha ao trocar de rota
   useEffect(() => {
-    const onScroll = () => {
-      if (isHome) {
-        setShowStickyNav(window.scrollY >= HERO_HEIGHT);
-      } else {
-        setShowStickyNav(true);
+    setOpenGroup(null);
+  }, [location.pathname]);
+
+  // F22 — Esc fecha e devolve o foco ao gatilho; clique fora fecha
+  useEffect(() => {
+    if (!openGroup) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenGroup(null);
+        triggerRef.current?.focus();
       }
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [isHome]);
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpenGroup(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+    };
+  }, [openGroup]);
 
   return (
     <>
@@ -91,11 +108,11 @@ export function Header() {
         </div>
       </header>
 
-      {/* Sticky nav — fixed at top after hero */}
+      {/* F21 — sticky no fluxo desde o topo (não some até atingir o hero) */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-[70] bg-black/80 transition-transform duration-300 ${
-          showStickyNav ? 'translate-y-0' : '-translate-y-full'
-        }`}
+        ref={navRef}
+        className="sticky top-0 z-[70] bg-black/80"
+        aria-label="Navegação principal"
       >
         <div className="mx-auto flex max-w-[1130px] items-center gap-1 overflow-x-auto px-6 py-5 lg:px-12">
           {navItems.map((item) => {
@@ -103,36 +120,43 @@ export function Header() {
               const groupActive = item.children.some((child) =>
                 isPathActive(location.pathname, child.path),
               );
+              const isOpen = openGroup === item.label;
+              const menuId = `nav-menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
               return (
                 <div key={item.label} className="relative shrink-0">
                   <button
                     type="button"
-                    aria-expanded={openDropdown}
-                    onClick={() => setOpenDropdown((open) => !open)}
+                    ref={isOpen ? triggerRef : undefined}
+                    aria-expanded={isOpen}
+                    aria-controls={menuId}
+                    onClick={() => setOpenGroup(isOpen ? null : item.label)}
                     className={`relative px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                       groupActive
-                        ? 'text-[#81d8d0]'
-                        : 'text-white hover:text-[#81d8d0]'
+                        ? 'text-site-accent'
+                        : 'text-white hover:text-site-accent'
                     }`}
                   >
                     {item.label}
                     <span
-                      className={`absolute bottom-0 left-3 right-3 h-0.5 bg-[#81d8d0] transition-transform duration-200 ${
+                      className={`absolute bottom-0 left-3 right-3 h-0.5 bg-site-accent transition-transform duration-200 ${
                         groupActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
                   </button>
-                  {openDropdown && (
-                    <div className="absolute left-0 top-full z-10 min-w-56 bg-black/95 py-2 shadow-xl">
+                  {isOpen && (
+                    <div
+                      id={menuId}
+                      className="absolute left-0 top-full z-10 min-w-56 bg-black/95 py-2 shadow-xl"
+                    >
                       {item.children.map((child) => (
                         <Link
                           key={child.path}
                           to={child.path}
-                          onClick={() => setOpenDropdown(false)}
+                          onClick={() => setOpenGroup(null)}
                           className={`block px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
                             isPathActive(location.pathname, child.path)
-                              ? 'text-[#81d8d0]'
-                              : 'text-white hover:text-[#81d8d0]'
+                              ? 'text-site-accent'
+                              : 'text-white hover:text-site-accent'
                           }`}
                         >
                           {child.label}
@@ -151,13 +175,13 @@ export function Header() {
                 to={item.path}
                 className={`group relative shrink-0 px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                   isActive
-                    ? 'text-[#81d8d0]'
-                    : 'text-white hover:text-[#81d8d0]'
+                    ? 'text-site-accent'
+                    : 'text-white hover:text-site-accent'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute bottom-0 left-3 right-3 h-0.5 bg-[#81d8d0] transition-transform duration-200 ${
+                  className={`absolute bottom-0 left-3 right-3 h-0.5 bg-site-accent transition-transform duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />

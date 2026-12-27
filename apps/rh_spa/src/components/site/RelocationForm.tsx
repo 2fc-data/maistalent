@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api, type ApiError } from '@/services/api';
+import { SiteField } from '@/components/site/SiteField';
 
 function extractErrorMessage(err: unknown): string {
   const data = (err as ApiError)?.response?.data;
@@ -8,9 +10,6 @@ function extractErrorMessage(err: unknown): string {
   if (typeof message === 'string' && message) return message;
   return 'Não foi possível enviar sua mensagem. Tente novamente.';
 }
-
-const inputClass =
-  'mt-1 block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const initialFormData = {
   name: '',
@@ -32,6 +31,9 @@ export function RelocationForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const set = (key: keyof typeof initialFormData) => (value: string) =>
+    setFormData({ ...formData, [key]: value });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -47,9 +49,22 @@ export function RelocationForm() {
     }
   };
 
+  // F27: foca o 1º campo inválido quando a validação nativa falha.
+  // Usa validity.valid (e não querySelector(':invalid')) para não re-disparar
+  // eventos invalid em cadeia dentro do jsdom.
+  const handleInvalid = (e: React.FormEvent<HTMLFormElement>) => {
+    for (const el of Array.from(e.currentTarget.elements)) {
+      const field = el as HTMLInputElement;
+      if ('validity' in field && !field.validity.valid) {
+        field.focus();
+        break;
+      }
+    }
+  };
+
   return (
     <div className="mx-auto max-w-2xl">
-      <h3 className="text-xl font-bold text-primary">Candidate-se à recolocação</h3>
+      <h3 className="text-xl font-bold text-site-teal-ink">Candidate-se à recolocação</h3>
       <p className="mt-2 text-sm text-gray-600">
         Preencha os dados abaixo e entraremos em contato.
       </p>
@@ -63,87 +78,98 @@ export function RelocationForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} onInvalidCapture={handleInvalid} className="mt-6 space-y-5">
+        <SiteField
+          id="relocation-name"
+          label="Nome"
+          required
+          value={formData.name}
+          onValueChange={set('name')}
+          placeholder="Nome*"
+          autoComplete="name"
+        />
+        <SiteField
+          id="relocation-email"
+          label="E-mail"
+          required
+          type="email"
+          value={formData.email}
+          onValueChange={set('email')}
+          placeholder="Email*"
+          autoComplete="email"
+        />
+        <SiteField
+          id="relocation-phone"
+          label="Telefone"
+          value={formData.phone}
+          onValueChange={set('phone')}
+          placeholder="Telefone*"
+          autoComplete="tel"
+          hint="Informe o número com DDD."
+        />
+        <SiteField
+          id="relocation-current-role"
+          label="Cargo atual"
+          value={formData.currentRole}
+          onValueChange={set('currentRole')}
+          placeholder="Cargo atual*"
+        />
+        <SiteField
+          id="relocation-target-area"
+          label="Área desejada"
+          value={formData.targetArea}
+          onValueChange={set('targetArea')}
+          placeholder="Área desejada*"
+        />
+        <SiteField
+          id="relocation-experience"
+          label="Experiência"
+          value={formData.experience}
+          onValueChange={set('experience')}
+          placeholder="Experiência*"
+          textarea
+          rows={5}
+          hint="Anos de atuação e principais atividades."
+        />
+
+        {/* F19 — consentimento LGPD obrigatório */}
+        <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+          <label
+            htmlFor="relocation-privacy"
+            className="flex items-start gap-3 text-sm text-gray-700"
+          >
+            <input
+              id="relocation-privacy"
+              type="checkbox"
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 border-gray-300 text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            />
+            <span>
+              Li e concordo com a{' '}
+              <Link
+                to="/politica-de-privacidade"
+                className="font-medium text-site-link underline hover:text-site-accent"
+              >
+                Política de Privacidade
+              </Link>{' '}
+              e autorizo o tratamento dos meus dados pessoais conforme a LGPD. *
+            </span>
+          </label>
+        </div>
+
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            tabIndex={-1}
+            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {error}
           </div>
         )}
-        <div>
-          <label htmlFor="relocation-name" className="sr-only">Nome *</label>
-          <input
-            id="relocation-name"
-            type="text"
-            required
-            placeholder="Nome*"
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="relocation-email" className="sr-only">E-mail *</label>
-          <input
-            id="relocation-email"
-            type="email"
-            required
-            placeholder="Email*"
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="relocation-phone" className="sr-only">Telefone</label>
-          <input
-            id="relocation-phone"
-            type="tel"
-            placeholder="Telefone*"
-            value={formData.phone}
-            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="relocation-current-role" className="sr-only">Cargo atual</label>
-          <input
-            id="relocation-current-role"
-            type="text"
-            placeholder="Cargo atual*"
-            value={formData.currentRole}
-            onChange={(e) => setFormData({ ...formData, currentRole: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="relocation-target-area" className="sr-only">Área desejada</label>
-          <input
-            id="relocation-target-area"
-            type="text"
-            placeholder="Área desejada*"
-            value={formData.targetArea}
-            onChange={(e) => setFormData({ ...formData, targetArea: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="relocation-experience" className="sr-only">Experiência</label>
-          <textarea
-            id="relocation-experience"
-            rows={5}
-            placeholder="Experiência*"
-            value={formData.experience}
-            onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-            className={inputClass}
-          />
-        </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 disabled:opacity-50"
+          className="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 disabled:opacity-50"
         >
           {loading ? 'Enviando...' : 'Enviar'}
         </button>

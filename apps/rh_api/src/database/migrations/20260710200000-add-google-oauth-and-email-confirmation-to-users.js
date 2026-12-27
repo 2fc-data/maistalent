@@ -50,6 +50,13 @@ module.exports = {
     await queryInterface.addIndex('users', ['google_id'], { unique: true });
     await queryInterface.addIndex('users', ['provider']);
     await queryInterface.addIndex('users', ['email_confirmed']);
+
+    // Confirm the primary admin email (column didn't exist yet when fix-admin-user ran)
+    await queryInterface.bulkUpdate(
+      'users',
+      { email_confirmed: true },
+      { email: 'admin@rh-consulting.com' }
+    );
   },
 
   async down(queryInterface, Sequelize) {

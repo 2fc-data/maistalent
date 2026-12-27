@@ -56,7 +56,7 @@ export function EtapasProjetoPage() {
           <h3 className="text-xl font-bold text-gray-900">{site.etapasProjeto.cta}</h3>
           <a
             href="/contato"
-            className="inline-block shrink-0 rounded bg-primary px-8 py-3 font-semibold text-white transition hover:bg-primary/90"
+            className="inline-block shrink-0 rounded bg-primary px-8 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
           >
             {site.etapasProjeto.ctaButton}
           </a>

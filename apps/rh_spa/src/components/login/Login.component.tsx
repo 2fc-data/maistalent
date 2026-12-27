@@ -17,12 +17,35 @@ import {
 import { cn } from '@/lib/utils';
 // Dialog components removed in favor of native full screen layout
 
-import { useNavigate } from 'react-router-dom';
-import { LogIn, KeyRound, Mail, Loader2 } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { LogIn, KeyRound, Mail, Loader2, User } from 'lucide-react';
 import { inputCls, labelCls } from '@/components/ui/FormField';
 import logo_MaisTalent from '@/assets/logo_mt.png';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL = import.meta.env.VITE_API_URL;
+// Falha rápido: sem VITE_API_URL configurada, OAuth não pode apontar para localhost em produção.
+const oauthConfigured = Boolean(API_URL);
+
+// F15: mapeia strings cruas da API para mensagens em pt-BR com fallback
+function friendlyError(err: unknown, fallback: string): string {
+  const axiosError = err as ApiError;
+  const raw = axiosError?.response?.data?.message ?? axiosError?.message ?? '';
+  const msg = (Array.isArray(raw) ? raw.join(' ') : String(raw || '')).toLowerCase();
+  if (!msg || msg.includes('network') || msg.includes('failed to fetch')) {
+    return 'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.';
+  }
+  if (msg.includes('invalid credentials') || msg.includes('unauthorized')) {
+    return 'Usuário ou senha incorretos. Por favor, tente novamente.';
+  }
+  if (msg.includes('not found')) return 'Usuário não encontrado. Verifique os dados informados.';
+  if (msg.includes('lock') || msg.includes('block')) {
+    return 'Conta temporariamente bloqueada por segurança. Tente novamente mais tarde.';
+  }
+  if (msg.includes('rate') || msg.includes('too many')) {
+    return 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.';
+  }
+  return fallback;
+}
 
 const LinkedInIcon = () => (
   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -50,6 +73,7 @@ export const Login: React.FC<LoginProps> = ({
   onForgotPassword,
 }) => {
   const [submissionStatus, setSubmissionStatus] = useState<string | null>(null);
+  const [statusIsError, setStatusIsError] = useState(false);
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const navigate = useNavigate();
@@ -59,6 +83,7 @@ export const Login: React.FC<LoginProps> = ({
     onSuccess: (data) => {
       sessionStorage.setItem('user', JSON.stringify(data.user));
       setSubmissionStatus('Login realizado com sucesso!');
+      setStatusIsError(false);
 
       handleClose(false);
 
@@ -68,15 +93,15 @@ export const Login: React.FC<LoginProps> = ({
       if (isAdmin) {
         navigate('/dashboard');
       } else if (isManager) {
-        navigate('/dashboard/users');
+        navigate('/dashboard');
       } else {
-        navigate('/dashboard/users'); // Default fallback for other roles
+        navigate('/dashboard');
       }
     },
     onError: (error: unknown) => {
       console.error(error);
-      const axiosError = error as ApiError;
-      setSubmissionStatus(`Erro: ${axiosError?.response?.data?.message || axiosError.message || 'Credenciais inválidas'}`);
+      setSubmissionStatus(friendlyError(error, 'Não foi possível entrar. Tente novamente.'));
+      setStatusIsError(true);
     }
   });
 
@@ -84,11 +109,12 @@ export const Login: React.FC<LoginProps> = ({
     mutationFn: authService.forgotPassword,
     onSuccess: () => {
       setSubmissionStatus('Se este e-mail estiver cadastrado, um link de recuperação foi enviado.');
+      setStatusIsError(false);
       setIsForgotPassword(false);
     },
     onError: (error: unknown) => {
-      const axiosError = error as ApiError;
-      setSubmissionStatus(`Erro: ${axiosError?.response?.data?.message || axiosError.message}`);
+      setSubmissionStatus(friendlyError(error, 'Não foi possível enviar o link de recuperação. Tente novamente.'));
+      setStatusIsError(true);
     }
   });
 
@@ -126,8 +152,25 @@ export const Login: React.FC<LoginProps> = ({
     e.preventDefault();
     if (!forgotEmail) return;
     setSubmissionStatus('Processando solicitação…');
+    setStatusIsError(false);
     forgotPasswordMutation.mutate(forgotEmail);
   };
+
+  // F43/F16: status acima do botão submit, anunciado por leitores de tela
+  const statusBox = submissionStatus ? (
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn(
+        'rounded-2xl p-4 text-center text-sm font-bold animate-in fade-in zoom-in-95 duration-300 shadow-inner',
+        statusIsError
+          ? 'bg-destructive/10 text-destructive border border-destructive/20'
+          : 'bg-primary/10 text-primary border border-primary/20',
+      )}
+    >
+      {submissionStatus}
+    </div>
+  ) : null;
 
   return (
     <main className="min-h-screen w-full flex bg-background">
@@ -150,6 +193,13 @@ export const Login: React.FC<LoginProps> = ({
       {/* Right Side: Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center px-4 py-2 sm:p-12 relative bg-background overflow-hidden">
         <div className="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+          {/* F13: volta explícita ao site público */}
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            <span aria-hidden="true">←</span> Voltar ao site
+          </Link>
           <div className="flex flex-col items-center text-center space-y-3 mb-10">
             {/* Mobile Logo */}
             <div className="w-64 max-w-full p-2 bg-primary/5 rounded-3xl flex items-center justify-center shadow-inner mb-3 lg:hidden">
@@ -187,7 +237,7 @@ export const Login: React.FC<LoginProps> = ({
                                 className={cn(inputCls, "pl-12 h-12 transition-elegant focus-gold bg-background/50")}
                                 autoComplete="username"
                               />
-                              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                              <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             </div>
                           </FormControl>
                           <FormMessage />
@@ -217,9 +267,10 @@ export const Login: React.FC<LoginProps> = ({
                       )}
                     />
                     <div className="flex flex-col gap-4 pt-4">
+                      {statusBox}
                       <Button
                         type="submit"
-                        className="h-14 font-black uppercase tracking-widest text-sm rounded-2xl shadow-xl shadow-primary/20 hover:shadow-primary/40 hover-lift transition-elegant"
+                        className="h-14 font-black tracking-wide text-sm rounded-2xl shadow-xl shadow-primary/20 hover:shadow-primary/40 hover-lift transition-elegant"
                         disabled={loginMutation.isPending}
                       >
                         {loginMutation.isPending ? (
@@ -231,57 +282,70 @@ export const Login: React.FC<LoginProps> = ({
                       </Button>
                       <Button
                         type="button"
-                        variant="ghost"
-                        className="h-12 font-bold uppercase tracking-widest text-xs rounded-2xl border border-border hover:bg-muted hover:text-foreground transition-elegant"
+                        variant="link"
                         onClick={() => {
                           form.reset();
                           setSubmissionStatus(null);
+                          setStatusIsError(false);
                         }}
+                        className="h-auto self-end p-0 text-xs font-medium text-muted-foreground transition-colors hover:text-primary hover:no-underline"
                       >
                         Limpar Campos
                       </Button>
                     </div>
                   </form>
                 </Form>
-                <div className="flex items-center justify-center mt-8">
+                <div className="flex items-center justify-center mt-8 gap-1">
                   <Button
                     variant="link"
                     onClick={handleForgotPassword}
-                    className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors hover:no-underline"
+                    className="text-xs font-bold tracking-wide text-muted-foreground hover:text-primary transition-colors hover:no-underline"
                   >
                     Esqueceu sua senha?
                   </Button>
-                </div>
-
-                <div className="relative mt-8">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-border" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-4 font-semibold text-muted-foreground">ou entre com</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 mt-8">
+                  <span aria-hidden="true" className="text-xs text-muted-foreground/50">·</span>
                   <Button
-                    type="button"
-                    variant="outline"
-                    className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs uppercase tracking-widest transition-elegant hover-lift"
-                    onClick={() => window.location.href = `${API_URL}/auth/linkedin`}
+                    variant="link"
+                    onClick={() => navigate('/signup')}
+                    className="text-xs font-bold tracking-wide text-muted-foreground hover:text-primary transition-colors hover:no-underline"
                   >
-                    <LinkedInIcon />
-                    <span className="ml-2">LinkedIn</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs uppercase tracking-widest transition-elegant hover-lift"
-                    onClick={() => window.location.href = `${API_URL}/auth/google`}
-                  >
-                    <GoogleIcon />
-                    <span className="ml-2">Google</span>
+                    Criar conta
                   </Button>
                 </div>
+
+                {oauthConfigured && (
+                  <div role="status" aria-live="polite">
+                    <div className="relative mt-8">
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-border" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-4 font-semibold text-muted-foreground">ou entre com</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 mt-8">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs tracking-wide transition-elegant hover-lift"
+                        onClick={() => window.location.href = `${API_URL}/auth/linkedin`}
+                      >
+                        <LinkedInIcon />
+                        <span className="ml-2">LinkedIn</span>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs tracking-wide transition-elegant hover-lift"
+                        onClick={() => window.location.href = `${API_URL}/auth/google`}
+                      >
+                        <GoogleIcon />
+                        <span className="ml-2">Google</span>
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </>
             ) : (
               <form onSubmit={handleForgotSubmit} className="space-y-6">
@@ -301,9 +365,10 @@ export const Login: React.FC<LoginProps> = ({
                   </div>
                 </div>
                 <div className="flex flex-col gap-4 pt-4">
+                  {statusBox}
                   <Button
                     type="submit"
-                    className="h-14 font-black uppercase tracking-widest text-sm rounded-2xl shadow-xl shadow-primary/20 hover-lift transition-elegant"
+                    className="h-14 font-black tracking-wide text-sm rounded-2xl shadow-xl shadow-primary/20 hover-lift transition-elegant"
                     disabled={forgotPasswordMutation.isPending}
                   >
                     {forgotPasswordMutation.isPending ? (
@@ -316,26 +381,13 @@ export const Login: React.FC<LoginProps> = ({
                   <Button
                     type="button"
                     variant="ghost"
-                    className="h-12 font-bold uppercase tracking-widest text-xs rounded-2xl border border-border hover:bg-muted hover:text-foreground transition-elegant"
+                    className="h-12 font-bold tracking-wide text-xs rounded-2xl border border-border hover:bg-muted hover:text-foreground transition-elegant"
                     onClick={() => setIsForgotPassword(false)}
                   >
                     Voltar para Login
                   </Button>
                 </div>
               </form>
-            )}
-
-            {submissionStatus && (
-              <div className={cn(
-                "mt-8 p-4 rounded-2xl text-center text-sm font-bold animate-in fade-in zoom-in-95 duration-300 shadow-inner",
-                submissionStatus.includes('Erro')
-                  ? "bg-destructive/10 text-destructive border border-destructive/20"
-                  : "bg-primary/10 text-primary border border-primary/20"
-              )}>
-                {submissionStatus.includes('Invalid credentials')
-                  ? 'Usuário ou senha incorretos. Por favor, tente novamente.'
-                  : submissionStatus}
-              </div>
             )}
           </div>
         </div>

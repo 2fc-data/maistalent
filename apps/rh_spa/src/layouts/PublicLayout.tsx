@@ -8,7 +8,8 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col font-site">
       <TopBar />
       <Header />
-      <main className="flex-1">
+      <a href="#main" className="skip-link">Pular para o conteúdo</a>
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <Footer />

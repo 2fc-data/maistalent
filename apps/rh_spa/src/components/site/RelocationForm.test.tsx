@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { RelocationForm } from './RelocationForm';
 
 const postMock = vi.fn();
@@ -9,13 +10,18 @@ vi.mock('@/services/api', () => ({
 }));
 
 async function fillAndSubmit() {
-  render(<RelocationForm />);
+  render(
+      <MemoryRouter>
+        <RelocationForm />
+      </MemoryRouter>,
+    );
   await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
   await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
   await userEvent.type(screen.getByPlaceholderText('Telefone*'), '(17) 99999-0000');
   await userEvent.type(screen.getByPlaceholderText('Cargo atual*'), 'Analista');
   await userEvent.type(screen.getByPlaceholderText('Área desejada*'), 'RH');
   await userEvent.type(screen.getByPlaceholderText('Experiência*'), '10 anos');
+  await userEvent.click(screen.getByRole('checkbox'));
   await userEvent.click(screen.getByRole('button', { name: /^enviar$/i }));
 }
 
@@ -40,9 +46,14 @@ describe('RelocationForm', () => {
 
   it('mostra mensagem de sucesso após o envio', async () => {
     postMock.mockResolvedValue({});
-    render(<RelocationForm />);
+    render(
+      <MemoryRouter>
+        <RelocationForm />
+      </MemoryRouter>,
+    );
     await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
     await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
+    await userEvent.click(screen.getByRole('checkbox'));
     await userEvent.click(screen.getByRole('button', { name: /^enviar$/i }));
 
     expect(await screen.findByText(/enviado com sucesso|obrigad/i)).toBeInTheDocument();
@@ -62,9 +73,14 @@ describe('RelocationForm', () => {
   it('desabilita o botão durante o envio', async () => {
     let resolvePost!: (value: unknown) => void;
     postMock.mockReturnValue(new Promise((resolve) => { resolvePost = resolve; }));
-    render(<RelocationForm />);
+    render(
+      <MemoryRouter>
+        <RelocationForm />
+      </MemoryRouter>,
+    );
     await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
     await userEvent.type(screen.getByPlaceholderText('Email*'), 'maria@example.com');
+    await userEvent.click(screen.getByRole('checkbox'));
 
     const button = screen.getByRole('button', { name: /enviar/i });
     await userEvent.click(button);

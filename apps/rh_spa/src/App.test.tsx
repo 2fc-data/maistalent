@@ -35,6 +35,7 @@ describe('AppRoutes', () => {
     ['/para-clientes/etapas-do-projeto', /etapas/i],
     ['/para-clientes/contratamos-talentos', /contratamos/i],
     ['/artigos', /novidades/i],
+    ['/faq', /perguntas frequentes/i],
   ];
 
   it.each(newRoutes)('rota %s renderiza a página correspondente', (path, heading) => {

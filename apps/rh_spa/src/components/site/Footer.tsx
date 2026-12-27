@@ -8,6 +8,8 @@ const assLinks = [
   { label: 'Serviços', to: '/servicos' },
   { label: 'Coaching', to: '/servicos/coaching-executivo-e-life' },
   { label: 'Artigos', to: '/artigos' },
+  { label: 'Perguntas Frequentes', to: '/faq' },
+  { label: 'Política de Privacidade', to: '/politica-de-privacidade' },
   { label: 'Contato', to: '/contato' },
   { label: 'Área do Cliente', to: '/login' },
 ];

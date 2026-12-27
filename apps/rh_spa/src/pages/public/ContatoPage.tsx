@@ -5,6 +5,7 @@ import { site } from '@/data/site';
 import { api, type ApiError } from '@/services/api';
 import { SEO } from '@/components/SEO/SEO';
 import { SiteField } from '@/components/site/SiteField';
+import { useDraft } from '@/hooks/useDraft';
 
 function extractErrorMessage(err: unknown): string {
   const data = (err as ApiError)?.response?.data;
@@ -48,7 +49,8 @@ const contactList = [
 ];
 
 export function ContatoPage() {
-  const [formData, setFormData] = useState({
+  // F41 — rascunho em sessionStorage: refresh no meio do preenchimento não perde o que já foi digitado.
+  const [formData, setFormData, clearDraft] = useDraft('contato', {
     name: '',
     email: '',
     subject: '',
@@ -65,7 +67,7 @@ export function ContatoPage() {
     try {
       await api.post('/contact', formData);
       setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      clearDraft();
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -154,6 +156,7 @@ export function ContatoPage() {
                     value={formData.subject}
                     onValueChange={(v) => setFormData({ ...formData, subject: v })}
                     placeholder="Assunto*"
+                    hint="Ex.: orçamento, parceria ou dúvida sobre um serviço."
                   />
                   <SiteField
                     id="message"

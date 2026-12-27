@@ -27,6 +27,8 @@ async function fillAndSubmit() {
 describe('ContatoPage', () => {
   beforeEach(() => {
     postMock.mockReset();
+    // F41 — o rascunho em sessionStorage não pode vazar entre testes
+    sessionStorage.clear();
   });
 
   it('reproduz os campos do site original (placeholders Nome*, Email*, Assunto*, Mensagem*)', () => {
@@ -108,5 +110,33 @@ describe('ContatoPage', () => {
     await userEvent.click(button);
 
     expect(screen.getByRole('button', { name: /enviando/i })).toBeDisabled();
+  });
+
+  it('F41: preserva o rascunho no sessionStorage entre montagens', async () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <ContatoPage />
+      </MemoryRouter>,
+    );
+    await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
+    await userEvent.type(screen.getByPlaceholderText('Assunto*'), 'Orçamento');
+    unmount();
+
+    render(
+      <MemoryRouter>
+        <ContatoPage />
+      </MemoryRouter>,
+    );
+    expect(screen.getByPlaceholderText('Nome*')).toHaveValue('Maria');
+    expect(screen.getByPlaceholderText('Assunto*')).toHaveValue('Orçamento');
+  });
+
+  it('F41: limpa o rascunho após envio bem-sucedido', async () => {
+    postMock.mockResolvedValue({ data: {} });
+
+    await fillAndSubmit();
+
+    expect(await screen.findByText(/mensagem enviada/i)).toBeInTheDocument();
+    expect(sessionStorage.getItem('maistalent:draft:contato')).toBeNull();
   });
 });

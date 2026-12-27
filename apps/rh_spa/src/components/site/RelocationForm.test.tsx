@@ -28,6 +28,8 @@ async function fillAndSubmit() {
 describe('RelocationForm', () => {
   beforeEach(() => {
     postMock.mockReset();
+    // F41 — o rascunho em sessionStorage não pode vazar entre testes
+    sessionStorage.clear();
   });
 
   it('envia o payload do contrato RelocationDto para POST /contact/relocation', async () => {
@@ -89,5 +91,32 @@ describe('RelocationForm', () => {
     resolvePost({});
     expect(await screen.findByText(/enviado com sucesso|obrigad/i)).toBeInTheDocument();
     expect(button).not.toBeDisabled();
+  });
+
+  it('F41: preserva o rascunho no sessionStorage entre montagens', async () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <RelocationForm />
+      </MemoryRouter>,
+    );
+    await userEvent.type(screen.getByPlaceholderText('Nome*'), 'Maria');
+    await userEvent.type(screen.getByPlaceholderText('Cargo atual*'), 'Analista');
+    unmount();
+
+    render(
+      <MemoryRouter>
+        <RelocationForm />
+      </MemoryRouter>,
+    );
+    expect(screen.getByPlaceholderText('Nome*')).toHaveValue('Maria');
+    expect(screen.getByPlaceholderText('Cargo atual*')).toHaveValue('Analista');
+  });
+
+  it('F41: limpa o rascunho após envio bem-sucedido', async () => {
+    postMock.mockResolvedValue({});
+    await fillAndSubmit();
+
+    expect(await screen.findByText(/enviado com sucesso|obrigad/i)).toBeInTheDocument();
+    expect(sessionStorage.getItem('maistalent:draft:recolocacao')).toBeNull();
   });
 });

@@ -24,6 +24,7 @@ import { SobrePage } from "./pages/public/SobrePage";
 import { ServicosPage } from "./pages/public/ServicosPage";
 import { ServicoDetalhePage } from "./pages/public/ServicoDetalhePage";
 import { ContatoPage } from "./pages/public/ContatoPage";
+import { FaqPage } from "./pages/public/FaqPage";
 import { PrivacidadePage } from "./pages/public/PrivacidadePage";
 import { MentoriaPage } from "./pages/public/MentoriaPage";
 import { RecolocacaoPage } from "./pages/public/RecolocacaoPage";
@@ -53,6 +54,7 @@ export const AppRoutes = () => {
         <Route path="/artigos" element={<ArtigosPage />} />
         <Route path="/artigos/:slug" element={<ArtigoDetalhePage />} />
         <Route path="/contato" element={<ContatoPage />} />
+        <Route path="/faq" element={<FaqPage />} />
         <Route path="/politica-de-privacidade" element={<PrivacidadePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, type ApiError } from '@/services/api';
 import { SiteField } from '@/components/site/SiteField';
+import { useDraft } from '@/hooks/useDraft';
 
 function extractErrorMessage(err: unknown): string {
   const data = (err as ApiError)?.response?.data;
@@ -26,7 +27,9 @@ const initialFormData = {
  * Contrato: POST /contact/relocation (RelocationDto).
  */
 export function RelocationForm() {
-  const [formData, setFormData] = useState(initialFormData);
+  // F41 — rascunho em sessionStorage: um refresh no meio do preenchimento
+  // não pode perder os dados já informados (o critique Riley flagrou isso).
+  const [formData, setFormData, clearDraft] = useDraft('recolocacao', initialFormData);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +44,7 @@ export function RelocationForm() {
     try {
       await api.post('/contact/relocation', formData);
       setSubmitted(true);
-      setFormData(initialFormData);
+      clearDraft();
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -120,6 +123,7 @@ export function RelocationForm() {
           value={formData.targetArea}
           onValueChange={set('targetArea')}
           placeholder="Área desejada*"
+          hint="Ex.: administrativo, comercial ou tecnologia."
         />
         <SiteField
           id="relocation-experience"

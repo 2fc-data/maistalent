@@ -26,6 +26,8 @@ const STATIC_ROUTES = [
   { path: '/para-clientes/contratamos-talentos', changefreq: 'monthly', priority: 0.7 },
   { path: '/artigos', changefreq: 'weekly', priority: 0.8 },
   { path: '/contato', changefreq: 'monthly', priority: 0.8 },
+  { path: '/faq', changefreq: 'monthly', priority: 0.7 },
+  { path: '/politica-de-privacidade', changefreq: 'yearly', priority: 0.3 },
 ];
 
 function loadPosts() {

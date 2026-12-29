@@ -254,140 +254,33 @@ export const site = {
     ],
   },
   /* Conteúdo transcrevido do site original
-     (maistalent.com.br/mentoria-de-carreira/ e /em-busca-de-recolocacao/) */
+     (maistalent.com.br/portfolio/mentoria-de-carreira/) */
   mentoria: {
-    sections: [
-      {
-        title: 'O que é Coaching ?',
-        blocks: [
-          { kind: 'p', text: 'Coaching é a maior e melhor metodologia de desenvolvimento e capacitação humana existente na atualidade.' },
-          { kind: 'p', text: 'É um mix de recursos que utiliza técnicas, ferramentas e conhecimentos de diversas ciências como a administração, gestão de pessoas, psicologia, neurociência, recursos humanos, planejamento estratégico, entre outras visando à conquista de grandes e efetivos resultados em qualquer contexto, seja pessoal, profissional, social, familiar, espiritual ou financeiro. Trata-se de um processo que produz mudanças positivas e duradouras em um curto espaço de tempo de forma efetiva e acelerada.\nCoaching significa tirar um indivíduo de seu estado atual e levá-lo ao estado desejado de forma rápida e satisfatória.' },
-          { kind: 'p', text: 'O processo de Coaching é uma oportunidade de visualização clara dos pontos individuais, de aumento da autoconfiança, de quebrar barreiras de limitação, para que as pessoas possam conhecer e atingir seu potencial máximo e alcançar suas metas de forma objetiva e, principalmente, assertiva.\nConduzido de maneira confidencial, o processo de Coaching é realizado através das chamadas sessões, onde um profissional chamado Coach tem a função de estimular, apoiar e despertar em seu cliente, também conhecido como “coachee”, o seu potencial infinito para que este conquiste tudo o que deseja.' },
-          { kind: 'quote', text: '“A essência do coaching é ajudar a pessoa a mudar orientando-a a caminhar em uma nova direção em busca de resultados rápido.”' },
-          { kind: 'p', text: 'O coaching é sobre tudo aprender com as experiências, liberar o potencial e maximizar a sua performance e, ainda, superar obstáculos com elegância e sabedoria. É também sobre produzir mais e trabalhar menos e ajudar a pessoa a realizar além do que ela pensa que pode.' },
-          { kind: 'p', text: 'Você sabe o que é coaching? Se não, pode estar perdendo boas oportunidades.' },
-          { kind: 'p', text: 'Coaching é uma palavra que vem se tornando cada vez mais presente quando o assunto é carreira ou gestão empresarial.' },
-          { kind: 'p', text: 'A definição de coaching é literalmente treinamento, mas quando falamos em coaching estamos falando em uma metodologia que tem como objetivo ajudar a uma pessoa ou grupo de pessoas a realizarem uma mudança da maneira que ela quer e em direção ao objetivo que ela quiser.' },
-          { kind: 'p', text: 'Se você ainda não sabe exatamente o que é coaching e quais suas metodologias, podemos traçar uma primeira definição como sendo um treinamento que leva a uma mudança de posicionamento em estratégias pessoais para se alcançar as mais variadas metas possíveis.' },
-        ],
-      },
-      {
-        title: 'Como funciona o coaching',
-        blocks: [
-          { kind: 'p', text: 'O treinamento em coaching ajuda pessoas e empresas a se desenvolverem de forma mais rápida e eficiente produzindo resultados mais satisfatórios e imediatos.' },
-          { kind: 'p', text: 'A atividade de coaching trabalhada através da aplicação de um conjunto de técnicas próprias apoiadas por habilidades específicas e competências, além de padrões e princípios éticos fundamentais.' },
-          { kind: 'p', text: 'Coaching é algo mais focado no desenvolvimento do indivíduo e suas expertises. Ele visa contribuir para o aperfeiçoamento do aprendizado e amadurecimento emocional, tendo reflexos em diversas dimensões, como a melhoria dos processos decisórios, planejamento estratégico, designação de tarefas, entre outras.' },
-          { kind: 'p', text: 'A função do Coaching é ajudar as pessoas a mudarem na maneira que elas querem, ajudando-as a caminhar na direção do que elas querem ir. O coaching apoia a pessoa em todos os níveis do processo de tornar-se quem ela quer ser e ser o melhor que ela pode.' },
-        ],
-      },
-      {
-        title: 'Os tipos de Coaching',
-        blocks: [
-          { kind: 'p', text: 'Podemos dividir o coaching em duas áreas, com objetivos bem diferenciados e metodologias próprias, a do Coaching Profissional e Coaching Pessoal.' },
-          { kind: 'p', text: 'O Coaching Pessoal é um processo focado em promover mudanças no âmbito da pessoa. É um processo indicado para pessoas que querem promover mudanças de hábito e comportamentos que possam estar limitando o desenvolvimento e aprimoramento do indivíduo em diversas áreas, tanto a pessoal quanto a empresarial.' },
-          { kind: 'p', text: 'Já o Coaching Profissional é um processo onde o foco é a mudança na empresa ou em um grupo de colaboradores. O processo se desenvolve com um profissional de coaching, que aplicando técnicas, metodologia e ferramentas de coaching.' },
-        ],
-      },
-      {
-        title: 'Qual é a função do Coach',
-        blocks: [
-          { kind: 'p', text: 'A função do coach atualmente é orientar as pessoas para que aprendam por si mesmo. Fornecer as armas para que se tornem desbravadoras do próprio desenvolvimento e isso é a essência do empreendedorismo.' },
-          { kind: 'p', text: 'Ensinar as pessoas a extrair lições certas de suas experiências, a encontrar outras pessoas que possam ajudá-las e a obter seu próprio feedback e informações.' },
-          { kind: 'p', text: 'O coaching é mais uma ferramenta que o profissional possui para apoia-lo em sua luta pelo sucesso pessoal e empresarial. Em um cenário cada vez mais competitivo o coaching pode fazer a diferença.' },
-        ],
-      },
-      {
-        title: 'Benefícios de Contratar um Coach',
-        blocks: [
-          { kind: 'p', text: 'O Coaching, é o método mais eficaz de desenvolvimento humano, os benefícios são inúmeros, tanto no âmbito pessoal como no profissional.' },
-          { kind: 'p', text: 'As sessões tem como finalidade criar um método de autorreflexão, autoconhecimento, e autodesenvolvimento da pessoa envolvida no processo.' },
-          { kind: 'p', text: 'As ferramentas utilizadas no Coaching foram desenvolvidas através de ciências como:\nAdministração, Filosofia, Sociologia, Psicologia, Antropologia, entre outras, que juntas proporcionam o aprimoramento de habilidades e capacidades que visam o despertar do potencial humano.' },
-          { kind: 'p', text: 'O Coaching profissional traz muitos benefícios importantes: novas perspectivas sobre desafios pessoais, melhoria da habilidade na tomada de decisões, aumento da eficácia interpessoal e aumenta da confiança e melhora significativa na produtividade e satisfação na vida pessoal, no trabalho e no alcance de objetivos importantes.' },
-          { kind: 'p', text: '1- Aumento da Produtividade\nO Coaching profissional maximiza o potencial e, portanto, desbloqueia fontes latentes de produtividade.\nEstatísticas:' },
-          { kind: 'ul', items: [
-            '70% de aumento da produtividade na Performance do Trabalho',
-            '61% de aumento da produtividade no Gerenciamento dos Negócios',
-            '57% de aumento da produtividade no Gerenciamento de Equipes',
-            '51% de aumento da produtividade na Eficácia de Equipes',
-          ] },
-          { kind: 'p', text: '2- Pessoas Positivas\nO desenvolvimento da auto-confiança dos profissionais para enfrentar desafios é fundamental para atender às demandas organizacionais. Estatísticas:' },
-          { kind: 'ul', items: [
-            '80% de aumento da Confiança Pessoal',
-            '73% de aumento da Qualidade dos Relacionamentos',
-            '72% de aumento das Competências de Comunicação',
-            '67% de aumento do Equilíbrio Trabalho / Vida Pessoal',
-          ] },
-        ],
-      },
-      {
-        title: 'Benefícios para o cliente',
-        blocks: [
-          { kind: 'ul', items: [
-            'Fortalecimento do autoconhecimento pessoal',
-            'Fortalecimento das competências profissionais',
-            'Fortalecimento das habilidades inter-pessoais',
-            'Resolução de conflitos',
-            'Superação de bloqueios',
-            'Desenvolvimento da flexibilidade',
-            'Estímulo à criatividade',
-            'Aumento da autoconfiança',
-            'Aumento da eficiência em se comunicar',
-            'Melhora da qualidade dos relacionamentos',
-            'Maximização da administração do tempo',
-            'Maximização dos investimentos e do patrimônio pessoal',
-            'Desenvolvimento da capacidade de decisão',
-            'Desenvolvimento da imagem e marketing pessoal',
-            'Obtenção de alto desempenho em tudo o que faz',
-            'Aumento da qualidade de vida',
-            'Aumento da produtividade',
-          ] },
-        ],
-      },
-      {
-        title: 'Benefícios para a Empresa',
-        blocks: [
-          { kind: 'ul', items: [
-            'Evidência do comprometimento da empresa em desenvolver seu pessoal',
-            'Investimento seguro em alto desempenho',
-            'Melhora substancial do trabalho da equipe',
-            'Manutenção dos profissionais chave gerando: 1. economia em retreinamento 2. manutenção de talentos 3. aumento na produtividade',
-            'Construção de relacionamentos confiáveis',
-            'Fortalecimento das competências de liderança',
-            'Elevação da auto-confiança da equipe',
-            'Desenvolvimento da iniciativa e comunicação',
-            'Elevação da capacidade de lidar com adversidades',
-            'Alinhamento com as estratégias da empresa',
-            'Aumento da produtividade',
-            'Aumento dos resultados desejados',
-          ] },
-        ],
-      },
-      {
-        title: 'Clientes satisfeitos',
-        blocks: [
-          { kind: 'p', text: 'Praticamente todas as empresas e indivíduos que contratam um Coach está satisfeito.' },
-          { kind: 'p', text: 'Estatísticas:' },
-          { kind: 'ul', items: [
-            '99% Satisfeitos ou Bastante Satisfeitos com todo o processo',
-            '96% Repetiria o processo',
-          ] },
-          { kind: 'p', text: 'Fonte: ICF (International Coach Federation) Global Coaching Client Study encomendado pela ICF mas conduzido de forma independente pela PricewaterhouseCoopers.' },
-          { kind: 'p', text: 'Maiores informações visite o site da ICF (International Coach Federation)' },
-        ],
-      },
-      {
-        title: 'Especialidades',
-        blocks: [
-          { kind: 'ul', items: [
-            'COACHING DE CARREIRA',
-            'COACHING PESSOAL',
-            'COACHING DE RELACIONAMENTO',
-            'COACHING COMPORTMENTAL',
-          ] },
-        ],
-      },
+    intro: [
+      'Eu te entendo, já vivi algo muito parecido. Buscava intensamente por algo que eu não sabia o que era e me via infeliz e desmotivado no meu trabalho. Eu precisava reconectar a minha identidade à minha carreira. E foi assim que, tive o insight de elaborar um programa que pudesse ajudar mais pessoas e se encontrar na carreira. Idealizei e Coloquei em prática o método Mentoria de Carreira Ouro.',
+      'Escolhi as melhores ferramentas de autoconhecimento e desenvolvimento profissional para levar até você um projeto de carreira que transformou a minha vida e me trouxe clareza sobre quem eu sou profissionalmente e o que busco para minha existência, com um bom plano de ação e foco, conquistei mais realização e a felicidade plena em minha carreira e vida, pois acredito que a felicidade para ser alcançada precisa estar alinhada com seu propósito de vida e valores. Você também merece viver tudo isso!',
     ],
-    cta: 'Entre em contato. Teremos o maior prazer em atende-lo!',
+    definitionLead: 'Carreira Ouro:',
+    definition:
+      'é uma mentoria que irá lhe proporcionar um olhar interno se reconectando com sua essência de carreira e vida. Iremos trabalhar alguns pilares importantes de sua identidade pessoal e profissional, construindo o plano de ação para sua carreira e vida que faz sentido para você e ainda acompanhar os seus resultados.',
+    format:
+      'Tudo isso pode ser realizado em um programa de 8 encontros, com uma duração de 50 minutos, cada sessão iremos trabalhar um objetivo específico desenhado para você.',
+    audienceLead: 'A Carreira Ouro é para você que:',
+    audience: [
+      'Tem dúvidas sobre o lugar onde você escolheu estar;',
+      'Quer fazer sua transição de carreira, encontra-se infeliz com o que faz;',
+      'Se sente desconectado com o que está realizando hoje;',
+      'Se sente refém de seu trabalho;',
+      'Tem dificuldade em identificar a carreira ideal;',
+      'Quer sair da CLT e ser dono do próprio negócio;',
+      'Se sente exausto e sem energia para continuar onde está;',
+      'Quer alavancar sua carreira, mas não sabe como fazer isso;',
+      'Quer conseguir sua promoção na empresa atual;',
+      'Deseja mais qualidade de vida pessoal e profissional;',
+    ],
+    contact:
+      'Entre em contato comigo através do telefone (17) 997197078 para agendarmos um bate-papo inicial onde quero saber mais sobre seu momento, vou tirar as suas dúvidas e te ajudar a recomeçar de maneira direcionada e alinhada com seu propósito de vida.',
+    cta: 'Conversar no WhatsApp',
   },
   recolocacao: {
     title: 'Processo de Recolocação Profissional: da qualificação do currículo ao resultado de carreira',
@@ -439,10 +332,26 @@ export const site = {
   etapasProjeto: {
     caption: 'Veja todas as fases',
     highlights: [
-      { title: 'Mapeamento de perfil', text: 'Identificação do perfil profissiográfico do cargo.' },
-      { title: 'Divulgação e Triagem dos currículos dentro do perfil', text: 'Identificação do potenciais dos candidatos ao cargo requerido.' },
-      { title: 'Seleção / Entrevistas', text: 'Entrevistas com os candidatos mais adequado para o cargo.' },
-      { title: 'Indicação dos Candidatos ao Cliente', text: 'Entrevistas com o cliente.' },
+      {
+        title: 'Mapeamento de perfil',
+        text: 'Identificação do perfil profissiográfico do cargo.',
+        image: primeiraFase,
+      },
+      {
+        title: 'Divulgação e Triagem dos currículos dentro do perfil',
+        text: 'Identificação do potenciais dos candidatos ao cargo requerido.',
+        image: segundaFase,
+      },
+      {
+        title: 'Seleção / Entrevistas',
+        text: 'Entrevistas com os candidatos mais adequado para o cargo.',
+        image: terceiraFase,
+      },
+      {
+        title: 'Indicação dos Candidatos ao Cliente',
+        text: 'Entrevistas com o cliente.',
+        image: quartaFase,
+      },
     ],
     steps: [
       {
@@ -479,4 +388,4 @@ export const site = {
 
 export type Service = (typeof site.services)[number];
 export type Testimonial = (typeof site.testimonials)[number];
-export type ContentBlock = (typeof site.mentoria.sections)[number]['blocks'][number];
+

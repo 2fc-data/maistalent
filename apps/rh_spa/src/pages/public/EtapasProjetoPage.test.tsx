@@ -34,6 +34,14 @@ describe('EtapasProjetoPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('exibe os selos das quatro etapas na faixa de destaques', () => {
+    renderPage();
+    const badges = screen.getAllByRole('img', { name: /etapa$/i });
+    expect(badges).toHaveLength(4);
+    expect(screen.getByRole('img', { name: /1ª etapa/i }).getAttribute('src')).toContain('primeira-fase-da-consultoria');
+    expect(screen.getByRole('img', { name: /4ª etapa/i }).getAttribute('src')).toContain('quarta-fase-da-consultoria');
+  });
+
   it('possui CTA para /contato', () => {
     renderPage();
     expect(screen.getByRole('link', { name: /^contato$/i })).toHaveAttribute('href', '/contato');

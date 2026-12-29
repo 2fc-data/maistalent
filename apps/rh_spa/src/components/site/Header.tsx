@@ -8,7 +8,7 @@ type NavGroup = { label: string; children: NavItem[] };
 
 const navItems: (NavItem | NavGroup)[] = [
   { label: 'Home', path: '/' },
-  { label: 'Sobre Nós', path: '/sobre' },
+  { label: 'Sobre Nós', path: '/sobre-nos' },
   { label: 'Serviços', path: '/servicos' },
   { label: 'Mentoria de Carreira', path: '/mentoria-de-carreira' },
   { label: 'Em busca de recolocação', path: '/em-busca-de-recolocacao' },

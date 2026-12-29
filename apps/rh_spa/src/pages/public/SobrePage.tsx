@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { SEO } from '@/components/SEO/SEO';
-import { PreFooterBand } from '@/components/site/PreFooterBand';
 import bgSobreNos from '@/assets/site/bg-sobre-nos.jpg';
 import liriani2 from '@/assets/site/liriani-2.jpeg';
 import liriani5 from '@/assets/site/liriani-5.jpeg';
+import puzzle from '@/assets/site/puzzle.png';
 
 export function SobrePage() {
   return (
-    <div>
-      <SEO title="Sobre Nós" canonical="/sobre" />
+    <div className="font-site">
+      <SEO title="Sobre Nós" canonical="/sobre-nos" />
 
       {/* Page title */}
       <section
@@ -22,95 +22,132 @@ export function SobrePage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-6 lg:px-8">
-        {/* Nossa História */}
-        <section>
-          <h2 className="text-2xl font-semibold text-gray-900">Nossa História</h2>
-          <div className="mt-4 space-y-4 text-base leading-relaxed text-gray-700">
-            <p>
-              A consultoria está sediada na cidade de São José do Rio Preto/SP com atendimento aos
-              clientes em todos os portes empresariais, assim como em todo segmento de mercado.
-              Buscamos sempre construir parcerias através de atuação como RH estratégico,
-              aconselhando e apoiando Parceiro-Cliente nas soluções em Gestão Humana, tendo seu
-              capital intelectual como fonte impulsionadora do negócio.
-            </p>
-            <p>
-              <strong className="font-semibold">Mudança de Marca.</strong> Resolvemos mudar a nossa
-              marca e trazer um slogan que representa tudo aquilo que buscamos aos nossos clientes,
-              “Mais” profissionalismo, “Mais” confiabilidade, “Mais” talentos para o seu negócio,
-              enfim mais talent junto com o seu crescimento. Profissional e pessoal.
-            </p>
+      {/* Tabuleiro 50/50 */}
+      <section className="bg-white">
+        {/* Linha 1: Foto à esquerda + Nossa História à direita */}
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <div className="min-h-[380px] lg:min-h-[520px]">
+            <img
+              src={liriani2}
+              alt="Liriani Guardiano"
+              className="h-full w-full object-cover object-top"
+            />
           </div>
-        </section>
 
-        {/* Quem Somos */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-gray-900">Quem Somos</h2>
-          <p className="mt-4 text-base leading-relaxed text-gray-700">
-            Uma empresa com 18 anos de atuação no mercado de Recursos Humanos, especializado em
-            Desenvolvimento Humano Empresarial, com profissionais com base sólida de competências
-            técnicas-cientificas, assegurando aos parceiros clientes a confiança de serem orientados
-            por consultores experientes em seu exercício profissional.
+          <div className="flex items-center bg-white px-8 py-14 sm:px-14 lg:px-20 lg:py-20">
+            <div className="max-w-[520px]">
+              <h2 className="site-section-title">Nossa História</h2>
+              <div className="mt-6 space-y-5 site-body">
+                <p>
+                  A consultoria está sediada na cidade de São José do Rio Preto/SP com atendimento
+                  aos clientes em todos os portes empresariais, assim como em todo segmento de
+                  mercado.
+                </p>
+                <p>
+                  Buscamos sempre construir parcerias através de atuação como RH estratégico,
+                  aconselhando e apoiando Parceiro-Cliente nas soluções em Gestão Humana, tendo seu
+                  capital intelectual como fonte impulsionadora do negócio.
+                </p>
+                <p className="font-bold text-[#c9302c]">Mudança de Marca.</p>
+                <p>
+                  Resolvemos mudar a nossa marca e trazer um slogan que representa tudo aquilo que
+                  buscamos aos nossos clientes, “Mais” profissionalismo, “Mais” confiabilidade,
+                  “Mais” talentos para o seu negócio, enfim mais talent junto com o seu crescimento.
+                  Profissional e pessoal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Linha 2: Quem Somos à esquerda (cinza) + Nossa Missão / Nossos Valores à direita (escuro) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <div className="flex items-center justify-end bg-site-surface px-8 py-16 sm:px-14 lg:px-20 lg:py-24">
+            <div className="w-full max-w-[520px]">
+              <h2 className="site-section-title">Quem Somos</h2>
+              <p className="mt-6 site-body">
+                Uma empresa com 18 anos de atuação no mercado de Recursos Humanos, especializado em
+                Desenvolvimento Humano Empresarial, com profissionais com base sólida de
+                competências técnicas-científicas, assegurando aos parceiros clientes a confiança de
+                serem orientados por consultores experientes em seu exercício profissional.
+              </p>
+              <Link
+                to="/servicos"
+                className="mt-8 inline-block rounded-[2px] border border-site-accent bg-transparent px-7 py-3.5 text-[13px] font-bold text-site-heading transition-colors hover:bg-site-accent hover:text-[#111111]"
+              >
+                Nossos Serviços
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex items-center bg-[#1f1f1f] px-8 py-16 text-white sm:px-14 lg:px-20 lg:py-24">
+            <div className="max-w-[520px] space-y-10">
+              <div className="flex items-start gap-6">
+                <img
+                  src={puzzle}
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-1 h-12 w-12 shrink-0 object-contain"
+                />
+                <div>
+                  <h2 className="text-lg font-bold text-white">Nossa Missão</h2>
+                  <p className="mt-3 text-[15px] leading-[1.75] text-gray-300">
+                    Ser referência na área de Gestão Humana Organizacional, posicionando-se como RH
+                    estratégico oferecendo soluções diferenciadas de forma a contribuir e consolidar
+                    os resultados do negócio de nossos parceiro-cliente.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-6">
+                <img
+                  src={puzzle}
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-1 h-12 w-12 shrink-0 object-contain"
+                />
+                <div>
+                  <h2 className="text-lg font-bold text-white">Nossos Valores</h2>
+                  <p className="mt-3 text-[15px] leading-[1.75] text-gray-300">
+                    Estabelecer uma relação profissional de forma a acolher as necessidades do
+                    parceiro-cliente, resguardando sua identidade e sigilo, mantendo uma conduta
+                    transparente com veracidade nas informações e preservando a ética profissional.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Linha 3: 2ª foto à esquerda + espaço branco à direita */}
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <div className="min-h-[380px] lg:min-h-[520px]">
+            <img
+              src={liriani5}
+              alt="Liriani Guardiano"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="hidden bg-white lg:block" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* Faixa final centralizada */}
+      <section className="bg-white py-20 text-center">
+        <div className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8">
+          <h2 className="site-section-title">Mais Talent Desenvolvendo e Treinando Pessoas</h2>
+          <p className="mt-4 site-body">
+            Empresa sediada em São José do Rio Preto, com 18 anos de atuação no mercado de Recursos
+            Humanos, especializada em Desenvolvimento Humano Empresarial.
           </p>
           <Link
-            to="/servicos"
-            className="mt-6 inline-block bg-site-heading px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-black/20"
+            to="/contato"
+            className="mt-8 inline-block rounded-[2px] border border-site-accent bg-transparent px-7 py-3.5 text-[13px] font-bold text-site-heading transition-colors hover:bg-site-accent hover:text-[#111111]"
           >
-            Nossos Serviços
+            Atendimento ao Cliente
           </Link>
-        </section>
-
-        {/* Nossa Missão */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-gray-900">Nossa Missão</h2>
-          <p className="mt-4 text-base leading-relaxed text-gray-700">
-            Ser referência na área de Gestão Humana Organizacional, posicionando-se como RH
-            estratégico oferecendo soluções diferenciadas de forma a contribuir e consolidar os
-            resultados do negócio de nossos parceiro-cliente.
-          </p>
-        </section>
-
-        {/* Nossos Valores */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-gray-900">Nossos Valores</h2>
-          <p className="mt-4 text-base leading-relaxed text-gray-700">
-            Estabelecer uma relação profissional de forma a acolher as necessidades do
-            parceiro-cliente, resguardando sua identidade e sigilo, mantendo uma conduta transparente
-            com veracidade nas informações e preservando a ética profissional.
-          </p>
-        </section>
-
-        {/* Liriani Guardiano */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-gray-900">Liriani Guardiano</h2>
-          <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
-            <div className="space-y-4 text-base leading-relaxed text-gray-700">
-              <p>
-                Sou fundadora da empresa MAIS TALENT CONSULTORIA, atuo na área de Recursos Humanos há
-                18 anos. Formada em Psicologia e Administração de Empresas, com Pós-Graduação em
-                Recursos Humanos, Especialização em Psicanálise.
-              </p>
-              <p>
-                Atualmente sou mentora de carreira tendo como missão de vida, ajudar pessoas a se
-                encontrarem na carreira e se recolocarem, de maneira rápida e assertiva e que esteja
-                de encontro com seus talentos.
-              </p>
-              <p>
-                Realizo também atividades na função consultiva dentro da área RH, tendo como filosofia
-                de gestão, a humanização dos processos e a busca por resultado como consequências,
-                acreditando no desenvolvimento humano como fonte principal para alavancar os negócios.
-                Ministro Workshops e Palestras personalizadas de acordo com necessidade do negócio.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <img src={liriani2} alt="Liriani Guardiano" className="h-auto w-full" />
-              <img src={liriani5} alt="Liriani Guardiano" className="h-auto w-full" />
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <PreFooterBand />
+        </div>
+      </section>
     </div>
   );
 }

@@ -3,7 +3,7 @@
  * @license Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
@@ -44,11 +44,13 @@ export const AppRoutes = () => {
       {/* Public routes with shared layout */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/sobre" element={<SobrePage />} />
+        <Route path="/sobre-nos" element={<SobrePage />} />
+        <Route path="/sobre" element={<Navigate to="/sobre-nos" replace />} />
         <Route path="/servicos" element={<ServicosPage />} />
         <Route path="/servicos/:slug" element={<ServicoDetalhePage />} />
         <Route path="/mentoria-de-carreira" element={<MentoriaPage />} />
         <Route path="/em-busca-de-recolocacao" element={<RecolocacaoPage />} />
+        <Route path="/em-busca-de-relocacao" element={<Navigate to="/em-busca-de-recolocacao" replace />} />
         <Route path="/para-clientes/etapas-do-projeto" element={<EtapasProjetoPage />} />
         <Route path="/para-clientes/contratamos-talentos" element={<ContratamosTalentosPage />} />
         <Route path="/artigos" element={<ArtigosPage />} />

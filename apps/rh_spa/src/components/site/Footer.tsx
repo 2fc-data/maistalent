@@ -4,7 +4,7 @@ import logoFooter from '@/assets/site/logo-footer.png';
 
 const assLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Sobre Nós', to: '/sobre' },
+  { label: 'Sobre Nós', to: '/sobre-nos' },
   { label: 'Serviços', to: '/servicos' },
   { label: 'Coaching', to: '/servicos/coaching-executivo-e-life' },
   { label: 'Artigos', to: '/artigos' },

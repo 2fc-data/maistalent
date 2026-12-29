@@ -23,7 +23,7 @@ describe('Header', () => {
     const hrefs = getHrefs();
     for (const path of [
       '/',
-      '/sobre',
+      '/sobre-nos',
       '/servicos',
       '/mentoria-de-carreira',
       '/em-busca-de-recolocacao',

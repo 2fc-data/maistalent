@@ -1,20 +1,17 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import treinamento from '@/assets/site/treinamento-desenvolvimento.jpg';
-import recrutamento from '@/assets/site/recrutamento-selecao.jpg';
-import bgCoaching from '@/assets/site/bg-coaching.jpg';
-import careerBg from '@/assets/site/career-bg.jpg';
+import bannerMentoria from '@/assets/site/banner-mentoria-carreira.jpg';
+import bannerRecolocacao from '@/assets/site/banner-recolocacao-profissional.jpg';
+import bannerMaisTalent from '@/assets/site/banner-mais-talent.jpg';
+import bannerRecrutamento from '@/assets/site/banner-recrutamento-pessoal.jpg';
+import bannerCursoPreparatorio from '@/assets/site/banner-curso-preparatorio.jpg';
 
 const TEAL = 'var(--color-site-accent)';
 const WHITE = '#ffffff';
-const WHITE_80 = 'rgba(255,255,255,0.8)';
+const WHITE_85 = 'rgba(255,255,255,0.85)';
 
-/**
- * F12 — camadas em layout de fluxo (sem `top`/`left` absolutos) e tamanhos
- * em clamp(): o bloco de texto se centraliza verticalmente e escala entre
- * 380px e 540px de altura sem estourar ou sobrepor.
- */
 interface TextLayer {
   text: string;
   size: string;
@@ -22,12 +19,14 @@ interface TextLayer {
   color?: string;
   width?: string;
   lineHeight?: number | string;
+  bullet?: boolean;
 }
 
 interface Slide {
   id: number;
   image: string;
-  align?: 'center';
+  align?: 'center' | 'band';
+  noScrim?: boolean;
   layers: TextLayer[];
   button?: {
     text: string;
@@ -35,22 +34,122 @@ interface Slide {
   };
 }
 
+const MOTION_PRESETS = [
+  { x: -28, y: 0, scale: 1 },
+  { x: 28, y: 0, scale: 1 },
+  { x: 0, y: 22, scale: 1 },
+  { x: 0, y: -18, scale: 1 },
+  { x: -16, y: 16, scale: 0.96 },
+] as const;
+
 const slides: Slide[] = [
   {
-    id: 1,
-    image: treinamento,
+    id: 0,
+    image: bannerMentoria,
+    align: 'band',
+    noScrim: true,
     layers: [
       {
-        text: 'MAIS TALENT',
-        size: 'clamp(42px, 6.2vw, 84px)',
+        text: 'Mentoria de',
+        size: 'clamp(22px, 2.3vw, 34px)',
+        weight: 300,
+        color: WHITE,
+        lineHeight: 1.15,
+      },
+      {
+        text: 'CARREIRA',
+        size: 'clamp(34px, 3.8vw, 52px)',
         weight: 700,
-        color: TEAL,
+        color: WHITE,
         lineHeight: 1.05,
       },
       {
+        text: 'O segredo para o sucesso profissional',
+        size: 'clamp(15px, 1.4vw, 20px)',
+        weight: 400,
+        color: WHITE_85,
+        width: '280px',
+        lineHeight: 1.45,
+      },
+    ],
+    button: {
+      text: 'CONHECER MAIS',
+      link: '/mentoria-de-carreira',
+    },
+  },
+  {
+    id: 1,
+    image: bannerRecolocacao,
+    align: 'band',
+    noScrim: true,
+    layers: [
+      {
+        text: 'Recolocação',
+        size: 'clamp(22px, 2.4vw, 34px)',
+        weight: 300,
+        color: WHITE,
+        lineHeight: 1.15,
+      },
+      {
+        text: 'PROFISSIONAL',
+        size: 'clamp(34px, 4.2vw, 54px)',
+        weight: 700,
+        color: WHITE,
+        lineHeight: 1.05,
+      },
+      {
+        text: 'Seu currículo mais estratégico',
+        size: 'clamp(14px, 1.2vw, 17px)',
+        weight: 400,
+        color: WHITE_85,
+        lineHeight: 1.5,
+        bullet: true,
+      },
+      {
+        text: 'Melhor performance nas entrevistas',
+        size: 'clamp(14px, 1.2vw, 17px)',
+        weight: 400,
+        color: WHITE_85,
+        lineHeight: 1.5,
+        bullet: true,
+      },
+      {
+        text: 'Impulsione a sua carreira',
+        size: 'clamp(14px, 1.2vw, 17px)',
+        weight: 400,
+        color: WHITE_85,
+        lineHeight: 1.5,
+        bullet: true,
+      },
+    ],
+    button: {
+      text: 'CONHECER MAIS',
+      link: '/em-busca-de-recolocacao',
+    },
+  },
+  {
+    id: 2,
+    image: bannerMaisTalent,
+    noScrim: true,
+    layers: [
+      {
+        text: 'Bem-vindo a',
+        size: 'clamp(22px, 2.4vw, 34px)',
+        weight: 300,
+        color: WHITE,
+        lineHeight: 1.15,
+      },
+      {
+        text: 'MAIS TALENT',
+        size: 'clamp(42px, 6vw, 82px)',
+        weight: 700,
+        color: TEAL,
+        lineHeight: 1,
+      },
+      {
         text: 'Treinando e Desenvolvendo Pessoas',
-        size: 'clamp(18px, 1.8vw, 24px)',
-        weight: 600,
+        size: 'clamp(16px, 1.6vw, 22px)',
+        weight: 700,
         color: WHITE,
         lineHeight: 1.3,
       },
@@ -58,27 +157,28 @@ const slides: Slide[] = [
         text: 'Somos referência na área de Gestão Humana Organizacional, oferecemos soluções diferenciadas de forma a contribuir e consolidar os resultados do negócio de nossos parceiro-cliente.',
         size: 'clamp(14px, 1.15vw, 16px)',
         weight: 400,
-        color: WHITE_80,
+        color: WHITE_85,
         width: '540px',
         lineHeight: 1.65,
       },
     ],
   },
   {
-    id: 2,
-    image: recrutamento,
+    id: 3,
+    image: bannerRecrutamento,
     align: 'center',
+    noScrim: true,
     layers: [
       {
-        text: 'Bem-vindo a',
-        size: 'clamp(16px, 1.5vw, 20px)',
-        weight: 400,
-        color: WHITE,
+        text: '97% DE ASSERTIVIDADE',
+        size: 'clamp(15px, 1.4vw, 19px)',
+        weight: 700,
+        color: TEAL,
         lineHeight: 1.3,
       },
       {
         text: 'Recrutamento de Pessoal',
-        size: 'clamp(28px, 3.2vw, 44px)',
+        size: 'clamp(30px, 3.6vw, 48px)',
         weight: 700,
         color: WHITE,
         lineHeight: 1.15,
@@ -90,34 +190,28 @@ const slides: Slide[] = [
         color: WHITE,
         lineHeight: 1.25,
       },
-      {
-        text: '97% DE ASSERTIVIDADE',
-        size: 'clamp(16px, 1.5vw, 20px)',
-        weight: 700,
-        color: TEAL,
-        lineHeight: 1.3,
-      },
     ],
     button: {
-      // F39 — rótulo nomeia o destino, não "Saiba Mais" genérico
-      text: 'Ver Recrutamento e Seleção',
+      text: 'Saiba Mais',
       link: '/servicos/recrutamento-e-selecao',
     },
   },
   {
-    id: 3,
-    image: bgCoaching,
+    id: 4,
+    image: bannerCursoPreparatorio,
+    align: 'center',
+    noScrim: true,
     layers: [
       {
         text: 'Curso',
-        size: 'clamp(14px, 1.1vw, 16px)',
+        size: 'clamp(14px, 1.2vw, 17px)',
         weight: 700,
         color: TEAL,
         lineHeight: 1.2,
       },
       {
         text: 'Preparatório',
-        size: 'clamp(36px, 4.2vw, 54px)',
+        size: 'clamp(36px, 4.4vw, 56px)',
         weight: 700,
         color: WHITE,
         lineHeight: 1.1,
@@ -126,48 +220,13 @@ const slides: Slide[] = [
         text: 'Como conseguir meu emprego',
         size: 'clamp(15px, 1.3vw, 18px)',
         weight: 500,
-        color: WHITE_80,
+        color: WHITE_85,
         lineHeight: 1.4,
       },
     ],
     button: {
-      // F39 — destino /contato
-      text: 'Fale Conosco',
+      text: 'Saiba Mais',
       link: '/contato',
-    },
-  },
-  {
-    id: 4,
-    image: careerBg,
-    layers: [
-      {
-        text: 'Sua carreira',
-        size: 'clamp(14px, 1.1vw, 16px)',
-        weight: 700,
-        color: TEAL,
-        lineHeight: 1.2,
-      },
-      {
-        text: 'Recolocação & Mentoria de Carreira',
-        size: 'clamp(28px, 3.4vw, 48px)',
-        weight: 700,
-        color: WHITE,
-        width: '580px',
-        lineHeight: 1.15,
-      },
-      {
-        text: 'Assessoria personalizada e sigilosa para conectar seu perfil às melhores oportunidades do mercado de trabalho.',
-        size: 'clamp(14px, 1.15vw, 16px)',
-        weight: 400,
-        color: WHITE_80,
-        width: '540px',
-        lineHeight: 1.65,
-      },
-    ],
-    button: {
-      // F11 — slide antes vazio ganha copy + CTA; F39 — rótulo por destino
-      text: 'Conheça a Recolocação',
-      link: '/em-busca-de-recolocacao',
     },
   },
 ];
@@ -203,6 +262,13 @@ export function HeroCarousel() {
   };
 
   const slide = slides[currentSlide];
+  const easeOut = [0.22, 1, 0.36, 1] as const;
+
+  // Escolhe um efeito de entrada aleatório para os textos a cada troca de slide
+  const textMotion = useMemo(() => {
+    const idx = Math.floor(Math.random() * MOTION_PRESETS.length);
+    return MOTION_PRESETS[idx];
+  }, [currentSlide]);
 
   return (
     <div
@@ -215,11 +281,11 @@ export function HeroCarousel() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* Slide backgrounds */}
+      {/* Imagens de fundo sem texto e sem motion (apenas crossfade simples) */}
       {slides.map((s, i) => (
         <div
           key={s.id}
-          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"
           style={{
             backgroundImage: `url(${s.image})`,
             opacity: i === currentSlide ? 1 : 0,
@@ -229,53 +295,113 @@ export function HeroCarousel() {
       ))}
 
       {/* Dark overlay on carousel (scrim para contraste do texto) */}
-      <div
-        className="absolute inset-0 z-10"
-        style={{
-          background:
-            slide.align === 'center'
-              ? 'rgba(0,0,0,0.58)'
-              : 'linear-gradient(to right, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.32) 100%)',
-        }}
-      />
+      {!slide.noScrim && (
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background:
+              slide.align === 'center'
+                ? 'rgba(0,0,0,0.58)'
+                : 'linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.52) 55%, rgba(0,0,0,0.34) 100%)',
+          }}
+        />
+      )}
 
-      {/* Text layers — alinhados ao container do site com respiro para as setas */}
+      {/* Textos com efeitos motion aleatórios */}
       <div className="absolute inset-0 z-20 flex items-center font-site">
         <div
           className={`mx-auto flex w-full max-w-[1380px] px-16 sm:px-20 lg:px-24 ${
-            slide.align === 'center' ? 'justify-center text-center' : 'justify-start'
+            slide.align === 'center'
+              ? 'justify-center text-center'
+              : slide.align === 'band'
+                ? 'justify-start md:pl-[33%]'
+                : 'justify-start'
           }`}
         >
-          <div className="flex w-full max-w-[580px] flex-col gap-3.5 md:gap-4">
-            {slide.layers.map((layer, idx) => (
-              <span
-                key={idx}
-                className="text-balance"
-                style={{
-                  fontSize: layer.size,
-                  fontWeight: layer.weight ?? 400,
-                  color: layer.color,
-                  maxWidth: layer.width,
-                  lineHeight: layer.lineHeight,
-                }}
-              >
-                {layer.text}
-              </span>
-            ))}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.id}
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="flex w-full max-w-[600px] flex-col gap-3 md:gap-4"
+            >
+              {slide.layers.map((layer, idx) => (
+                <motion.span
+                  key={`${slide.id}-${idx}`}
+                  initial={
+                    reducedMotion
+                      ? { opacity: 1 }
+                      : {
+                          opacity: 0,
+                          x: textMotion.x,
+                          y: textMotion.y,
+                          scale: textMotion.scale,
+                        }
+                  }
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: reducedMotion ? 0 : 0.08 + idx * 0.09,
+                    ease: easeOut,
+                  }}
+                  className={`text-balance ${layer.bullet ? 'flex items-center gap-2.5' : ''}`}
+                  style={{
+                    fontSize: layer.size,
+                    fontWeight: layer.weight ?? 400,
+                    color: layer.color,
+                    maxWidth: layer.width,
+                    lineHeight: layer.lineHeight,
+                  }}
+                >
+                  {layer.bullet && (
+                    <span
+                      className="inline-block h-2 w-2 shrink-0 rounded-full bg-white"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{layer.text}</span>
+                </motion.span>
+              ))}
 
-            {slide.button && (
-              <Link
-                to={slide.button.link}
-                className={`mt-2 inline-flex w-fit items-center rounded-[3px] border-2 border-site-accent bg-site-accent px-8 py-3.5 font-site text-[13px] font-bold text-[#111111] no-underline transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent ${
-                  slide.align === 'center' ? 'mx-auto' : ''
-                }`}
-              >
-                {slide.button.text}
-              </Link>
-            )}
-          </div>
+              {slide.button && (
+                <motion.div
+                  key={`${slide.id}-btn`}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: reducedMotion ? 0 : 0.1 + slide.layers.length * 0.09,
+                    ease: easeOut,
+                  }}
+                >
+                  <Link
+                    to={slide.button.link}
+                    className={`mt-2 inline-flex w-fit items-center rounded-full border-2 border-white bg-black/55 px-8 py-3 font-site text-[13px] font-bold uppercase tracking-wider text-white no-underline transition-colors hover:bg-white hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent ${
+                      slide.align === 'center' ? 'mx-auto' : ''
+                    }`}
+                  >
+                    {slide.button.text}
+                  </Link>
+                </motion.div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
+
+      {/* Barra de progresso do autoplay */}
+      {!paused && !reducedMotion && (
+        <motion.div
+          key={`progress-${currentSlide}`}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+          className="absolute inset-x-0 bottom-0 z-30 h-[3px] origin-left bg-site-accent/80"
+          aria-hidden="true"
+        />
+      )}
 
       {/* F10 — indicadores (dots) */}
       <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 gap-2.5">
